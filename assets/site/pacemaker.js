@@ -54,7 +54,7 @@
   // ───────── Watch rendering ─────────
   // Positions mirror what the on-watch layout engine produces on a 260px round screen.
   function img(name, light, x, y, size) {
-    return '<image href="' + ICONS + name + (light ? "-light" : "-dark") + '.png" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"/>';
+    return '<image href="' + ICONS + name + (light ? "-light" : "-dark") + '.svg" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"/>';
   }
   function text(cls, x, y, size, anchor, key, content) {
     return '<text class="' + cls + '" x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="' + anchor + '" data-v="' + key + '">' + content + "</text>";
