@@ -199,19 +199,51 @@
           <p class="lede">{{ t.fields_lede | replace: '%count%', metric_count }}</p>
         </div>
 
-        <div class="composer" data-composer hidden>
-          <div class="composer-watch">{% include watch.html class="watch--composer" %}</div>
+        <div class="composer" data-composer id="setup" hidden>
+          <div class="composer-watch">
+            {% include watch.html class="watch--composer" %}
+            <div class="code-quick"><code data-code></code><button type="button" class="btn btn--sm" data-copy>{{ t.setup_copy }}</button></div>
+          </div>
           <div class="composer-panel">
             <h3>{{ t.composer_title }}</h3>
             <p class="composer-hint">{{ t.composer_hint }}</p>
-            <div class="slots">
-              {%- for slot in mt.slots %}
-              <label class="slot"><span>{{ slot }}</span><select data-slot="{{ forloop.index0 }}"></select></label>
+            <div class="layouts" role="group" aria-label="{{ mt.settings.layout.title }}">
+              {%- for name in mt.settings.layout.options %}
+              {%- assign value = site.data.metrics.settings.values.layout[forloop.index0] %}
+              <button type="button" class="layout-option" data-layout="{{ value }}" aria-pressed="false"><span class="layout-pic layout-pic--{{ value }}" aria-hidden="true"></span><span>{{ name }}</span></button>
               {%- endfor %}
             </div>
-            <div class="composer-actions">
-              <button type="button" class="toggle" data-composer-light aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
-              <button type="button" class="btn btn--ghost btn--sm" data-composer-reset>{{ t.composer_reset }}</button>
+            <div class="slots">
+              {%- for slot in mt.slots %}
+              <label class="slot" data-slot-row="{{ forloop.index0 }}"><span>{{ slot }}</span><select data-slot="{{ forloop.index0 }}"></select></label>
+              {%- endfor %}
+            </div>
+            <details class="setup-group" open>
+              <summary>{{ t.setup_goal }}</summary>
+              <div class="settings" data-settings="goal"></div>
+            </details>
+            <details class="setup-group">
+              <summary>{{ t.setup_options }}</summary>
+              <div class="settings" data-settings="options"></div>
+            </details>
+            <div class="code-panel">
+              <h4>{{ t.setup_code }}</h4>
+              <div class="code-box" data-code aria-live="polite"></div>
+              <div class="composer-actions">
+                <button type="button" class="btn btn--sm" data-copy>{{ t.setup_copy }}</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-copy-link>{{ t.setup_copy_link }}</button>
+                <button type="button" class="toggle" data-composer-light aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+                <button type="button" class="btn btn--ghost btn--sm" data-composer-reset>{{ t.composer_reset }}</button>
+              </div>
+              <ol class="code-steps">
+                <li>{{ t.setup_step1 }}</li>
+                <li>{{ t.setup_step2 }}</li>
+              </ol>
+              <div class="code-load">
+                <input type="text" data-load-input placeholder="{{ t.setup_load }}" aria-label="{{ t.setup_load }}" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn btn--ghost btn--sm" data-load>{{ t.setup_load_button }}</button>
+              </div>
+              <p class="code-result" data-load-result aria-live="polite"></p>
             </div>
           </div>
         </div>
@@ -459,7 +491,7 @@
   </footer>
 
   <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }}, your_watch: {{ t.your_watch | jsonify }}, easiest: {{ t.easiest | jsonify }}, play: {{ t.play | jsonify }}, pause: {{ t.pause | jsonify }} };</script>
-  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, mirror: {{ site.data.metrics.metrics | map: "mirror" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }}, settings: {{ site.data.metrics.settings | jsonify }}, settingText: {{ mt.settings | jsonify }}, copied: {{ t.setup_copied | jsonify }}, loadBad: {{ t.setup_load_bad | jsonify }}, loadOk: {{ t.setup_load_ok | jsonify }} };</script>
   <script src="/assets/site/pacemaker.js" defer></script>
 </body>
 </html>
