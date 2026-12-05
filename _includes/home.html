@@ -1,0 +1,465 @@
+{%- comment -%}
+  The whole home page, shared by every language. The including page sets
+  page.lang, `readme` (its README text: English README.md, or a translation
+  in _includes/readme/<code>.md) and `english_readme` (for the device list).
+  Short text comes from _data/i18n/<code>.yml. Long-form text (setup guide,
+  FAQ, changelog) is read from the README using its <a name="..."></a>
+  markers as section boundaries.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang = site.data.languages | where: 'code', page.lang | first -%}
+{%- if page.lang == 'en' -%}{%- assign base = '/' -%}{%- else -%}{%- assign base = '/' | append: page.lang | append: '/' -%}{%- endif -%}
+{%- assign install_md = readme | split: '<a name="install-phone-app"></a>' | last | split: '<a name="faq"></a>' | first -%}
+{%- assign install_md = install_md | prepend: '<a name="install-phone-app"></a>' -%}
+{%- assign faq_md = readme | split: '<a name="faq"></a>' | last | split: '<a name="contact"></a>' | first -%}
+{%- assign faq_items = faq_md | split: '
+- **' -%}
+{%- assign devices_md = english_readme | split: '<a name="devices"></a>' | last | split: '<a name="languages"></a>' | first -%}
+{%- assign device_lines = devices_md | split: '
+' -%}
+{%- assign changelog_md = readme | split: '<a name="changelog"></a>' | last | split: '<a name="website"></a>' | first -%}
+{%- assign releases = changelog_md | split: '
+- ' -%}
+{%- assign latest_version = releases[1] | split: '
+' | first | strip -%}
+{%- assign model_count = 0 -%}
+{%- for line in device_lines -%}{%- assign head = line | slice: 0, 3 -%}{%- if head == '- *' -%}{%- assign models = line | split: ':** ' | last | split: '; ' -%}{%- assign model_count = model_count | plus: models.size -%}{%- endif -%}{%- endfor -%}
+{%- assign model_floor = model_count | divided_by: 10 | times: 10 -%}
+{%- assign store_url = site.data.store.url | default: '' -%}
+{%- if site.data.store.price -%}{%- assign buy_label = t.buy | append: ' · $' | append: site.data.store.price -%}{%- else -%}{%- assign buy_label = t.get -%}{%- endif -%}
+{%- assign page_desc = t.description -%}
+{%- assign metric_count = site.data.metrics.metrics.size -%}
+{%- assign mt = site.data.metrics.text[page.lang] -%}
+<!doctype html>
+<html lang="{{ lang.hreflang }}"{% if lang.dir %} dir="{{ lang.dir }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.title }}</title>
+  <meta name="description" content="{{ t.description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="William Warby">
+  <meta name="theme-color" content="#0a0b12">
+  <link rel="canonical" href="{{ site.url }}{{ base }}">
+  {%- for l in site.data.languages %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}/{% if l.code != 'en' %}{{ l.code }}/{% endif %}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pacemaker">
+  <meta property="og:locale" content="{{ t.locale }}">
+  <meta property="og:title" content="{{ t.og_title }}">
+  <meta property="og:description" content="{{ t.og_description }}">
+  <meta property="og:url" content="{{ site.url }}{{ base }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap">
+  {%- include structured-data.html %}
+  <link rel="stylesheet" href="/assets/site/pacemaker.css">
+</head>
+<body>
+  <a class="skip" href="#features">{{ t.skip }}</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="{{ t.home }}">
+        <span class="brand-mark" aria-hidden="true"><img src="/assets/site/img/icon.png" alt="" width="28" height="28"></span>
+        <span>Pacemaker</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="{{ t.sections }}">
+        <a href="#features">{{ t.nav_features }}</a>
+        <a href="#fields">{{ t.nav_fields }}</a>
+        <a href="#screens">{{ t.nav_screens }}</a>
+        <a href="#installation">{{ t.nav_setup }}</a>
+        <a href="#faq">{{ t.nav_faq }}</a>
+        <a href="#devices">{{ t.nav_devices }}</a>
+        <a href="#changelog">{{ t.nav_changelog }}</a>
+      </nav>
+      <details class="lang-menu" data-lang-menu>
+        <summary aria-label="{{ t.language }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
+        <ul>{% for l in site.data.languages %}<li><a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}"{% if l.code == lang.code %} aria-current="page"{% endif %}>{{ l.name }}</a></li>{% endfor %}</ul>
+      </details>
+      {%- if store_url != '' %}
+      <a class="btn btn--sm btn--accent" href="{{ store_url }}" target="_blank" rel="noopener">{{ buy_label }}</a>
+      {%- else %}
+      <a class="btn btn--sm btn--accent" href="#download">{{ t.get }}</a>
+      {%- endif %}
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-links" data-nav-menu><span class="visually-hidden">{{ t.menu }}</span><span class="nav-menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero">
+      <div class="topo" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          {%- if store_url != '' %}
+          <a class="pill" href="#changelog"><span class="pill-dot"></span>{{ t.pill_new | replace: '%version%', latest_version }}</a>
+          {%- else %}
+          <a class="pill" href="#download"><span class="pill-dot"></span>{{ t.pill_soon }}</a>
+          {%- endif %}
+          <h1 class="hero-title">{{ t.hero_title }}</h1>
+          <p class="hero-lede">{{ t.hero_lede }}</p>
+          <div class="hero-cta" id="download">
+            {%- if store_url != '' %}
+            <a class="store-badge" href="{{ store_url }}" target="_blank" rel="noopener"><img src="/assets/site/img/available-connect-iq-badge.svg" alt="{{ t.badge_alt }}" width="270" height="56"></a>
+            {%- else %}
+            <span class="soon">{{ t.soon_store }}</span>
+            {%- endif %}
+            <a class="btn btn--ghost" href="#features">{{ t.how }} <span aria-hidden="true">→</span></a>
+          </div>
+          {%- if store_url != '' and site.data.store.rating %}
+          <div class="hero-proof">
+            <a class="rating" href="{{ store_url }}" target="_blank" rel="noopener"><span class="rating-stars" aria-hidden="true">★</span> {{ t.rating | replace: '%rating%', site.data.store.rating | replace: '%reviews%', site.data.store.reviews }}</a>
+          </div>
+          {%- endif %}
+        </div>
+        <div class="hero-visual">
+          <div class="ripples" aria-hidden="true"><span></span><span></span><span></span></div>
+          {% include watch.html class="watch--hero" %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── STATS ───────────── -->
+    <section class="stats" aria-label="{{ t.stats_label }}">
+      <div class="wrap stats-grid">
+        <div class="stat"><span class="stat-n">{{ model_floor }}+</span><span class="stat-l">{{ t.stat_watches }}</span></div>
+        <div class="stat"><span class="stat-n">{{ metric_count }}</span><span class="stat-l">{{ t.stat_metrics }}</span></div>
+        <div class="stat"><span class="stat-n">6</span><span class="stat-l">{{ t.stat_fields }}</span></div>
+        <div class="stat"><span class="stat-n">{{ site.data.languages.size }}</span><span class="stat-l">{{ t.stat_languages }}</span></div>
+      </div>
+    </section>
+
+    <!-- ───────────── FEATURES ───────────── -->
+    <section class="section section--dark" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.features_eyebrow }}</p>
+          <h2>{{ t.features_title }}</h2>
+          <p class="lede">{{ t.features_lede }}</p>
+        </div>
+
+        <div class="explore">
+          <div class="explore-watch">
+            {% include watch.html class="watch--explore" %}
+            <div class="toggles" role="group" aria-label="{{ t.try_settings }}">
+              <button type="button" class="toggle" data-toggle="light" aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+              <button type="button" class="toggle" data-toggle="miles" aria-pressed="false"><span class="toggle-k">{{ t.toggle_units }}</span><span class="toggle-v" data-on="{{ t.toggle_miles }}" data-off="{{ t.toggle_km }}">{{ t.toggle_km }}</span></button>
+              <button type="button" class="toggle" data-toggle="fields" aria-pressed="false"><span class="toggle-k">{{ t.toggle_fields }}</span><span class="toggle-v" data-on="3" data-off="6">6</span></button>
+              <button type="button" class="toggle" data-toggle="paused" aria-pressed="false"><span class="toggle-k">{{ t.toggle_demo }}</span><span class="toggle-v" data-on="{{ t.toggle_paused }}" data-off="{{ t.toggle_live }}">{{ t.toggle_live }}</span></button>
+            </div>
+          </div>
+
+          <ol class="explore-list" data-explore>
+            <li><button type="button" data-region="finish"><span class="ex-n">01</span><span class="ex-t">{{ t.ex1_title }}</span><span class="ex-d">{{ t.ex1_text }}</span></button></li>
+            <li><button type="button" data-region="pace"><span class="ex-n">02</span><span class="ex-t">{{ t.ex2_title }}</span><span class="ex-d">{{ t.ex2_text }}</span></button></li>
+            <li><button type="button" data-region="delta"><span class="ex-n">03</span><span class="ex-t">{{ t.ex3_title }}</span><span class="ex-d">{{ t.ex3_text }}</span></button></li>
+            <li><button type="button" data-region="remaining"><span class="ex-n">04</span><span class="ex-t">{{ t.ex4_title }}</span><span class="ex-d">{{ t.ex4_text }}</span></button></li>
+            <li><button type="button" data-region="top"><span class="ex-n">05</span><span class="ex-t">{{ t.ex5_title }}</span><span class="ex-d">{{ t.ex5_text }}</span></button></li>
+            <li><button type="button" data-region=""><span class="ex-n">06</span><span class="ex-t">{{ t.ex6_title }}</span><span class="ex-d">{{ t.ex6_text | replace: '%count%', metric_count }}</span></button></li>
+          </ol>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3h5v5"/></svg></div>
+            <h3>{{ t.card1_title }}</h3>
+            <p>{{ t.card1_text }}</p>
+          </article>
+          <article class="card">
+            <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/></svg></div>
+            <h3>{{ t.card2_title }}</h3>
+            <p>{{ t.card2_text }}</p>
+          </article>
+          <article class="card">
+            <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+            <h3>{{ t.card3_title }}</h3>
+            <p>{{ t.card3_text }}</p>
+          </article>
+          <article class="card">
+            <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+            <h3>{{ t.card4_title | replace: '%count%', site.data.languages.size }}</h3>
+            <p>{{ t.card4_text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FIELDS: composer and gallery ───────────── -->
+    <section class="section section--ink" id="fields">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.fields_eyebrow | replace: '%count%', metric_count }}</p>
+          <h2>{{ t.fields_title }}</h2>
+          <p class="lede">{{ t.fields_lede | replace: '%count%', metric_count }}</p>
+        </div>
+
+        <div class="composer" data-composer hidden>
+          <div class="composer-watch">{% include watch.html class="watch--composer" %}</div>
+          <div class="composer-panel">
+            <h3>{{ t.composer_title }}</h3>
+            <p class="composer-hint">{{ t.composer_hint }}</p>
+            <div class="slots">
+              {%- for slot in mt.slots %}
+              <label class="slot"><span>{{ slot }}</span><select data-slot="{{ forloop.index0 }}"></select></label>
+              {%- endfor %}
+            </div>
+            <div class="composer-actions">
+              <button type="button" class="toggle" data-composer-light aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" data-composer-reset>{{ t.composer_reset }}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-groups">
+          {%- assign group_order = "7,1,0,3,2,4,5,6" | split: "," -%}
+          {%- for g in group_order %}
+          {%- assign gi = g | plus: 0 %}
+          <section class="field-group field-group--{{ site.data.metrics.groups[gi] }}">
+            <h3>{{ t.field_groups[gi] }}</h3>
+            <ul>
+              {%- for id in site.data.metrics.order %}
+              {%- assign m = site.data.metrics.metrics[id] %}
+              {%- if m.group == gi %}
+              <li><button type="button" class="field" data-metric="{{ id }}"><img src="/assets/site/img/metrics/{{ id }}-dark.svg" alt="" width="36" height="36" loading="lazy"><span class="field-name">{{ mt.names[id] }}</span><span class="field-label">{{ mt.labels[id] }}</span></button></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+          </section>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── SPLITS BAND ───────────── -->
+    <section class="band">
+      <div class="band-splits" aria-hidden="true">
+        <div class="split"><span>1 km</span><span class="split-bar"><span style="--w: 92%"></span></span><strong>4:56</strong></div>
+        <div class="split"><span>2 km</span><span class="split-bar"><span style="--w: 88%"></span></span><strong>4:58</strong></div>
+        <div class="split is-slow"><span>3 km</span><span class="split-bar"><span style="--w: 97%"></span></span><strong>5:07</strong></div>
+        <div class="split"><span>4 km</span><span class="split-bar"><span style="--w: 90%"></span></span><strong>4:57</strong></div>
+        <div class="split"><span>5 km</span><span class="split-bar"><span style="--w: 80%"></span></span><strong>4:49</strong></div>
+        <div class="split-total"><span>{{ t.finish }}</span><span>24:47</span></div>
+      </div>
+      <div class="band-copy">
+        <p class="eyebrow">{{ t.band_eyebrow }}</p>
+        <h2>{{ t.band_title }}</h2>
+        <p>{{ t.band_text }}</p>
+      </div>
+    </section>
+
+    <!-- ───────────── SCREENS ───────────── -->
+    <section class="section section--sand" id="screens">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{{ t.screens_eyebrow }}</p>
+          <h2>{{ t.screens_title }}</h2>
+          <p class="lede">{{ t.screens_lede }}</p>
+        </div>
+      </div>
+      <div class="gallery" tabindex="0" aria-label="{{ t.screens_label }}">
+        <figure>{% include watch.html %}<figcaption><strong>{{ t.six_fields }}</strong> {{ t.dark }}</figcaption></figure>
+        <figure>{% include watch.html fields=3 %}<figcaption><strong>{{ t.three_fields }}</strong> {{ t.dark }}</figcaption></figure>
+        <figure>{% include watch.html light=true miles=true %}<figcaption><strong>{{ t.six_fields }}</strong> {{ t.light_miles }}</figcaption></figure>
+        <figure>{% include watch.html fields=3 light=true %}<figcaption><strong>{{ t.three_fields }}</strong> {{ t.light }}</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ───────────── SETUP ───────────── -->
+    <section class="section section--light" id="installation">
+      <a id="help" aria-hidden="true"></a>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.setup_eyebrow }}</p>
+          <h2>{{ t.setup_title }}</h2>
+          <p class="lede">{{ t.setup_lede }}</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">1</span>
+            <h3>{{ t.step1_title }}</h3>
+            <p>{{ t.step1_text }}</p>
+          </li>
+          <li class="step">
+            <span class="step-n">2</span>
+            <h3>{{ t.step2_title }}</h3>
+            <p>{{ t.step2_text }}</p>
+          </li>
+          <li class="step">
+            <span class="step-n">3</span>
+            <h3>{{ t.step3_title }}</h3>
+            <p>{{ t.step3_text }}</p>
+          </li>
+        </ol>
+
+        <div class="guide" data-guide>
+          <div class="guide-head">
+            <h3>{{ t.guide_title }}</h3>
+            <p>{{ t.guide_text }}</p>
+          </div>
+          <div class="guide-body" data-guide-source>
+            {{ install_md | markdownify }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="section section--sand" id="faq">
+      <div class="wrap faq-grid">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.nav_faq }}</p>
+          <h2>{{ t.faq_title }}</h2>
+          <p class="lede">{{ t.faq_lede }}</p>
+        </div>
+        <div class="faq">
+          {%- for item in faq_items offset: 1 -%}
+            {%- assign q = item | split: '**' | first -%}
+            {%- assign a = item | remove_first: q | remove_first: '**' | replace: '
+  - ', '
+- ' | strip %}
+          <details class="faq-item">
+            <summary><span>{{ q | strip }}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-a">{{ a | markdownify }}</div>
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── DEVICES ───────────── -->
+    <section class="section section--dark" id="devices">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">{{ t.devices_eyebrow }}</p>
+            <h2>{{ t.devices_title }}</h2>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">{{ t.search_label }}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" data-device-search>
+          </label>
+        </div>
+        <div class="devices" data-devices>
+          {%- for line in device_lines -%}
+            {%- assign head = line | slice: 0, 3 -%}
+            {%- if head == '- *' -%}
+              {%- assign family = line | split: ':** ' | first | remove_first: '- **' -%}
+              {%- assign models = line | split: ':** ' | last | strip | split: '; ' %}
+          <div class="family" data-family="{{ family | escape }}">
+            <h3>{{ family }}</h3>
+            <ul>{% for m in models %}<li>{{ m | strip }}</li>{% endfor %}</ul>
+          </div>
+            {%- endif -%}
+          {%- endfor %}
+        </div>
+        <button type="button" class="devices-more" data-devices-more>{{ t.show_all }}</button>
+        <p class="devices-empty" data-devices-empty hidden>{{ t.no_match }}</p>
+        <p class="devices-note">{{ t.devices_note }}</p>
+      </div>
+    </section>
+
+    <!-- ───────────── LANGUAGES ───────────── -->
+    <section class="langs" id="languages" aria-label="{{ t.languages_label }}">
+      <button type="button" class="langs-pause" aria-pressed="false" data-langs-pause>{{ t.pause }}</button>
+      <div class="langs-track">
+        <div class="langs-row">{% for l in site.data.languages %}<a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}"{% if l.code == lang.code %} aria-current="page"{% endif %}>{{ l.name }}</a>{% endfor %}</div>
+        <div class="langs-row" aria-hidden="true">{% for l in site.data.languages %}<a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}" tabindex="-1" lang="{{ l.hreflang }}">{{ l.name }}</a>{% endfor %}</div>
+      </div>
+    </section>
+
+    <!-- ───────────── CHANGELOG ───────────── -->
+    <section class="section section--light" id="changelog">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.nav_changelog }}</p>
+          <h2>{{ t.changelog_title }}</h2>
+        </div>
+        <div class="releases">
+          {%- for rel in releases offset: 1 -%}
+            {%- assign version = rel | split: '
+' | first | strip -%}
+            {%- assign notes = rel | remove_first: version | replace: '
+    - ', '
+- ' | strip -%}
+            {%- if forloop.first %}
+          <article class="release release--latest">
+            <div class="release-v"><span class="tag">{{ t.latest }}</span><span class="v">v{{ version }}</span></div>
+            <div class="release-notes">{{ notes | markdownify }}</div>
+          </article>
+            {%- if forloop.length > 1 %}
+          <details class="older">
+            <summary>{{ t.earlier }}</summary>
+            <div class="older-list">
+            {%- endif -%}
+            {%- else %}
+              <article class="release">
+                <div class="release-v"><span class="v">v{{ version }}</span></div>
+                <div class="release-notes">{{ notes | markdownify }}</div>
+              </article>
+            {%- endif -%}
+            {%- if forloop.last and forloop.length > 1 %}
+            </div>
+          </details>
+            {%- endif -%}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── CTA ───────────── -->
+    <section class="section section--dark section--cta" id="contact">
+      <div class="topo topo--soft" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="cta">
+          <h2>{{ t.cta_title }}</h2>
+          {%- if store_url != '' %}
+          <p class="lede">{{ t.cta_live }}</p>
+          <a class="store-badge store-badge--lg" href="{{ store_url }}" target="_blank" rel="noopener"><img src="/assets/site/img/available-connect-iq-badge.svg" alt="{{ t.badge_alt }}" width="309" height="64"></a>
+          {%- else %}
+          <p class="lede">{{ t.cta_soon }}</p>
+          <span class="soon">{{ t.soon }}</span>
+          {%- endif %}
+        </div>
+        <div class="cards cards--3">
+          <article class="card">
+            <h3>{{ t.help_title }}</h3>
+            {%- if store_url != '' %}<p>{{ t.help_live | replace: '%url%', store_url }}</p>{%- else %}<p>{{ t.help_soon }}</p>{%- endif %}
+          </article>
+          <article class="card">
+            <h3>{{ t.lang_title }}</h3>
+            <p>{{ t.lang_text }}</p>
+          </article>
+          <article class="card">
+            <h3>{{ t.also_title }}</h3>
+            <p>{{ t.also_text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="credits">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><img src="/assets/site/img/icon.png" alt="" width="28" height="28"></span><span>Pacemaker</span></a>
+        <p class="byline">{{ t.byline }}</p>
+        <p>{{ t.rights }}</p>
+      </div>
+      <div class="credits">
+        <p>{{ t.credits }}</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }}, your_watch: {{ t.your_watch | jsonify }}, easiest: {{ t.easiest | jsonify }}, play: {{ t.play | jsonify }}, pause: {{ t.pause | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, mirror: {{ site.data.metrics.metrics | map: "mirror" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }} };</script>
+  <script src="/assets/site/pacemaker.js" defer></script>
+</body>
+</html>
