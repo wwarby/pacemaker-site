@@ -195,4 +195,22 @@ step or workflow: push to `main` and the site updates within a minute or two.
   app repository checkout).
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
 
+### Languages
+The site is in the same 36 languages as the app. English lives at `/`, every other language at `/<code>/`
+(for example `/de/` or `/zh-hans/`).
+
+- `_data/languages.yml` lists the languages: folder code, the app's `resources-<ciq>` folder, native name,
+  `hreflang`, and `dir: rtl` for Arabic and Hebrew.
+- `_data/i18n/<code>.yml` holds every interface string for a language, with the same keys as `en.yml`.
+  `watch_pace` and `watch_finish` must match the app's `LabelPace` and `LabelFinish` so the mock-ups match the watch.
+- `_includes/readme/<code>.md` is the translated setup guide, FAQ and changelog, with the same `<a name="...">`
+  markers as this README. The device list on every page comes from this README.
+- `_includes/home.html` is the page itself; `index.html` and the generated `index-<code>.html` files only choose a
+  language and a README.
+- After adding a language or a string, run `python3 scripts/language_pages.py` to create any missing
+  `index-<code>.html` pages, then `python3 scripts/language_pages.py --check` to find missing files, keys or markers.
+- When this README's setup guide, FAQ or changelog changes, make the same change in each `_includes/readme/<code>.md`.
+  Garmin's own menu names differ by language; the translated guides use the names we expect, and corrections from
+  native speakers are welcome.
+
 The app itself is closed source. © William Warby. All rights reserved.

@@ -2,9 +2,15 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for page_lang in site.data.languages %}
   <url>
-    <loc>{{ site.url }}/</loc>
+    <loc>{{ site.url }}/{% if page_lang.code != 'en' %}{{ page_lang.code }}/{% endif %}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    {%- for l in site.data.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}/{% if l.code != 'en' %}{{ l.code }}/{% endif %}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
   </url>
+{%- endfor %}
 </urlset>

@@ -661,3 +661,13 @@ strong { font-weight: 650; }
 
 /* Right-to-left languages: mirror the few directional details. */
 [dir="rtl"] .btn span[aria-hidden="true"] { display: inline-block; transform: scaleX(-1); }
+/* The watch is a screen, not text: it always reads left to right. */
+[dir="rtl"] .watch { direction: ltr; }
+[dir="rtl"] .step:not(:last-child)::after { right: auto; left: -14px; transform: rotate(-135deg); }
+@media (max-width: 860px) {
+  [dir="rtl"] .step:not(:last-child)::after { left: auto; right: 50px; transform: rotate(135deg); }
+}
+
+/* Chinese, Japanese and Korean: break headings only at phrase boundaries (<wbr> or spaces). */
+:lang(ja) .hero-title, :lang(zh) .hero-title, :lang(ko) .hero-title,
+:lang(ja) h2, :lang(zh) h2, :lang(ko) h2 { word-break: keep-all; letter-spacing: 0; line-height: 1.08; }
