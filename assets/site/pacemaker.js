@@ -3,7 +3,10 @@
   "use strict";
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ICONS = "assets/site/img/icons/";
+  var ICONS = "/assets/site/img/icons/";
+  // Page text in the page language (set by _includes/home.html), English fallback.
+  var T = window.PACEMAKER_TEXT || {};
+  function tr(key, fallback) { return T[key] || fallback; }
   var GOAL_M = 5000;
   var GOAL_S = 25 * 60;
   var MILE = 1609.344;
@@ -69,17 +72,17 @@
         '<line x1="130" y1="0" x2="130" y2="86.5"/><line x1="130" y1="86.5" x2="130" y2="173.5"/><line x1="130" y1="173.5" x2="130" y2="260"/></g>');
       g.push('<g data-r="top">' + img("heart-rate", L, 98, 18, 24) + img("cadence", L, 138, 18, 24) +
         text("s-t", 122, 76, 31, "end", "hr", v.hr) + text("s-t", 138, 76, 31, "start", "cad", v.cad) + "</g>");
-      g.push('<g data-r="pace">' + text("s-l", 70, 106, 13, "middle", "", "PACE") + text("s-t " + goal, 70, 152, 40, "middle", "pace", v.pace) + "</g>");
-      g.push('<g data-r="finish">' + text("s-l", 190, 106, 13, "middle", "", "FINISH") + text("s-t " + goal, 190, 152, 40, "middle", "finish", v.finish) + "</g>");
+      g.push('<g data-r="pace">' + text("s-l", 70, 106, 13, "middle", "", tr("watch_pace", "PACE")) + text("s-t " + goal, 70, 152, 40, "middle", "pace", v.pace) + "</g>");
+      g.push('<g data-r="finish">' + text("s-l", 190, 106, 13, "middle", "", tr("watch_finish", "FINISH")) + text("s-t " + goal, 190, 152, 40, "middle", "finish", v.finish) + "</g>");
       g.push('<g data-r="remaining">' + text("s-t", 122, 208, 31, "end", "remaining", v.remaining) + img("finish", L, 98, 216, 24) + "</g>");
       g.push('<g data-r="delta">' + text("s-t " + goal, 138, 208, 31, "start", "paceDelta", v.paceDelta) + img("pace", L, 138, 216, 24) + "</g>");
     } else {
       g.push('<g class="s-lines"><line x1="0" y1="86.5" x2="260" y2="86.5"/><line x1="0" y1="173.5" x2="260" y2="173.5"/></g>');
       g.push('<g data-r="top">' + img("heart-rate", L, 70, 46, 24) + img("heart-rate", L, 166, 46, 24) + text("s-t", 130, 70, 34, "middle", "hr", v.hr) + "</g>");
-      g.push('<g data-r="pace">' + text("s-l", 130, 106, 13, "middle", "", "PACE") + text("s-t " + goal, 130, 160, 56, "middle", "pace", v.pace) + "</g>");
+      g.push('<g data-r="pace">' + text("s-l", 130, 106, 13, "middle", "", tr("watch_pace", "PACE")) + text("s-t " + goal, 130, 160, 56, "middle", "pace", v.pace) + "</g>");
       g.push('<g data-r="finish">' + img("finish-reverse", L, 52, 194, 24) + img("finish", L, 184, 194, 24) + text("s-t " + goal, 130, 218, 34, "middle", "finishDelta", v.finishDelta) + "</g>");
     }
-    return '<svg class="screen" viewBox="0 0 260 260" role="img" aria-label="The Pacemaker data field during a 5K race">' +
+    return '<svg class="screen" viewBox="0 0 260 260" role="img" aria-label="' + tr("screen_label", "The Pacemaker data field during a 5K race").replace(/"/g, "&quot;") + '">' +
       '<defs><clipPath id="clip-' + id + '"><circle cx="130" cy="130" r="130"/></clipPath></defs>' +
       '<g clip-path="url(#clip-' + id + ')">' + g.join("") + "</g></svg>";
   }
@@ -255,7 +258,7 @@
       pick.className = "guide-pick";
       var pickLabel = document.createElement("label");
       pickLabel.htmlFor = "guide-select";
-      pickLabel.textContent = "Your watch";
+      pickLabel.textContent = tr("your_watch", "Your watch");
       var pickSelect = document.createElement("select");
       pickSelect.id = "guide-select";
       pick.appendChild(pickLabel); pick.appendChild(pickSelect);
@@ -271,10 +274,11 @@
         t.setAttribute("role", "tab");
         t.setAttribute("aria-controls", "guide-panel");
         var label = g.title.replace(/^Option [A-Z]:\s*/i, "").replace(/^Using the\s+/i, "");
-        var rec = /\(recommended\)/i.test(label);
+        // The phone app method is the easiest; translations name it plainly.
+        var rec = g.anchors.indexOf("install-phone-app") !== -1;
         label = label.replace(/\s*\(recommended\)/i, "");
         t.textContent = label;
-        if (rec) { var r = document.createElement("span"); r.className = "rec"; r.textContent = "Easiest"; t.appendChild(r); }
+        if (rec) { var r = document.createElement("span"); r.className = "rec"; r.textContent = tr("easiest", "Easiest"); t.appendChild(r); }
         var opt = document.createElement("option");
         opt.value = String(i);
         opt.textContent = label;
@@ -332,13 +336,20 @@
     }
   }
 
+  // ───────── Language menu: close on outside click or Escape ─────────
+  var langMenu = document.querySelector("[data-lang-menu]");
+  if (langMenu) {
+    document.addEventListener("click", function (e) { if (langMenu.open && !langMenu.contains(e.target)) { langMenu.open = false; } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
+  }
+
   // ───────── Languages marquee ─────────
   var langs = document.querySelector("[data-langs-pause]");
   if (langs) {
     langs.addEventListener("click", function () {
       var p = langs.getAttribute("aria-pressed") !== "true";
       langs.setAttribute("aria-pressed", p ? "true" : "false");
-      langs.textContent = p ? "Play" : "Pause";
+      langs.textContent = p ? tr("play", "Play") : tr("pause", "Pause");
       langs.parentElement.classList.toggle("is-paused", p);
     });
   }

@@ -4,7 +4,7 @@
   Uses variables assigned at the top of index.html (store_url, latest_version,
   faq_items, page_desc).
 {%- endcomment -%}
-{%- assign site_url = site.url | append: '/' %}
+{%- assign site_url = site.url | append: base %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -15,7 +15,7 @@
         "url": "{{ site_url }}",
         "name": "Pacemaker",
         "description": {{ page_desc | jsonify }},
-        "inLanguage": "en",
+        "inLanguage": {{ lang.hreflang | jsonify }},
         "publisher": { "@id": "{{ site_url }}#author" }
       },
       {
