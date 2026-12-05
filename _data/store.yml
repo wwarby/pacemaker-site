@@ -1,0 +1,12 @@
+# Connect IQ Store details shown on pacemaker.wwarby.com and in its structured data.
+# Leave url empty until Pacemaker is published: the page then says "coming soon"
+# instead of showing store badges, prices and ratings.
+# Once live, refresh the figures at each release:
+#   curl -s https://apps.garmin.com/api/appsLibraryExternalServices/api/asw/apps/<app-id> \
+#     | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['averageRating'], d['reviewCount'], d['downloadCount'])"
+url:
+price:        # e.g. "4.99", shown as a buy button label when set
+currency: USD
+rating:
+reviews:
+downloads:

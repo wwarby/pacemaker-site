@@ -1,0 +1,15 @@
+{%- comment -%}
+  A watch mock-up. pacemaker.js draws the data field into the bezel and keeps
+  it updated with a simulated 5K race.
+  Parameters: class, fields (6 or 3), light (true/false), miles (true/false).
+{%- endcomment -%}
+<div class="watch {{ include.class }}" data-watch data-fields="{{ include.fields | default: 6 }}" data-light="{{ include.light | default: false }}" data-miles="{{ include.miles | default: false }}">
+  <span class="watch-strap" aria-hidden="true"></span>
+  <span class="watch-lugs" aria-hidden="true"></span>
+  <span class="watch-btn" style="--a: 212deg" aria-hidden="true"></span>
+  <span class="watch-btn" style="--a: 160deg" aria-hidden="true"></span>
+  <span class="watch-btn" style="--a: 132deg" aria-hidden="true"></span>
+  <span class="watch-btn watch-btn--start" style="--a: -32deg" aria-hidden="true"></span>
+  <span class="watch-btn" style="--a: 32deg" aria-hidden="true"></span>
+  <div class="watch-bezel"><noscript>Pacemaker on a Garmin watch</noscript></div>
+</div>

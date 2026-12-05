@@ -1,0 +1,11 @@
+title: Pacemaker
+description: A Garmin Connect IQ data field that predicts your finish time and shows whether you're on pace for your goal.
+url: https://pacemaker.wwarby.com
+
+# Only the website is published. README.md is read into index.html at build
+# time (include_relative), so it stays out of the output itself.
+exclude:
+  - README.md
+  - scripts
+  - Gemfile
+  - Gemfile.lock
