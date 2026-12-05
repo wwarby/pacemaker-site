@@ -191,6 +191,9 @@ step or workflow: push to `main` and the site updates within a minute or two.
   languages or changelog. The latest changelog entry shows as the version in the hero.
 - `_data/store.yml` holds the Connect IQ Store link and figures. Leave `url` empty until the app is published and the
   page shows "coming soon"; fill it in and the store badges, buy buttons and rating appear.
+- Refresh the field gallery, the "Build your screen" demo and their icons after adding or changing a metric in the app:
+  `python3 scripts/sync_metrics.py ../pacemaker`. It writes `_data/metrics.json` (names and labels in every language,
+  straight from the app's strings) and `assets/site/img/metrics/`.
 - Refresh the device list after adding watches to the app: `python3 scripts/sync_devices.py ../pacemaker` (path to the
   app repository checkout).
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.

@@ -28,6 +28,8 @@
 {%- assign store_url = site.data.store.url | default: '' -%}
 {%- if site.data.store.price -%}{%- assign buy_label = t.buy | append: ' · $' | append: site.data.store.price -%}{%- else -%}{%- assign buy_label = t.get -%}{%- endif -%}
 {%- assign page_desc = t.description -%}
+{%- assign metric_count = site.data.metrics.metrics.size -%}
+{%- assign mt = site.data.metrics.text[page.lang] -%}
 <!doctype html>
 <html lang="{{ lang.hreflang }}"{% if lang.dir %} dir="{{ lang.dir }}"{% endif %}>
 <head>
@@ -69,6 +71,7 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="{{ t.sections }}">
         <a href="#features">{{ t.nav_features }}</a>
+        <a href="#fields">{{ t.nav_fields }}</a>
         <a href="#screens">{{ t.nav_screens }}</a>
         <a href="#installation">{{ t.nav_setup }}</a>
         <a href="#faq">{{ t.nav_faq }}</a>
@@ -126,7 +129,7 @@
     <section class="stats" aria-label="{{ t.stats_label }}">
       <div class="wrap stats-grid">
         <div class="stat"><span class="stat-n">{{ model_floor }}+</span><span class="stat-l">{{ t.stat_watches }}</span></div>
-        <div class="stat"><span class="stat-n">22</span><span class="stat-l">{{ t.stat_metrics }}</span></div>
+        <div class="stat"><span class="stat-n">{{ metric_count }}</span><span class="stat-l">{{ t.stat_metrics }}</span></div>
         <div class="stat"><span class="stat-n">6</span><span class="stat-l">{{ t.stat_fields }}</span></div>
         <div class="stat"><span class="stat-n">{{ site.data.languages.size }}</span><span class="stat-l">{{ t.stat_languages }}</span></div>
       </div>
@@ -158,7 +161,7 @@
             <li><button type="button" data-region="delta"><span class="ex-n">03</span><span class="ex-t">{{ t.ex3_title }}</span><span class="ex-d">{{ t.ex3_text }}</span></button></li>
             <li><button type="button" data-region="remaining"><span class="ex-n">04</span><span class="ex-t">{{ t.ex4_title }}</span><span class="ex-d">{{ t.ex4_text }}</span></button></li>
             <li><button type="button" data-region="top"><span class="ex-n">05</span><span class="ex-t">{{ t.ex5_title }}</span><span class="ex-d">{{ t.ex5_text }}</span></button></li>
-            <li><button type="button" data-region=""><span class="ex-n">06</span><span class="ex-t">{{ t.ex6_title }}</span><span class="ex-d">{{ t.ex6_text }}</span></button></li>
+            <li><button type="button" data-region=""><span class="ex-n">06</span><span class="ex-t">{{ t.ex6_title }}</span><span class="ex-d">{{ t.ex6_text | replace: '%count%', metric_count }}</span></button></li>
           </ol>
         </div>
 
@@ -183,6 +186,52 @@
             <h3>{{ t.card4_title | replace: '%count%', site.data.languages.size }}</h3>
             <p>{{ t.card4_text }}</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FIELDS: composer and gallery ───────────── -->
+    <section class="section section--ink" id="fields">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{{ t.fields_eyebrow | replace: '%count%', metric_count }}</p>
+          <h2>{{ t.fields_title }}</h2>
+          <p class="lede">{{ t.fields_lede | replace: '%count%', metric_count }}</p>
+        </div>
+
+        <div class="composer" data-composer hidden>
+          <div class="composer-watch">{% include watch.html class="watch--composer" %}</div>
+          <div class="composer-panel">
+            <h3>{{ t.composer_title }}</h3>
+            <p class="composer-hint">{{ t.composer_hint }}</p>
+            <div class="slots">
+              {%- for slot in mt.slots %}
+              <label class="slot"><span>{{ slot }}</span><select data-slot="{{ forloop.index0 }}"></select></label>
+              {%- endfor %}
+            </div>
+            <div class="composer-actions">
+              <button type="button" class="toggle" data-composer-light aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" data-composer-reset>{{ t.composer_reset }}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-groups">
+          {%- assign group_order = "7,1,0,3,2,4,5,6" | split: "," -%}
+          {%- for g in group_order %}
+          {%- assign gi = g | plus: 0 %}
+          <section class="field-group field-group--{{ site.data.metrics.groups[gi] }}">
+            <h3>{{ t.field_groups[gi] }}</h3>
+            <ul>
+              {%- for id in site.data.metrics.order %}
+              {%- assign m = site.data.metrics.metrics[id] %}
+              {%- if m.group == gi %}
+              <li><button type="button" class="field" data-metric="{{ id }}"><img src="/assets/site/img/metrics/{{ id }}-dark.svg" alt="" width="36" height="36" loading="lazy"><span class="field-name">{{ mt.names[id] }}</span><span class="field-label">{{ mt.labels[id] }}</span></button></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+          </section>
+          {%- endfor %}
         </div>
       </div>
     </section>
@@ -410,6 +459,7 @@
   </footer>
 
   <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }}, your_watch: {{ t.your_watch | jsonify }}, easiest: {{ t.easiest | jsonify }}, play: {{ t.play | jsonify }}, pause: {{ t.pause | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, mirror: {{ site.data.metrics.metrics | map: "mirror" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }} };</script>
   <script src="/assets/site/pacemaker.js" defer></script>
 </body>
 </html>

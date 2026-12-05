@@ -3,7 +3,7 @@
   "use strict";
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ICONS = "/assets/site/img/icons/";
+  var METRIC_ICONS = "/assets/site/img/metrics/";
   // Page text in the page language (set by _includes/home.html), English fallback.
   var T = window.PACEMAKER_TEXT || {};
   function tr(key, fallback) { return T[key] || fallback; }
@@ -12,8 +12,9 @@
   var MILE = 1609.344;
 
   // ───────── Race simulation ─────────
-  // A runner chasing a 25:00 5K, pace drifting a little either side of target.
-  var race = { t: 312, d: 1090, speed: 3.33, hr: 152, cad: 178 };
+  // A runner chasing a 25:00 5K, pace drifting a little either side of target,
+  // with 1 km auto laps.
+  var race = { t: 312, d: 1090, speed: 3.33, hr: 152, cad: 178, lapT: 296, lapD: 1000, lastT: 296, lastD: 1000, lap: 2, hrSum: 2400, n: 16 };
 
   function step(dt) {
     race.t += dt;
@@ -22,7 +23,12 @@
     race.d += race.speed * dt;
     race.hr = Math.round(150 + wobble * 30 + Math.min(race.t / 120, 8));
     race.cad = Math.round(177 + wobble * 12);
-    if (race.d >= GOAL_M) { race.t = 0; race.d = 0; }
+    race.hrSum += race.hr; race.n += 1;
+    if (race.d - race.lapD >= 1000) {
+      race.lastT = race.t - race.lapT; race.lastD = race.d - race.lapD;
+      race.lapT = race.t; race.lapD = race.d; race.lap += 1; race.hrSum = 0; race.n = 0;
+    }
+    if (race.d >= GOAL_M) { race = { t: 0, d: 0, speed: 3.36, hr: 140, cad: 176, lapT: 0, lapD: 0, lastT: 0, lastD: 0, lap: 1, hrSum: 0, n: 0 }; }
   }
 
   function clock(sec, signed) {
@@ -34,57 +40,115 @@
     return sign + (h ? h + ":" : "") + mm + ":" + String(s).padStart(2, "0");
   }
 
+  // ───────── Every metric, as the watch would show it now ─────────
+  // Indexed by the app's Metric ids. Each entry is [text, goal] where goal is
+  // null for plain values, true when on target (green) and false when not (red).
   function values(miles) {
-    var unit = miles ? MILE : 1000;
-    var remaining = Math.max(0, GOAL_M - race.d);
-    var predicted = race.t + remaining / race.speed;
-    var pace = unit / race.speed;
-    var left = GOAL_S - race.t;
+    var r = race, unit = miles ? MILE : 1000, feet = miles ? 3.28084 : 1;
+    var remaining = Math.max(0, GOAL_M - r.d);
+    var predicted = r.t + remaining / r.speed;
+    var pace = unit / r.speed;
+    var left = GOAL_S - r.t;
     var required = left > 0 && remaining > 0 ? unit / (remaining / left) : pace;
     var delta = predicted - GOAL_S;
-    return {
-      hr: String(race.hr),
-      cad: String(race.cad),
-      pace: clock(pace),
-      finish: clock(predicted),
-      finishDelta: clock(delta, true),
-      remaining: (remaining / unit).toFixed(2),
-      paceDelta: clock(pace - required, true),
-      onTarget: delta <= 0
-    };
+    var gap = r.t - r.d / GOAL_M * GOAL_S;
+    var goodPace = pace <= required;
+    var dist = function (m) { return (m / unit).toFixed(2); };
+    var whole = function (x) { return String(Math.round(x)); };
+    var zone = 1 + (r.hr - 108) / 16;
+    var now = new Date();
+    var h24 = !/(am|pm)/i.test(now.toLocaleTimeString());
+    var hour = h24 ? String(now.getHours()).padStart(2, "0") : String(now.getHours() % 12 || 12);
+    var lapS = r.t - r.lapT, lapM = r.d - r.lapD;
+    return [
+      [String(r.hr), null], [String(r.cad), null], [whole(r.speed * 74), null], [whole(r.t * 0.205), null],
+      [clock(pace), goodPace], [clock(pace - required, true), goodPace], [dist(r.d), null], [dist(remaining), null],
+      [clock(predicted), delta <= 0], [clock(delta, true), delta <= 0], [clock(r.t), null],
+      [clock(unit * r.t / Math.max(r.d, 1)), null], [clock(lapM > 5 ? unit * lapS / lapM : 0), null],
+      [clock(lapS), null], [dist(lapM), null], [clock(required), null], [clock(gap, true), gap <= 0],
+      [String(Math.floor(zone * 10) / 10).replace(/^(\d)$/, "$1.0"), null],
+      [hour + ":" + String(now.getMinutes()).padStart(2, "0"), null],
+      [whole((12 + r.d / 250) * feet), null], [whole(46 * feet), null], ["82", null],
+      // 22 onwards: the secondary fields.
+      [clock(r.t + 37), null], [clock(r.t - 4), null], [clock(remaining / r.speed), null], [clock(r.lastT), null],
+      [String(r.lap), null], [clock(r.lastD ? unit * r.lastT / r.lastD : 0), null], [clock(unit / 3.94), null],
+      [clock(unit * (r.t - 4) / Math.max(r.d, 1)), null], [dist(r.lastD), null],
+      [(r.speed * 3600 / unit).toFixed(1), null], [(r.d / Math.max(r.t, 1) * 3600 / unit).toFixed(1), null],
+      ["151", null], ["168", null], [whole(r.n ? r.hrSum / r.n : r.hr), null], [whole(r.hr / 1.9), null],
+      ["177", null], ["186", null], [(r.speed * 60 / r.cad * feet).toFixed(miles ? 1 : 2), null],
+      ["248", null], ["312", null], [whole(r.speed * 74 + 3), null], ["756", null],
+      [Math.min(5, 1 + r.t / 600).toFixed(1), null], [whole((9 + r.d / 300) * feet), null],
+      [whole((r.d - r.lapD) / 250 * feet), null]
+    ];
   }
 
   // ───────── Watch rendering ─────────
-  // Positions mirror what the on-watch layout engine produces on a 260px round screen.
-  function img(name, light, x, y, size) {
-    return '<image href="' + ICONS + name + (light ? "-light" : "-dark") + '.svg" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"/>';
-  }
-  function text(cls, x, y, size, anchor, key, content) {
-    return '<text class="' + cls + '" x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="' + anchor + '" data-v="' + key + '">' + content + "</text>";
-  }
+  // Positions mirror what the on-watch layout engine produces on a 260px round
+  // screen. Slots are the app's six settings: top 1, top 2, middle 1, middle 2,
+  // bottom 1, bottom 2. A second slot of -1 (None) lets the first fill the row.
+  var DEFAULT_SLOTS = [0, 1, 4, 8, 7, 5];
+  var THREE_SLOTS = [0, -1, 4, -1, 9, -1];
+  var M = window.PACEMAKER_METRICS || null;
+  var DARK_LABEL = ["#FFB23E", "#3AA0FF", "#AEBBCB", "#FF2A3C", "#FF6A1F", "#34C759", "#9AA4AE", "#A070FF"];
+  var LIGHT_LABEL = ["#B35F00", "#0A4FB0", "#3D4855", "#B0001A", "#B83A00", "#16702C", "#4A525A", "#5A22C8"];
 
-  function screen(id, o, v) {
-    var L = o.light, goal = v.onTarget ? "s-go" : "s-stop";
-    var g = [];
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function icon(id, light, x, y, size, mirror) {
+    var flip = mirror ? ' transform="translate(' + (2 * x + size) + ' 0) scale(-1 1)"' : "";
+    return '<image href="' + METRIC_ICONS + id + (light ? "-light" : "-dark") + '.svg" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"' + flip + "/>";
+  }
+  // Largest font size up to `base` at which the text fits `width`.
+  function fit(textValue, base, width) {
+    var units = 0;
+    for (var i = 0; i < textValue.length; i++) { units += /[0-9]/.test(textValue[i]) ? 0.53 : 0.3; }
+    return Math.min(base, Math.floor(width / Math.max(units, 1)));
+  }
+  function value(v, x, y, base, width, anchor) {
+    var cls = "s-t" + (v[1] === null ? "" : v[1] ? " s-go" : " s-stop");
+    return '<text class="' + cls + '" x="' + x + '" y="' + y + '" font-size="' + fit(v[0], base, width) + '" text-anchor="' + anchor + '">' + esc(v[0]) + "</text>";
+  }
+  function label(id, light, x, y) {
+    var textValue = M ? M.labels[id] : (id === 4 ? tr("watch_pace", "PACE") : tr("watch_finish", "FINISH"));
+    var colour = M ? (light ? LIGHT_LABEL : DARK_LABEL)[M.groups[id]] : "";
+    return '<text class="s-l" x="' + x + '" y="' + y + '" font-size="13" text-anchor="middle"' + (colour ? ' style="fill:' + colour + '"' : "") + ">" + esc(textValue) + "</text>";
+  }
+  function mirrors(id) { return M ? M.mirror[id] : id >= 7 && id <= 9; }
+
+  function screen(id, o, v, slots) {
+    var L = o.light, g = [], lines = [];
     g.push('<rect class="s-bg" width="260" height="260"/>');
-    if (o.fields === 6) {
-      g.push('<g class="s-lines"><line x1="0" y1="86.5" x2="260" y2="86.5"/><line x1="0" y1="173.5" x2="260" y2="173.5"/>' +
-        '<line x1="130" y1="0" x2="130" y2="86.5"/><line x1="130" y1="86.5" x2="130" y2="173.5"/><line x1="130" y1="173.5" x2="130" y2="260"/></g>');
-      g.push('<g data-r="top">' + img("heart-rate", L, 98, 18, 24) + img("cadence", L, 138, 18, 24) +
-        text("s-t", 122, 76, 31, "end", "hr", v.hr) + text("s-t", 138, 76, 31, "start", "cad", v.cad) + "</g>");
-      g.push('<g data-r="pace">' + text("s-l", 70, 106, 13, "middle", "", tr("watch_pace", "PACE")) + text("s-t " + goal, 70, 152, 40, "middle", "pace", v.pace) + "</g>");
-      g.push('<g data-r="finish">' + text("s-l", 190, 106, 13, "middle", "", tr("watch_finish", "FINISH")) + text("s-t " + goal, 190, 152, 40, "middle", "finish", v.finish) + "</g>");
-      g.push('<g data-r="remaining">' + text("s-t", 122, 208, 31, "end", "remaining", v.remaining) + img("finish", L, 98, 216, 24) + "</g>");
-      g.push('<g data-r="delta">' + text("s-t " + goal, 138, 208, 31, "start", "paceDelta", v.paceDelta) + img("pace", L, 138, 216, 24) + "</g>");
-    } else {
-      g.push('<g class="s-lines"><line x1="0" y1="86.5" x2="260" y2="86.5"/><line x1="0" y1="173.5" x2="260" y2="173.5"/></g>');
-      g.push('<g data-r="top">' + img("heart-rate", L, 70, 46, 24) + img("heart-rate", L, 166, 46, 24) + text("s-t", 130, 70, 34, "middle", "hr", v.hr) + "</g>");
-      g.push('<g data-r="pace">' + text("s-l", 130, 106, 13, "middle", "", tr("watch_pace", "PACE")) + text("s-t " + goal, 130, 160, 56, "middle", "pace", v.pace) + "</g>");
-      g.push('<g data-r="finish">' + img("finish-reverse", L, 52, 194, 24) + img("finish", L, 184, 194, 24) + text("s-t " + goal, 130, 218, 34, "middle", "finishDelta", v.finishDelta) + "</g>");
-    }
-    return '<svg class="screen" viewBox="0 0 260 260" role="img" aria-label="' + tr("screen_label", "The Pacemaker data field during a 5K race").replace(/"/g, "&quot;") + '">' +
+    var rows = [[slots[0], slots[1]], [slots[2], slots[3]], [slots[4], slots[5]]];
+    lines.push('<line x1="0" y1="86.5" x2="260" y2="86.5"/><line x1="0" y1="173.5" x2="260" y2="173.5"/>');
+    var regions = [["top", "top"], ["pace", "finish"], ["remaining", "delta"]];
+    rows.forEach(function (row, r) {
+      var a = row[0], b = row[1];
+      if (a < 0) { return; }
+      var half = b >= 0;
+      if (half) { lines.push('<line x1="130" y1="' + (r * 87) + '" x2="130" y2="' + (r * 87 + 86.5) + '"/>'); }
+      if (r === 0) {
+        if (half) {
+          g.push('<g data-r="top">' + icon(a, L, 98, 18, 24) + icon(b, L, 138, 18, 24) +
+            value(v[a], 122, 76, 31, 86, "end") + value(v[b], 138, 76, 31, 86, "start") + "</g>");
+        } else {
+          g.push('<g data-r="top">' + icon(a, L, 70, 46, 24, mirrors(a)) + icon(a, L, 166, 46, 24) + value(v[a], 130, 70, 34, 66, "middle") + "</g>");
+        }
+      } else if (r === 1) {
+        if (half) {
+          g.push('<g data-r="pace">' + label(a, L, 70, 106) + value(v[a], 70, 152, 40, 112, "middle") + "</g>");
+          g.push('<g data-r="finish">' + label(b, L, 190, 106) + value(v[b], 190, 152, 40, 112, "middle") + "</g>");
+        } else {
+          g.push('<g data-r="pace">' + label(a, L, 130, 106) + value(v[a], 130, 160, 56, 236, "middle") + "</g>");
+        }
+      } else if (half) {
+        g.push('<g data-r="remaining">' + value(v[a], 122, 208, 31, 86, "end") + icon(a, L, 98, 216, 24) + "</g>");
+        g.push('<g data-r="delta">' + value(v[b], 138, 208, 31, 86, "start") + icon(b, L, 138, 216, 24) + "</g>");
+      } else {
+        g.push('<g data-r="remaining">' + icon(a, L, 52, 194, 24, mirrors(a)) + icon(a, L, 184, 194, 24) + value(v[a], 130, 218, 34, 116, "middle") + "</g>");
+      }
+    });
+    return '<svg class="screen" viewBox="0 0 260 260" role="img" aria-label="' + esc(tr("screen_label", "The Pacemaker data field during a 5K race")) + '">' +
       '<defs><clipPath id="clip-' + id + '"><circle cx="130" cy="130" r="130"/></clipPath></defs>' +
-      '<g clip-path="url(#clip-' + id + ')">' + g.join("") + "</g></svg>";
+      '<g clip-path="url(#clip-' + id + ')">' + g.join("") + '<g class="s-lines">' + lines.join("") + "</g></g></svg>";
   }
 
   var watches = [];
@@ -95,27 +159,16 @@
       fields: el.dataset.fields === "3" ? 3 : 6
     };
     var host = el.querySelector(".watch-bezel");
-    watches.push({ el: el, host: host, o: o, id: "w" + i, fields: 0 });
+    watches.push({ el: el, host: host, o: o, id: "w" + i, slots: null, region: null });
   });
 
   function paint(w) {
-    var v = values(w.o.miles);
+    var slots = w.slots || (w.o.fields === 3 ? THREE_SLOTS : DEFAULT_SLOTS);
     w.el.classList.toggle("is-light", w.o.light);
-    if (w.fields !== w.o.fields || w.light !== w.o.light) {
-      // Structure changed: rebuild the SVG.
-      w.host.innerHTML = screen(w.id, w.o, v);
-      w.fields = w.o.fields;
-      w.light = w.o.light;
-      return;
+    w.host.innerHTML = screen(w.id, w.o, values(w.o.miles), slots);
+    if (w.region !== null) {
+      w.host.querySelectorAll("[data-r]").forEach(function (g) { g.classList.toggle("is-on", g.getAttribute("data-r") === w.region); });
     }
-    w.host.querySelectorAll("[data-v]").forEach(function (t) {
-      var key = t.getAttribute("data-v");
-      if (key && v[key] !== undefined) { t.textContent = v[key]; }
-      if (t.classList.contains("s-go") || t.classList.contains("s-stop")) {
-        t.classList.toggle("s-go", v.onTarget);
-        t.classList.toggle("s-stop", !v.onTarget);
-      }
-    });
   }
   function paintAll() { watches.forEach(paint); }
 
@@ -150,6 +203,7 @@
   function focus(region) {
     if (!main) { return; }
     main.el.classList.toggle("is-focus", !!region);
+    main.region = region || null;
     main.host.querySelectorAll("[data-r]").forEach(function (g) {
       g.classList.toggle("is-on", g.getAttribute("data-r") === region);
     });
@@ -173,6 +227,64 @@
     if (btn) { btn.setAttribute("aria-pressed", "false"); btn.querySelector(".toggle-v").textContent = btn.querySelector(".toggle-v").dataset.off; }
   }
   if (explore) { explore.setAttribute("data-ready", ""); }
+
+  // ───────── Composer: any field in any slot ─────────
+  var composer = document.querySelector("[data-composer]");
+  var built = watches.filter(function (w) { return w.el.classList.contains("watch--composer"); })[0];
+  if (composer && built && M) {
+    composer.hidden = false;
+    built.slots = DEFAULT_SLOTS.slice();
+    var selects = Array.prototype.slice.call(composer.querySelectorAll("select[data-slot]"));
+    var target = 0;
+    var GROUP_ORDER = [7, 1, 0, 3, 2, 4, 5, 6];
+    var options = "";
+    GROUP_ORDER.forEach(function (g) {
+      options += '<optgroup label="' + esc(M.groupNames[g]) + '">';
+      M.order.forEach(function (id) {
+        if (M.groups[id] === g) { options += '<option value="' + id + '">' + esc(M.names[id]) + "</option>"; }
+      });
+      options += "</optgroup>";
+    });
+    function markTarget() {
+      selects.forEach(function (s, i) { s.parentNode.classList.toggle("is-target", i === target); });
+    }
+    function syncSelects() {
+      selects.forEach(function (s, i) { s.value = String(built.slots[i]); });
+      composer.querySelectorAll("[data-metric]").forEach(function (b) {
+        b.classList.toggle("is-picked", built.slots.indexOf(Number(b.dataset.metric)) !== -1);
+      });
+    }
+    selects.forEach(function (s, i) {
+      // Second slots can be empty, as in the app's settings.
+      s.innerHTML = (i % 2 ? '<option value="-1">' + esc(M.none) + "</option>" : "") + options;
+      s.addEventListener("focus", function () { target = i; markTarget(); });
+      s.addEventListener("change", function () { built.slots[i] = Number(s.value); target = i; markTarget(); syncSelects(); paint(built); });
+    });
+    document.querySelectorAll("[data-metric]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        built.slots[target] = Number(b.dataset.metric);
+        syncSelects();
+        paint(built);
+        target = (target + 1) % selects.length;
+        markTarget();
+        if (window.innerWidth < 860) { built.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
+      });
+    });
+    var reset = composer.querySelector("[data-composer-reset]");
+    reset.addEventListener("click", function () { built.slots = DEFAULT_SLOTS.slice(); target = 0; syncSelects(); markTarget(); paint(built); });
+    var lightBtn = composer.querySelector("[data-composer-light]");
+    lightBtn.addEventListener("click", function () {
+      var on = lightBtn.getAttribute("aria-pressed") !== "true";
+      lightBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      var v = lightBtn.querySelector(".toggle-v");
+      v.textContent = on ? v.dataset.on : v.dataset.off;
+      built.o.light = on;
+      paint(built);
+    });
+    syncSelects();
+    markTarget();
+    paint(built);
+  }
 
   // ───────── Nav ─────────
   var nav = document.querySelector("[data-nav]");
