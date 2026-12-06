@@ -9,8 +9,6 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign lang = site.data.languages | where: 'code', page.lang | first -%}
 {%- if page.lang == 'en' -%}{%- assign base = '/' -%}{%- else -%}{%- assign base = '/' | append: page.lang | append: '/' -%}{%- endif -%}
-{%- assign install_md = readme | split: '<a name="install-phone-app"></a>' | last | split: '<a name="faq"></a>' | first -%}
-{%- assign install_md = install_md | prepend: '<a name="install-phone-app"></a>' -%}
 {%- assign faq_md = readme | split: '<a name="faq"></a>' | last | split: '<a name="contact"></a>' | first -%}
 {%- assign faq_items = faq_md | split: '
 - **' -%}
@@ -30,6 +28,7 @@
 {%- assign page_desc = t.description -%}
 {%- assign metric_count = site.data.metrics.metrics.size -%}
 {%- assign mt = site.data.metrics.text[page.lang] -%}
+{%- assign help_url = base | append: 'help/' -%}
 <!doctype html>
 <html lang="{{ lang.hreflang }}"{% if lang.dir %} dir="{{ lang.dir }}"{% endif %}>
 <head>
@@ -73,7 +72,8 @@
         <a href="#features">{{ t.nav_features }}</a>
         <a href="#fields">{{ t.nav_fields }}</a>
         <a href="#screens">{{ t.nav_screens }}</a>
-        <a href="#installation">{{ t.nav_setup }}</a>
+        <a href="{{ base }}setup/">{{ t.nav_setup }}</a>
+        <a href="{{ base }}help/">{{ t.nav_help }}</a>
         <a href="#faq">{{ t.nav_faq }}</a>
         <a href="#devices">{{ t.nav_devices }}</a>
         <a href="#changelog">{{ t.nav_changelog }}</a>
@@ -199,51 +199,15 @@
           <p class="lede">{{ t.fields_lede | replace: '%count%', metric_count }}</p>
         </div>
 
-        <div class="composer" data-composer id="setup" hidden>
-          <div class="composer-watch">
-            {% include watch.html class="watch--composer" %}
-            <div class="code-quick"><code data-code></code><button type="button" class="btn btn--sm" data-copy>{{ t.setup_copy }}</button></div>
-          </div>
-          <div class="composer-panel">
-            <h3>{{ t.composer_title }}</h3>
-            <p class="composer-hint">{{ t.composer_hint }}</p>
-            <div class="layouts" role="group" aria-label="{{ mt.settings.layout.title }}">
-              {%- for name in mt.settings.layout.options %}
-              {%- assign value = site.data.metrics.settings.values.layout[forloop.index0] %}
-              <button type="button" class="layout-option" data-layout="{{ value }}" aria-pressed="false"><span class="layout-pic layout-pic--{{ value }}" aria-hidden="true"></span><span>{{ name }}</span></button>
-              {%- endfor %}
-            </div>
-            <div class="slots">
-              {%- for slot in mt.slots %}
-              <label class="slot" data-slot-row="{{ forloop.index0 }}"><span>{{ slot }}</span><select data-slot="{{ forloop.index0 }}"></select></label>
-              {%- endfor %}
-            </div>
-            <details class="setup-group" open>
-              <summary>{{ t.setup_goal }}</summary>
-              <div class="settings" data-settings="goal"></div>
-            </details>
-            <details class="setup-group">
-              <summary>{{ t.setup_options }}</summary>
-              <div class="settings" data-settings="options"></div>
-            </details>
-            <div class="code-panel">
-              <h4>{{ t.setup_code }}</h4>
-              <div class="code-box" data-code aria-live="polite"></div>
-              <div class="composer-actions">
-                <button type="button" class="btn btn--sm" data-copy>{{ t.setup_copy }}</button>
-                <button type="button" class="btn btn--ghost btn--sm" data-copy-link>{{ t.setup_copy_link }}</button>
-                <button type="button" class="toggle" data-composer-light aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
-                <button type="button" class="btn btn--ghost btn--sm" data-composer-reset>{{ t.composer_reset }}</button>
-              </div>
-              <ol class="code-steps">
-                <li>{{ t.setup_step1 }}</li>
-                <li>{{ t.setup_step2 }}</li>
-              </ol>
-              <div class="code-load">
-                <input type="text" data-load-input placeholder="{{ t.setup_load }}" aria-label="{{ t.setup_load }}" autocomplete="off" spellcheck="false">
-                <button type="button" class="btn btn--ghost btn--sm" data-load>{{ t.setup_load_button }}</button>
-              </div>
-              <p class="code-result" data-load-result aria-live="polite"></p>
+        <div class="pitch" id="setup">
+          <div class="pitch-watch">{% include watch.html class="watch--pitch" %}</div>
+          <div class="pitch-copy">
+            <p class="eyebrow">{{ t.pitch_eyebrow }}</p>
+            <h3>{{ t.pitch_title }}</h3>
+            <p>{{ t.pitch_text }}</p>
+            <div class="pitch-cta">
+              <a class="btn btn--accent" href="{{ base }}setup/">{{ t.nav_setup_screen }} <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="{{ base }}help/#add">{{ t.pitch_help }}</a>
             </div>
           </div>
         </div>
@@ -258,7 +222,7 @@
               {%- for id in site.data.metrics.order %}
               {%- assign m = site.data.metrics.metrics[id] %}
               {%- if m.group == gi %}
-              <li><button type="button" class="field" data-metric="{{ id }}"><img src="/assets/site/img/metrics/{{ id }}-dark.svg" alt="" width="36" height="36" loading="lazy"><span class="field-name">{{ mt.names[id] }}</span><span class="field-label">{{ mt.labels[id] }}</span></button></li>
+              <li><div class="field"><img src="/assets/site/img/metrics/{{ id }}-dark.svg" alt="" width="36" height="36" loading="lazy"><span class="field-name">{{ mt.names[id] }}</span><span class="field-label">{{ mt.labels[id] }}</span></div></li>
               {%- endif %}
               {%- endfor %}
             </ul>
@@ -329,14 +293,9 @@
           </li>
         </ol>
 
-        <div class="guide" data-guide>
-          <div class="guide-head">
-            <h3>{{ t.guide_title }}</h3>
-            <p>{{ t.guide_text }}</p>
-          </div>
-          <div class="guide-body" data-guide-source>
-            {{ install_md | markdownify }}
-          </div>
+        <div class="guide-links">
+          <a class="guide-link" href="{{ base }}help/#add"><strong>{{ t.guide_title }}</strong><span>{{ t.guide_text }}</span><span class="guide-arrow" aria-hidden="true">→</span></a>
+          <a class="guide-link" href="{{ base }}setup/"><strong>{{ t.nav_setup_screen }}</strong><span>{{ t.guide_setup_text }}</span><span class="guide-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -462,11 +421,11 @@
         <div class="cards cards--3">
           <article class="card">
             <h3>{{ t.help_title }}</h3>
-            {%- if store_url != '' %}<p>{{ t.help_live | replace: '%url%', store_url }}</p>{%- else %}<p>{{ t.help_soon }}</p>{%- endif %}
+            <p>{{ t.cta_help_text | replace: '%help%', help_url }}</p>
           </article>
           <article class="card">
             <h3>{{ t.lang_title }}</h3>
-            <p>{{ t.lang_text }}</p>
+            <p>{{ t.cta_lang_text | replace: '%help%', help_url }}</p>
           </article>
           <article class="card">
             <h3>{{ t.also_title }}</h3>

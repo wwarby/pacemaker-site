@@ -93,7 +93,6 @@
   var DEFAULT_SLOTS = [0, 1, 4, 8, 7, 5];
   var THREE_SLOTS = [0, -1, 4, -1, 9, -1];
   var M = window.PACEMAKER_METRICS || null;
-  var BANDS = [0, 81, 179, 260];
   var GAP = 9, MARGIN = 5, BIG = 29, SMALL = 17;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -112,11 +111,18 @@
     var cls = "s-t" + (v[1] === null ? "" : v[1] ? " s-go" : " s-stop");
     return '<text class="' + cls + '" x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="' + anchor + '" dominant-baseline="central">' + esc(v[0]) + "</text>";
   }
-  function half(y) { var dy = Math.abs(y - 130); return dy >= 130 ? 0 : Math.sqrt(130 * 130 - dy * dy); }
+  // Screen geometry: 260 units wide; round screens are 260 high, rectangular ones keep their aspect ratio.
+  var G = { w: 260, h: 260, round: true };
+  function half(y) {
+    if (!G.round) { return y < 0 || y > G.h ? 0 : G.w / 2; }
+    var dy = Math.abs(y - 130); return dy >= 130 ? 0 : Math.sqrt(130 * 130 - dy * dy);
+  }
+  function bands() { return [0, Math.round(G.h * 0.31), Math.round(G.h * 0.69), G.h]; }
   function labelText(id) { return M ? M.labels[id] : (id === 4 ? tr("watch_pace", "PACE") : tr("watch_finish", "FINISH")); }
 
   // A top or bottom band. Two fields: icons at the screen edge, values against the centre line.
   function edge(row, a, b, L, v) {
+    var BANDS = bands();
     var top = BANDS[row === 0 ? 0 : 2], bottom = BANDS[row === 0 ? 1 : 3];
     var y = row === 0 ? bottom - 30 : top + 30;
     var iconEdge = row === 0 ? y - BIG / 2 : y + BIG / 2;
@@ -139,7 +145,8 @@
 
   // The middle band: a label (with a small icon) over each value, centred in its column.
   function middle(a, b, L, v) {
-    var labelY = 81 + 24, valueY = 81 + 63, out = "";
+    var BANDS = bands(), mid = (BANDS[1] + BANDS[2]) / 2;
+    var labelY = mid - 25, valueY = mid + 14, out = "";
     var cols = b >= 0 ? [[a, (MARGIN + 130 - GAP) / 2, 130 - GAP - MARGIN, "pace"], [b, 260 - (MARGIN + 130 - GAP) / 2, 130 - GAP - MARGIN, "finish"]] : [[a, 130, 240, "pace"]];
     var size = 999;
     cols.forEach(function (c) { size = Math.min(size, fit(v[c[0]][0], b >= 0 ? 46 : 60, c[2])); });
@@ -162,20 +169,37 @@
     return s;
   }
 
+  // o: light, miles, fields (6, 4 or 3), and optionally shape ("round" or "rectangle"), width and height in
+  // pixels (the watch's screen) and hit (true adds a transparent target over each field, data-slot = slot index).
   function screen(id, o, v, slots) {
-    var L = o.light, g = [], lines = [];
+    G = { w: 260, round: o.shape !== "rectangle" };
+    G.h = G.round ? 260 : Math.round(260 * (o.height || 360) / (o.width || 320));
+    var BANDS = bands(), W = G.w, H = G.h;
+    var L = o.light, g = [], lines = [], hits = [];
     var s = active(slots, o.fields);
-    g.push('<rect class="s-bg" width="260" height="260"/>');
-    lines.push('<line x1="0" y1="81" x2="260" y2="81"/><line x1="0" y1="179" x2="260" y2="179"/>');
+    g.push('<rect class="s-bg" width="' + W + '" height="' + H + '"/>');
+    lines.push('<line x1="0" y1="' + BANDS[1] + '" x2="' + W + '" y2="' + BANDS[1] + '"/><line x1="0" y1="' + BANDS[2] + '" x2="' + W + '" y2="' + BANDS[2] + '"/>');
     [0, 1, 2].forEach(function (r) {
       var a = s[r * 2], b = s[r * 2 + 1];
       if (a < 0) { return; }
       if (b >= 0) { lines.push('<line x1="130" y1="' + BANDS[r] + '" x2="130" y2="' + BANDS[r + 1] + '"/>'); }
       g.push(r === 1 ? middle(a, b, L, v) : edge(r, a, b, L, v));
+      if (o.hit) {
+        var y = BANDS[r], h = BANDS[r + 1] - BANDS[r];
+        if (b >= 0) {
+          hits.push('<rect class="s-hit" data-slot="' + r * 2 + '" x="0" y="' + y + '" width="130" height="' + h + '"/>');
+          hits.push('<rect class="s-hit" data-slot="' + (r * 2 + 1) + '" x="130" y="' + y + '" width="130" height="' + h + '"/>');
+        } else {
+          hits.push('<rect class="s-hit" data-slot="' + r * 2 + '" x="0" y="' + y + '" width="260" height="' + h + '"/>');
+        }
+      }
     });
-    return '<svg class="screen" viewBox="0 0 260 260" role="img" aria-label="' + esc(tr("screen_label", "The Pacemaker data field during a 5K race")) + '">' +
-      '<defs><clipPath id="clip-' + id + '"><circle cx="130" cy="130" r="130"/></clipPath></defs>' +
-      '<g clip-path="url(#clip-' + id + ')">' + g.join("") + '<g class="s-lines">' + lines.join("") + "</g></g></svg>";
+    var clip = G.round ? '<circle cx="130" cy="130" r="130"/>' : '<rect width="' + W + '" height="' + H + '" rx="' + Math.round(W * 0.09) + '"/>';
+    var out = '<svg class="screen" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(tr("screen_label", "The Pacemaker data field during a 5K race")) + '">' +
+      '<defs><clipPath id="clip-' + id + '">' + clip + "</clipPath></defs>" +
+      '<g clip-path="url(#clip-' + id + ')">' + g.join("") + '<g class="s-lines">' + lines.join("") + "</g>" + hits.join("") + "</g></svg>";
+    G = { w: 260, h: 260, round: true };
+    return out;
   }
 
   var watches = [];
@@ -183,7 +207,8 @@
     var o = {
       light: el.dataset.light === "true",
       miles: el.dataset.miles === "true",
-      fields: Number(el.dataset.fields) || 6
+      fields: Number(el.dataset.fields) || 6,
+      shape: el.dataset.shape || "round"
     };
     var host = el.querySelector(".watch-bezel");
     watches.push({ el: el, host: host, o: o, id: "w" + i, slots: null, region: null });
@@ -332,168 +357,17 @@
   };
   window.PacemakerSetupCode = SetupCode;
 
-  // ───────── Composer: build your screen and get a setup code ─────────
-  var composer = document.querySelector("[data-composer]");
-  var built = watches.filter(function (w) { return w.el.classList.contains("watch--composer"); })[0];
-  if (composer && built && M && M.settings) {
-    composer.hidden = false;
-    var S = M.settings;
-    var SLOT_KEYS = ["topMetric1", "topMetric2", "middleMetric1", "middleMetric2", "bottomMetric1", "bottomMetric2"];
-    var STORE = "pacemaker.setup";
-    var state;
-    function defaults() { return JSON.parse(JSON.stringify(S.defaults)); }
-    function load(values) {
-      state = defaults();
-      Object.keys(values || {}).forEach(function (k) { if (k in state) { state[k] = values[k]; } });
-    }
-    var linked = new URLSearchParams(location.search).get("code");
-    var fromLink = linked ? SetupCode.decode(linked, S.keys) : null;
-    if (fromLink) { load(fromLink); } else {
-      try { load(JSON.parse(localStorage.getItem(STORE) || "null")); } catch (e) { load(null); }
-    }
-
-    var selects = Array.prototype.slice.call(composer.querySelectorAll("select[data-slot]"));
-    var rows = Array.prototype.slice.call(composer.querySelectorAll("[data-slot-row]"));
-    var layoutButtons = Array.prototype.slice.call(composer.querySelectorAll("[data-layout]"));
-    var target = 0;
-    var GROUP_ORDER = [7, 1, 0, 3, 2, 4, 5, 6];
-    var options = "";
-    GROUP_ORDER.forEach(function (g) {
-      options += '<optgroup label="' + esc(M.groupNames[g]) + '">';
-      M.order.forEach(function (id) {
-        if (M.groups[id] === g) { options += '<option value="' + id + '">' + esc(M.names[id]) + "</option>"; }
-      });
-      options += "</optgroup>";
-    });
-
-    // Goal and option controls, from the app's own settings and translations
-    function control(prop) {
-      var type = S.types[prop], text = M.settingText[prop], id = "set-" + prop;
-      var html = '<label class="setting" data-setting="' + prop + '" for="' + id + '"><span>' + esc(text.title) + "</span>";
-      if (type === "list") {
-        html += '<select id="' + id + '">' + S.values[prop].map(function (v, i) { return '<option value="' + v + '">' + esc(text.options[i]) + "</option>"; }).join("") + "</select>";
-      } else if (type === "boolean") {
-        html += '<input id="' + id + '" type="checkbox">';
-      } else if (type === "numeric") {
-        html += '<input id="' + id + '" type="number" min="0" max="1000" step="any" inputmode="decimal" placeholder="' + esc(text.prompt) + '">';
-      } else {
-        html += '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" placeholder="' + esc(text.prompt) + '">';
-      }
-      return html + "</label>";
-    }
-    ["goal", "options"].forEach(function (group) {
-      composer.querySelector('[data-settings="' + group + '"]').innerHTML = S[group].map(control).join("");
-    });
-    var inputs = {};
-    S.goal.concat(S.options).forEach(function (prop) {
-      var el = composer.querySelector("#set-" + prop);
-      inputs[prop] = el;
-      el.addEventListener(el.type === "text" || el.type === "number" ? "input" : "change", function () {
-        var type = S.types[prop];
-        state[prop] = type === "boolean" ? el.checked : type === "list" ? Number(el.value)
-          : type === "numeric" ? (Number(el.value) > 0 && Number(el.value) <= 1000 ? Number(el.value) : 0) : el.value;
-        update(false);
-      });
-    });
-
-    function syncInputs() {
-      Object.keys(inputs).forEach(function (prop) {
-        var el = inputs[prop], type = S.types[prop];
-        if (type === "boolean") { el.checked = !!state[prop]; }
-        else if (type === "numeric") { el.value = state[prop] ? String(state[prop]) : ""; }
-        else { el.value = String(state[prop]); }
-      });
-      selects.forEach(function (s, i) { s.value = String(state[SLOT_KEYS[i]]); });
-    }
-    function markTarget() {
-      selects.forEach(function (s, i) { s.parentNode.classList.toggle("is-target", i === target); });
-    }
-
-    function code() { return SetupCode.encode(state, S.keys); }
-    function update(syncAll) {
-      if (syncAll) { syncInputs(); }
-      var fields = state.layout;
-      var shown = active([0, 1, 2, 3, 4, 5], fields);
-      rows.forEach(function (row, i) { row.hidden = shown[i] < 0; });
-      if (shown[target] < 0) { target = 0; }
-      layoutButtons.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.dataset.layout) === fields ? "true" : "false"); });
-      // Only the settings that matter for the goal type and race
-      composer.querySelector('[data-setting="customDistance"]').hidden = state.goalRace !== 0;
-      composer.querySelector('[data-setting="goalTime"]').hidden = state.goalType !== 0;
-      composer.querySelector('[data-setting="goalPace"]').hidden = state.goalType !== 1;
-      ["goalTime", "goalPace"].forEach(function (p) { inputs[p].classList.toggle("is-invalid", SetupCode.seconds(state[p]) === null); });
-      composer.querySelectorAll("[data-metric]").forEach(function (b) {
-        var id = Number(b.dataset.metric);
-        b.classList.toggle("is-picked", SLOT_KEYS.some(function (k, i) { return shown[i] >= 0 && state[k] === id; }));
-      });
-      built.slots = SLOT_KEYS.map(function (k) { return state[k]; });
-      built.o.fields = fields;
-      paint(built);
-      var c = code();
-      composer.querySelectorAll("[data-code]").forEach(function (el) { el.textContent = c; });
-      markTarget();
-      try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* private mode */ }
-    }
-
-    selects.forEach(function (s, i) {
-      // Second slots can be empty, as in the app's settings.
-      s.innerHTML = (i % 2 ? '<option value="-1">' + esc(M.none) + "</option>" : "") + options;
-      s.addEventListener("focus", function () { target = i; markTarget(); });
-      s.addEventListener("change", function () { state[SLOT_KEYS[i]] = Number(s.value); target = i; update(false); });
-    });
-    layoutButtons.forEach(function (b) {
-      b.addEventListener("click", function () { state.layout = Number(b.dataset.layout); update(true); });
-    });
-    document.querySelectorAll("[data-metric]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state[SLOT_KEYS[target]] = Number(b.dataset.metric);
-        var shown = active([0, 1, 2, 3, 4, 5], state.layout).filter(function (x) { return x >= 0; });
-        target = shown[(shown.indexOf(target) + 1) % shown.length];
-        update(true);
-        if (window.innerWidth < 860) { built.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
-      });
-    });
-
-    function toast(btn) {
-      var old = btn.textContent;
-      btn.textContent = M.copied;
-      setTimeout(function () { btn.textContent = old; }, 1500);
-    }
-    function copy(text, btn) {
-      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { toast(btn); }, function () { window.prompt("", text); }); }
-      else { window.prompt("", text); }
-    }
-    composer.querySelectorAll("[data-copy]").forEach(function (btn) {
-      btn.addEventListener("click", function () { copy(code(), btn); });
-    });
-    var linkBtn = composer.querySelector("[data-copy-link]");
-    linkBtn.addEventListener("click", function () { copy(location.origin + location.pathname + "?code=" + code() + "#setup", linkBtn); });
-    composer.querySelector("[data-composer-reset]").addEventListener("click", function () { load(null); target = 0; update(true); });
-    var result = composer.querySelector("[data-load-result]");
-    composer.querySelector("[data-load]").addEventListener("click", function () {
-      var loaded = SetupCode.decode(composer.querySelector("[data-load-input]").value, S.keys);
-      if (!loaded) { result.textContent = M.loadBad; return; }
-      load(loaded);
-      result.textContent = M.loadOk;
-      update(true);
-    });
-    var lightBtn = composer.querySelector("[data-composer-light]");
-    lightBtn.addEventListener("click", function () {
-      var on = lightBtn.getAttribute("aria-pressed") !== "true";
-      lightBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      var v = lightBtn.querySelector(".toggle-v");
-      v.textContent = on ? v.dataset.on : v.dataset.off;
-      built.o.light = on;
-      paint(built);
-    });
-    update(true);
-    if (fromLink) { composer.scrollIntoView({ block: "start" }); }
-  }
+  // For the setup and code pages (setup.js, code.js): the renderer and the simulated race.
+  window.Pacemaker = {
+    values: values, screen: screen, active: active, esc: esc, paint: paint, watches: watches,
+    defaultSlots: DEFAULT_SLOTS, reduceMotion: reduceMotion,
+    isPaused: function () { return paused; }
+  };
 
   // ───────── Nav ─────────
   var nav = document.querySelector("[data-nav]");
   var menu = document.querySelector("[data-nav-menu]");
-  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 12); }
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 12 || document.body.classList.contains("sub")); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   if (menu) {

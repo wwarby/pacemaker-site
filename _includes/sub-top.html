@@ -1,0 +1,68 @@
+{%- comment -%}
+  Head and navigation for the setup, code and help pages. The including page sets
+  page.lang and page.section (setup, code or help); the page's title and
+  description are the section's <section>_title and <section>_desc strings.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang = site.data.languages | where: 'code', page.lang | first -%}
+{%- if page.lang == 'en' -%}{%- assign base = '/' -%}{%- else -%}{%- assign base = '/' | append: page.lang | append: '/' -%}{%- endif -%}
+{%- assign title_key = page.section | append: '_page_title' -%}
+{%- assign desc_key = page.section | append: '_page_desc' -%}
+{%- assign store_url = site.data.store.url | default: '' -%}
+{%- assign help_url = base | append: 'help/' -%}
+{%- assign setup_url = base | append: 'setup/' -%}
+<!doctype html>
+<html lang="{{ lang.hreflang }}"{% if lang.dir %} dir="{{ lang.dir }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ t[title_key] }}</title>
+  <meta name="description" content="{{ t[desc_key] }}">
+  <meta name="robots" content="{% if page.section == 'code' %}noindex, follow{% else %}index, follow{% endif %}">
+  <meta name="author" content="William Warby">
+  <meta name="theme-color" content="#0a0b12">
+  <link rel="canonical" href="{{ site.url }}{{ base }}{{ page.section }}/">
+  {%- unless page.section == 'code' %}
+  {%- for l in site.data.languages %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}/{% if l.code != 'en' %}{{ l.code }}/{% endif %}{{ page.section }}/">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ page.section }}/">
+  {%- endunless %}
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pacemaker">
+  <meta property="og:locale" content="{{ t.locale }}">
+  <meta property="og:title" content="{{ t[title_key] }}">
+  <meta property="og:description" content="{{ t[desc_key] }}">
+  <meta property="og:url" content="{{ site.url }}{{ base }}{{ page.section }}/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/assets/site/pacemaker.css">
+</head>
+<body class="sub sub--{{ page.section }}">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+
+  <header class="nav is-scrolled" data-nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="{{ base }}" aria-label="{{ t.home }}">
+        <span class="brand-mark" aria-hidden="true"><img src="/assets/site/img/icon.png" alt="" width="28" height="28"></span>
+        <span>Pacemaker</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="{{ t.sections }}">
+        <a href="{{ base }}#features">{{ t.nav_features }}</a>
+        <a href="{{ base }}#fields">{{ t.nav_fields }}</a>
+        <a href="{{ base }}#faq">{{ t.nav_faq }}</a>
+        <a href="{{ base }}#devices">{{ t.nav_devices }}</a>
+        <a href="{{ base }}help/"{% if page.section == 'help' %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
+      </nav>
+      <details class="lang-menu" data-lang-menu>
+        <summary aria-label="{{ t.language }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
+        <ul>{% for l in site.data.languages %}<li><a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}{{ page.section }}/" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}" data-keep-hash{% if l.code == lang.code %} aria-current="page"{% endif %}>{{ l.name }}</a></li>{% endfor %}</ul>
+      </details>
+      <a class="btn btn--sm btn--accent" href="{{ setup_url }}"{% if page.section == 'setup' %} aria-current="page"{% endif %}><span class="label-long">{{ t.nav_setup_screen }}</span><span class="label-short">{{ t.nav_setup }}</span></a>
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-links" data-nav-menu><span class="visually-hidden">{{ t.menu }}</span><span class="nav-menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>

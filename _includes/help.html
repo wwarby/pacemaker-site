@@ -1,0 +1,182 @@
+{%- comment -%}
+  The help page (/help/, /<code>/help/): installing, adding Pacemaker to a run with the menu steps for every watch
+  (families in _data/watch_help.yml, steps in help_f_* strings), applying a setup code, and the contact form.
+  Logic in assets/site/help.js and assets/site/contact.js.
+{%- endcomment -%}
+{%- include sub-top.html -%}
+{%- assign families = "menu,menuSettings,up,start,swipe,pressA,holdB,s50,s70" | split: "," -%}
+{%- capture steps_menu %}f_menu_1,f_menu_2,f_menu_3,f_menu_4,f_menu_5,f_menu_6,f_reorder{% endcapture -%}
+{%- capture steps_menuSettings %}f_menu_1,f_menuSettings_2,f_menu_3,f_menu_4,f_menu_5,f_menuSettings_6,f_reorder{% endcapture -%}
+{%- capture steps_up %}f_up_1,f_up_2,f_menu_3,f_menu_4,f_menu_5,f_menu_6,f_reorder{% endcapture -%}
+{%- capture steps_start %}f_start_1,f_start_2,f_start_3,f_start_4,f_menu_5,f_menu_6,f_start_7{% endcapture -%}
+{%- capture steps_swipe %}f_swipe_1,f_start_3,f_swipe_3,f_swipe_4,f_swipe_5{% endcapture -%}
+{%- capture steps_pressA %}f_pressA_1,f_pressA_2,f_touch_3,f_touch_4,f_touch_5{% endcapture -%}
+{%- capture steps_holdB %}f_holdB_1,f_holdB_2,f_touch_3,f_touch_4,f_touch_5{% endcapture -%}
+{%- capture steps_s50 %}f_s50_1,f_s50_2,f_touch_3,f_touch_4,f_touch_5{% endcapture -%}
+{%- capture steps_s70 %}f_s70_1,f_s50_2,f_s70_3,f_s70_4,f_start_7{% endcapture -%}
+{%- assign store_link = store_url | default: 'https://apps.garmin.com/' -%}
+  <main id="main" class="sub-main help-main">
+    <div class="wrap help-grid">
+      <div class="page-head">
+        <p class="eyebrow">{{ t.nav_help }}</p>
+        <h1>{{ t.help_h1 }}</h1>
+        <p class="lede">{{ t.help_lede }}</p>
+      </div>
+      <nav class="toc" aria-label="{{ t.help_toc }}">
+        <a href="#install">{{ t.help_install }}</a>
+        <a href="#add">{{ t.help_add }}</a>
+        <a href="#code">{{ t.help_code }}</a>
+        <a href="#change">{{ t.help_change }}</a>
+        <a href="#fit">{{ t.help_fit }}</a>
+        <a href="#contact">{{ t.help_contact }}</a>
+      </nav>
+      <div class="prose">
+        <h2 id="install">{{ t.help_install }}</h2>
+        <ol>
+          <li>{{ t.help_install1 | replace: '%store%', store_link }}</li>
+          <li>{{ t.help_install2 }}</li>
+          <li>{{ t.help_install3 }}</li>
+        </ol>
+
+        <h2 id="add">{{ t.help_add }}</h2>
+        <p>{{ t.help_add0 }}</p>
+        <div class="watch-pick" data-watch-pick hidden>
+          <label for="help-device">{{ t.setup_watch }}</label>
+          <select id="help-device" data-help-device><option value="">{{ t.help_pick_prompt }}</option></select>
+          <p class="pick-result" data-pick-result aria-live="polite"></p>
+        </div>
+
+        <section class="route phone-route" data-phone-route aria-labelledby="phone-title">
+          <h3 id="phone-title">{{ t.help_phone_title }} <span class="tag">{{ t.easiest }}</span></h3>
+          <p class="route-who" data-phone-who>{{ t.help_phone_who }}</p>
+          <ol>
+            <li>{{ t.help_phone_1 }}</li>
+            <li>{{ t.help_phone_2 }}</li>
+            <li>{{ t.help_phone_3 }}</li>
+            <li>{{ t.help_phone_4 }}</li>
+            <li>{{ t.help_phone_5 }}</li>
+            <li>{{ t.help_phone_6 }}</li>
+          </ol>
+          <p class="muted">{{ t.help_phone_note }}</p>
+        </section>
+
+        <details class="route watch-route" data-watch-route>
+          <summary><span class="when-phone">{{ t.help_watch_or }}</span><span class="when-watch">{{ t.help_watch_on }}</span></summary>
+          <div class="faq faq--light menus" data-menus>
+            {%- for family in families %}
+            {%- assign steps_var = 'steps_' | append: family -%}
+            {%- case family -%}
+              {%- when 'menu' -%}{%- assign steps = steps_menu | split: ',' -%}
+              {%- when 'menuSettings' -%}{%- assign steps = steps_menuSettings | split: ',' -%}
+              {%- when 'up' -%}{%- assign steps = steps_up | split: ',' -%}
+              {%- when 'start' -%}{%- assign steps = steps_start | split: ',' -%}
+              {%- when 'swipe' -%}{%- assign steps = steps_swipe | split: ',' -%}
+              {%- when 'pressA' -%}{%- assign steps = steps_pressA | split: ',' -%}
+              {%- when 'holdB' -%}{%- assign steps = steps_holdB | split: ',' -%}
+              {%- when 's50' -%}{%- assign steps = steps_s50 | split: ',' -%}
+              {%- when 's70' -%}{%- assign steps = steps_s70 | split: ',' -%}
+            {%- endcase -%}
+            {%- assign summary_key = 'help_f_' | append: family %}
+            <details data-family="{{ family }}">
+              <summary>{{ t[summary_key] }}</summary>
+              <ol>
+                {%- for step in steps %}
+                {%- assign key = 'help_' | append: step %}
+                <li>{{ t[key] }}</li>
+                {%- endfor %}
+              </ol>
+            </details>
+            {%- endfor %}
+          </div>
+        </details>
+        <p class="muted">{{ t.help_add_tip }}</p>
+
+        <h2 id="code">{{ t.help_code }}</h2>
+        <p>{{ t.help_code0 | replace: '%setup%', setup_url }}</p>
+        <p>{{ t.help_code0b }}</p>
+        <ol>
+          <li>{{ t.help_code1 }}</li>
+          <li>{{ t.help_code2 }}</li>
+          <li>{{ t.help_code3 }}</li>
+          <li>{{ t.help_code4 }}</li>
+        </ol>
+        <p>{{ t.help_code6 }}</p>
+        <div class="callout">{{ t.help_code5 }}</div>
+
+        <h2 id="change">{{ t.help_change }}</h2>
+        <p>{{ t.help_change0 | replace: '%setup%', setup_url }}</p>
+        <p>{{ t.help_change1 }}</p>
+
+        <h2 id="fit">{{ t.help_fit }}</h2>
+        <p>{{ t.help_fit0 }}</p>
+
+        <h2 id="contact">{{ t.help_contact }}</h2>
+        <p>{{ t.help_contact0 }}</p>
+        <form class="contact-form" data-contact-form novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">{{ t.form_name }}</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">{{ t.form_email }}</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contact-watch">{{ t.setup_watch }}</label>
+            <select id="contact-watch" name="watch">
+              <option value="">{{ t.form_watch_none }}</option>
+              <option value="Other watch">{{ t.form_watch_other }}</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">{{ t.form_message }}</label>
+            <textarea id="contact-message" name="message" rows="6" maxlength="10000" required placeholder="{{ t.form_message_hint }}"></textarea>
+          </div>
+          <div class="form-field">
+            <span class="label" id="contact-files-label">{{ t.form_files }}</span>
+            <label class="drop" for="contact-files">
+              <input type="file" id="contact-files" multiple accept="image/*,video/mp4,video/quicktime,video/webm,.heic,.heif,.pdf,.txt,.log,.csv,.json,.fit,.gpx,.tcx,.zip" aria-describedby="contact-files-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+              <span><strong>{{ t.form_files_add }}</strong> <span class="drop-or">{{ t.form_files_drop }}</span></span>
+            </label>
+            <p class="hint" id="contact-files-hint">{{ t.form_files_hint }}</p>
+            <ul class="file-list" data-file-list aria-labelledby="contact-files-label" hidden></ul>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="turnstile" id="contact-turnstile"></div>
+          <p class="form-error" data-contact-error role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn--accent" type="submit" data-contact-send><span>{{ t.form_send }}</span></button>
+            <p class="hint">{{ t.form_privacy }}</p>
+          </div>
+        </form>
+        <div class="contact-sent" data-contact-sent tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div>
+            <h3>{{ t.form_sent }}</h3>
+            <p>{{ t.form_sent0 }}</p>
+            <button class="link" type="button" data-contact-again>{{ t.form_again }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+{% include sub-bottom.html %}
+  <script>window.PACEMAKER_HELP = {
+    devices: {{ site.data.devices | jsonify }},
+    families: {{ site.data.watch_help.families | jsonify }},
+    phone: {{ site.data.watch_help.phone | jsonify }},
+    text: { phone: {{ t.help_pick_phone | jsonify }}, watch: {{ t.help_pick_watch | jsonify }} },
+    form: { required: {{ t.form_err_required | jsonify }}, email: {{ t.form_err_email | jsonify }}, too_big: {{ t.form_err_big | jsonify }}, type: {{ t.form_err_type | jsonify }}, captcha: {{ t.form_err_captcha | jsonify }}, rate: {{ t.form_err_rate | jsonify }}, failed: {{ t.form_err_failed | jsonify }}, offline: {{ t.form_err_offline | jsonify }}, sending: {{ t.form_sending | jsonify }}, remove: {{ t.form_files_remove | jsonify }} }
+  };</script>
+  <script src="/assets/site/pacemaker.js" defer></script>
+  <script src="/assets/site/help.js" defer></script>
+  <script src="/assets/site/contact.js" defer></script>
+</body>
+</html>
