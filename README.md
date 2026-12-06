@@ -159,8 +159,10 @@ The help page's **Get in touch** form (`assets/site/contact.js`) posts to a Clou
 served at `https://pacemaker-api.wwarby.com/contact`, a copy of Walker Pro's. The Worker checks the form's invisible
 Cloudflare Turnstile token (run when Send is pressed), then emails the message and up to 5 attachments (10 MB in all)
 to pacemaker@wwarby.com through Resend, with the sender's address as Reply-To. It also has a honeypot field and allows
-5 messages a minute per IP address. The Turnstile site key is `SITE_KEY` in `assets/site/contact.js`; on `localhost` the
-page uses Turnstile's always-pass test key.
+5 messages a minute per IP address. The Turnstile site key is `SITE_KEY` in `assets/site/contact.js` (widget
+"Pacemaker contact form" in Cloudflare); on `localhost` the page uses Turnstile's always-pass test key. The Worker
+`pacemaker-contact` was deployed on 6 December 2026 with a Resend key named "pacemaker.wwarby.com contact form
+(Cloudflare Worker)", restricted to sending from wwarby.com.
 
 Deploy or change it with `npx wrangler deploy` in `contact-worker/`. Its two secrets stay set between deploys; replace
 them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY`

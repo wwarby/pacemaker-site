@@ -5,7 +5,8 @@
   "use strict";
 
   var ENDPOINT = "https://pacemaker-api.wwarby.com/contact";
-  var SITE_KEY = "TURNSTILE_SITE_KEY";
+  // Turnstile widget "Pacemaker contact form" (invisible, pacemaker.wwarby.com) in the Cloudflare account
+  var SITE_KEY = "0x4AAAAAAGjOMi-RoyLT9Gg6";
   // Cloudflare's test key, which always passes, for previews on this computer (the real key only works on the site)
   var TEST_SITE_KEY = "1x00000000000000000000AA";
   var LOCAL = ["localhost", "127.0.0.1"].indexOf(location.hostname) !== -1;
