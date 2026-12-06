@@ -160,6 +160,11 @@ strong { font-weight: 650; }
 .hl {
   background: linear-gradient(100deg, var(--accent) 10%, #ffc53d 60%, var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* The gradient only paints inside the span's box. Tight line-height and negative letter-spacing
+     put glyph edges outside it (round bottoms, the last letter of a line), so pad the box out
+     on every line and take the extra width back with negative margins. */
+  padding: .1em .1em .14em; margin: 0 -.1em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .hero-lede { margin-top: 28px; font-size: clamp(1.1rem, 1.7vw, 1.3rem); color: var(--muted-d); max-width: 30em; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 36px; }
