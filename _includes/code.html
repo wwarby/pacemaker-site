@@ -55,6 +55,7 @@
   <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }} };</script>
   <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, settings: {{ site.data.metrics.settings | jsonify }} };</script>
   <script>window.PACEMAKER_SETUP = { devices: {{ site.data.devices | jsonify }}, setupPage: {{ base | append: 'setup/' | jsonify }}, text: { copied: {{ t.code_copied | jsonify }}, selected: {{ t.code_selected | jsonify }} } };</script>
+  <script src="/assets/site/watch-case.js" defer></script>
   <script src="/assets/site/pacemaker.js" defer></script>
   <script src="/assets/site/code.js" defer></script>
 </body>

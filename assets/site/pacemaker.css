@@ -235,6 +235,51 @@ strong { font-weight: 650; }
 }
 .screen { width: 100%; height: 100%; border-radius: 50%; display: block; overflow: hidden; }
 
+/* Round watches wear the vector case from watch-case.js, the same one Walker Pro's site draws: strap, lugs,
+   five pushers, a circular-brushed titanium bezel with an engraved minute track, a polished chamfer and domed
+   glass. Its drawing is 118% of the watch box, centred, so the screen stays exactly where .watch-bezel puts it
+   and the page layout doesn't move. The bezel and chamfer are CSS conic gradients, the way circular-brushed
+   metal catches a single light. Rectangular screens keep the simpler case above. */
+.watch.has-case:not(.watch--rect) {
+  filter: drop-shadow(0 calc(var(--watch) * .006) calc(var(--watch) * .005) rgba(0,0,0,.55))
+          drop-shadow(calc(var(--watch) * .015) calc(var(--watch) * .045) calc(var(--watch) * .055) rgba(0,0,0,.6));
+}
+.watch.has-case:not(.watch--rect) > :is(.watch-strap, .watch-lugs, .watch-btn) { display: none; }
+.watch--rect > :is(.case-strap, .case-bezel, .case-chamfer, .case-marks, .case-glass) { display: none; }
+.watch.has-case > :is(.case-marks, .case-glass) {
+  position: absolute; left: -9.03%; top: -9.03%; width: 118.06%; height: 118.06%; pointer-events: none; overflow: visible;
+}
+/* The strap's box: the case box plus 30% above and below it. The SVG inside is the case box itself. Watches
+   that sit among text fade the strap out a little way from the case; the hero shows it whole. */
+.watch.has-case > .case-strap {
+  position: absolute; left: -9.03%; top: -44.45%; width: 118.06%; height: 188.9%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent 4%, #000 15%, #000 85%, transparent 96%);
+          mask-image: linear-gradient(transparent 4%, #000 15%, #000 85%, transparent 96%);
+}
+.watch.has-case > .case-strap > svg { position: absolute; left: 0; top: 18.75%; width: 100%; height: 62.5%; overflow: visible; }
+@media (min-width: 861px) { .watch--hero.has-case > .case-strap { -webkit-mask-image: none; mask-image: none; } }
+/* Leave room for the strap above and below the case, so it never runs under nearby text */
+.sp-watch-wrap:has(.has-case:not(.watch--rect)) { padding: 16% 0; }
+@media (max-width: 860px) { .sp-watch-wrap:has(.has-case:not(.watch--rect)) { padding: 30% 0 18%; } }
+.watch.has-case .case-marks text { font-family: var(--body); }
+.watch.has-case > .case-bezel { position: absolute; left: -5.49%; top: -5.49%; width: 110.98%; height: 110.98%; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle closest-side, rgba(0,0,0,.5) 84%, rgba(0,0,0,0) 87.5%, rgba(0,0,0,0) 95%, rgba(0,0,0,.55) 100%),
+    linear-gradient(150deg, rgba(255,236,214,.2), rgba(255,255,255,0) 38%, rgba(0,0,0,0) 60%, rgba(0,0,0,.3)),
+    conic-gradient(#646a70, #3a3e43 40deg, #4f545a 80deg, #a7adb2 128deg, #c3c8cc 138deg, #5b6066 178deg, #2a2d31 225deg,
+      #40444a 260deg, #8b9096 292deg, #f0e4d4 314deg, #fff6ea 320deg, #959aa0 342deg, #646a70);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 83.9%, #000 84.3%, #000 99.4%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent 83.9%, #000 84.3%, #000 99.4%, transparent 100%); }
+.watch.has-case > .case-chamfer { position: absolute; left: 3.37%; top: 3.37%; width: 93.26%; height: 93.26%; border-radius: 50%; pointer-events: none;
+  background:
+    linear-gradient(150deg, rgba(0,0,0,.35), rgba(0,0,0,0) 40%, rgba(255,246,232,.25)),
+    conic-gradient(#7d838a, #1b1d20 38deg, #50555b 95deg, #e6e9eb 132deg, #fff 138deg, #6f747a 165deg, #121315 222deg,
+      #3d4146 270deg, #c7ccd0 305deg, #fff8ee 316deg, #545a60 340deg, #7d838a);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 94.4%, #000 95.2%, #000 99.2%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent 94.4%, #000 95.2%, #000 99.2%, transparent 100%); }
+.watch.has-case:not(.watch--rect) > .watch-bezel { background: none; box-shadow: none; }
+.watch.has-case:not(.watch--rect) > .watch-bezel::after { content: none; }
+
 /* Screen styles live in the Pacemaker block at the end of this file. */
 
 /* ───────── Stats band ───────── */
@@ -526,7 +571,7 @@ strong { font-weight: 650; }
   .hero-copy { display: contents; }
   .hero-title { order: 1; margin: 0; font-size: clamp(3rem, 12.5vw, 5.6rem); }
   .hero-lede { order: 2; margin: 14px auto 0; font-size: clamp(1rem, 4.2vw, 1.2rem); line-height: 1.5; max-width: 26em; }
-  .hero-visual { order: 3; min-height: 0; padding: 30px 0 46px; width: 100%; }
+  .hero-visual { order: 3; min-height: 0; padding: 76px 0 84px; width: 100%; } /* room for the watch strap */
   .watch--hero { --watch: min(56vw, 280px); }
   .hero-cta { order: 4; margin-top: 0; justify-content: center; gap: 12px; }
   .hero-proof { order: 5; display: flex; flex-direction: column; align-items: center; }
