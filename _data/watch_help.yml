@@ -2,7 +2,7 @@
 # Each watch id belongs to one family: the steps in _data/i18n/<code>.yml under help_f_<family>_*.
 # Checked against each watch's Garmin owner's manual ("Customizing the Data Screens"), December 2026.
 # Approach S62 and D2 Charlie were matched to the nearest family from their manuals' menu paths.
-# scripts/check_devices.py fails if a supported watch has no family.
+# scripts/sync_devices.py fails if a supported watch has no family.
 families:
   menu: [fenix6pro, fenix6spro, fenix6xpro, fenix7, fenix7pro, fenix7pronowifi, fenix7s, fenix7spro, fenix7x, fenix7xpro, fenix7xpronowifi, epix2, epix2pro42mm, epix2pro47mm, epix2pro51mm, fr745, fr945lte, fr955, fr965, marq2, marq2aviator, marqadventurer, marqathlete, marqaviator, marqcaptain, marqcommander, marqdriver, marqexpedition, marqgolfer, d2mach1, descentg2, descentmk2, descentmk2s, descentmk343mm, descentmk351mm, instinct3amoled45mm, instinct3amoled50mm]
   menuSettings: [fenix5plus, fenix5splus, fenix5x, fenix5xplus, d2delta, d2deltapx, d2deltas, descentmk1, fr945, instinctcrossoveramoled, d2charlie]
