@@ -6,7 +6,7 @@ Run this whenever the app gains or loses watches:
     python3 scripts/sync_devices.py ../pacemaker
 
 It reads the product ids from the app's manifest.xml and each watch's name and
-screen from the app's scripts/known_devices.json (or, in older checkouts, the
+screen from the app's scripts/known_devices.json, or its data/devices.json (older checkouts: the
 garmin-devices skill's database), then writes:
 
     README.md            the Supported Devices list, between the generated-list comments
@@ -56,8 +56,11 @@ def database(app: Path) -> dict[str, dict]:
         return {i: {"name": d["name"].replace("\u00ae", ""), "width": d["width"], "height": d["height"],
                     "shape": d["shape"], "amoled": "amoled" in (d.get("display") or "").lower()}
                 for i, d in devices.items()}
+    database_file = app / "data/devices.json"
+    if not database_file.exists():
+        database_file = app / ".claude/skills/garmin-devices/resources/devices.json"
     out = {}
-    for d in json.loads((app / ".claude/skills/garmin-devices/resources/devices.json").read_text())["devices"]:
+    for d in json.loads(database_file.read_text())["devices"]:
         width, height = (int(n) for n in d["screen_resolution"].split(" x "))
         out[d["id"]] = {"name": d["name"], "width": width, "height": height, "shape": d["screen_shape"],
                         "amoled": "amoled" in (d.get("screen_technology") or "").lower()}
