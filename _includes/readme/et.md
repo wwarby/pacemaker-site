@@ -2,7 +2,7 @@
 - **Kuidas lõpuaega prognoositakse?**
   - Pacemaker liidab seni joostud aja ja aja, mille järelejäänud distants praeguse kiirusega võtab. Nii peegeldab prognoos nii seda, kuidas võistlus on seni läinud, kui ka seda, kuidas sa just praegu jooksed, ning reageerib kiiresti, kui kiirendad või väsid.
 - **Mis teeb väärtuse roheliseks või punaseks?**
-  - Iga eesmärgivälja hinnatakse eraldi. Tempo ja tempo +/- on rohelised, kui jooksed vähemalt nii kiiresti, kui vaja; prognoositud lõpuaeg ja lõpuaeg +/-, kui oled teel eesmärkajast kiiremini lõpetama; ning edu/kaotus, kui oled ühtlasest eesmärktempost ees. Värvid saab seadetes välja lülitada.
+  - Iga eesmärgivälja hinnatakse eraldi. Tempo ja tempo +/- on rohelised, kui jooksed vähemalt nii kiiresti, kui vaja; prognoositud lõpuaeg ja lõpuaeg +/-, kui oled teel eesmärkajast kiiremini lõpetama; ning edu/kaotus, kui oled ühtlasest eesmärktempost ees. Värvid saab seadistuslehel välja lülitada.
 - **Kas saan seda kasutada ilma eesmärkajata?**
   - Jah. Ainult võistluse distantsiga saad ikkagi prognoositud lõpuaja ja järelejäänud distantsi. Ainult eesmärktempoga (võistluse distants **Distantsieesmärk puudub**) näed vajalikku tempot ja seda, kui palju oled ees või taga. Väljad, mis vajavad seadmata eesmärki, näitavad **EESMÄRK PUUDUB**.
 - **Mida pulsitsoon näitab?**

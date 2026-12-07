@@ -2,7 +2,7 @@
 - **Cum este estimat timpul la sosire?**
   - Pacemaker adună timpul alergat până acum și timpul pe care îl va lua distanța rămasă la viteza actuală. Astfel estimarea reflectă atât cum a decurs cursa, cât și cum alergi chiar acum, și reacționează repede când accelerezi sau încetinești.
 - **Ce face o valoare verde sau roșie?**
-  - Fiecare câmp de obiectiv este evaluat separat. Ritmul și ritmul +/- sunt verzi când alergi cel puțin atât de repede cât e nevoie; timpul estimat la sosire și timpul la sosire +/- când ești pe cale să bați timpul țintă; iar avansul/întârzierea când ești înaintea unui ritm țintă constant. Culorile se pot dezactiva din setări.
+  - Fiecare câmp de obiectiv este evaluat separat. Ritmul și ritmul +/- sunt verzi când alergi cel puțin atât de repede cât e nevoie; timpul estimat la sosire și timpul la sosire +/- când ești pe cale să bați timpul țintă; iar avansul/întârzierea când ești înaintea unui ritm țintă constant. Culorile se pot dezactiva din pagina de configurare.
 - **Îl pot folosi fără un timp țintă?**
   - Da. Doar cu distanța cursei primești în continuare timpul estimat la sosire și distanța rămasă. Doar cu un ritm țintă (distanța cursei setată la **Fără obiectiv de distanță**) vezi ritmul necesar și cât ești înainte sau în urmă. Câmpurile care au nevoie de un obiectiv nesetat afișează **FĂRĂ OBIECTIV**.
 - **Ce arată zona de puls?**

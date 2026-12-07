@@ -2,7 +2,7 @@
 - **Hvordan forudsiges sluttiden?**
   - Pacemaker lægger den tid, du har løbet, sammen med den tid, den resterende distance vil tage i din nuværende fart. Så den afspejler både, hvordan løbet er gået, og hvordan du løber lige nu, og reagerer hurtigt, når du sætter farten op eller går død.
 - **Hvad gør en værdi grøn eller rød?**
-  - Hvert målfelt vurderes for sig. Tempo og tempo +/- er grønne, når du løber mindst så hurtigt som nødvendigt; forventet sluttid og sluttid +/- når du er på vej til at slå din måltid; og forspring/efterslæb når du ligger foran et jævnt måltempo. Du kan slå farverne fra i indstillingerne.
+  - Hvert målfelt vurderes for sig. Tempo og tempo +/- er grønne, når du løber mindst så hurtigt som nødvendigt; forventet sluttid og sluttid +/- når du er på vej til at slå din måltid; og forspring/efterslæb når du ligger foran et jævnt måltempo. Du kan slå farverne fra på opsætningssiden.
 - **Kan jeg bruge det uden en måltid?**
   - Ja. Med kun en løbsdistance får du stadig den forventede sluttid og den resterende distance. Med kun et måltempo (løbsdistance sat til **Intet distancemål**) ser du det nødvendige tempo, og hvor meget du ligger foran eller bagud. Felter, der kræver et mål, du ikke har sat, viser **INTET MÅL**.
 - **Hvad viser pulszonen?**

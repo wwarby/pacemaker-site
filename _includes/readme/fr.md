@@ -2,7 +2,7 @@
 - **Comment le temps d'arrivée est-il prédit ?**
   - Pacemaker additionne le temps déjà couru et le temps que prendra la distance restante à votre vitesse actuelle. La prédiction reflète donc à la fois le déroulement de la course et votre allure du moment, et réagit vite quand vous accélérez ou faiblissez.
 - **Qu'est-ce qui rend une valeur verte ou rouge ?**
-  - Chaque champ lié à l'objectif est évalué séparément. L'allure et l'allure +/- sont vertes quand vous courez au moins aussi vite que nécessaire, l'arrivée prévue et l'arrivée +/- quand vous êtes en passe de battre votre temps objectif, et l'avance/le retard quand vous êtes devant une allure régulière vers l'objectif. Vous pouvez désactiver les couleurs dans les réglages.
+  - Chaque champ lié à l'objectif est évalué séparément. L'allure et l'allure +/- sont vertes quand vous courez au moins aussi vite que nécessaire, l'arrivée prévue et l'arrivée +/- quand vous êtes en passe de battre votre temps objectif, et l'avance/le retard quand vous êtes devant une allure régulière vers l'objectif. Vous pouvez désactiver les couleurs sur la page de configuration.
 - **Puis-je l'utiliser sans temps objectif ?**
   - Oui. Avec une distance de course seule, vous avez quand même le temps d'arrivée prévu et la distance restante. Avec une allure cible seule (distance de course réglée sur **Pas d'objectif de distance**), vous voyez l'allure nécessaire et votre avance ou votre retard. Les champs qui demandent un objectif non défini affichent **AUCUN OBJ.**
 - **Qu'affiche la zone cardiaque ?**

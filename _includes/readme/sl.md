@@ -2,7 +2,7 @@
 - **Kako se napove končni čas?**
   - Pacemaker sešteje čas, ki ste ga že pretekli, in čas, ki ga bo vzela preostala razdalja s trenutno hitrostjo. Tako napoved odraža, kako je tekma potekala doslej in kako tečete prav zdaj, ter se hitro odzove, ko pospešite ali popustite.
 - **Zakaj je vrednost zelena ali rdeča?**
-  - Vsako ciljno polje se ocenjuje posebej. Tempo in tempo +/- sta zelena, ko tečete vsaj tako hitro, kot je treba; predvideni končni čas in končni čas +/-, ko ste na poti, da izboljšate ciljni čas; prednost/zaostanek pa, ko ste pred enakomernim ciljnim tempom. Barve lahko izklopite v nastavitvah.
+  - Vsako ciljno polje se ocenjuje posebej. Tempo in tempo +/- sta zelena, ko tečete vsaj tako hitro, kot je treba; predvideni končni čas in končni čas +/-, ko ste na poti, da izboljšate ciljni čas; prednost/zaostanek pa, ko ste pred enakomernim ciljnim tempom. Barve lahko izklopite na strani za nastavitev.
 - **Ali ga lahko uporabljam brez ciljnega časa?**
   - Da. Samo z razdaljo tekme še vedno dobite predvideni končni čas in preostalo razdaljo. Samo s ciljnim tempom (razdalja tekme nastavljena na **Brez cilja razdalje**) vidite potrebni tempo in koliko ste pred ali za njim. Polja, ki potrebujejo nenastavljen cilj, prikažejo **BREZ CILJA**.
 - **Kaj prikazuje območje srčnega utripa?**

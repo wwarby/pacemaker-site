@@ -2,7 +2,7 @@
 - **Hogyan jelzi előre a befutási időt?**
   - A Pacemaker összeadja az eddig futott időt és azt az időt, amennyi a hátralévő táv a jelenlegi sebességeddel tart. Így az előrejelzés egyszerre tükrözi, hogyan alakult eddig a verseny, és hogyan futsz épp most, és gyorsan reagál, ha gyorsítasz vagy lassulsz.
 - **Mitől lesz egy érték zöld vagy piros?**
-  - Minden célmezőt külön értékel. A tempó és a tempó +/- zöld, ha legalább olyan gyorsan futsz, amilyen gyorsan kell; a várható befutási idő és a befutási idő +/- zöld, ha a célidőd alatt fogsz beérni; az előny/hátrány pedig akkor, ha egyenletes céltempó előtt jársz. A színeket a beállításokban kikapcsolhatod.
+  - Minden célmezőt külön értékel. A tempó és a tempó +/- zöld, ha legalább olyan gyorsan futsz, amilyen gyorsan kell; a várható befutási idő és a befutási idő +/- zöld, ha a célidőd alatt fogsz beérni; az előny/hátrány pedig akkor, ha egyenletes céltempó előtt jársz. A színeket a beállítóoldalon kikapcsolhatod.
 - **Használhatom célidő nélkül?**
   - Igen. Csak versenytávval is megkapod a várható befutási időt és a hátralévő távot. Csak céltempóval (a versenytáv **Nincs távcél**) a szükséges tempót és azt látod, mennyivel vagy előrébb vagy lemaradva. Azok a mezők, amelyekhez be nem állított cél kell, **NINCS CÉL** feliratot mutatnak.
 - **Mit mutat a pulzuszóna?**

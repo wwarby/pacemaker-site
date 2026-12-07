@@ -2,7 +2,7 @@
 - **Ako sa predpovedá čas v cieli?**
   - Pacemaker sčíta čas, ktorý ste už odbehli, a čas, ktorý zaberie zostávajúca vzdialenosť aktuálnou rýchlosťou. Predpoveď tak odráža doterajší priebeh pretekov aj to, ako bežíte práve teraz, a rýchlo reaguje, keď zrýchlite alebo spomalíte.
 - **Prečo je hodnota zelená alebo červená?**
-  - Každé cieľové pole sa posudzuje samostatne. Tempo a tempo +/- sú zelené, keď bežíte aspoň tak rýchlo, ako potrebujete; odhadovaný čas v cieli a čas v cieli +/-, keď smerujete pod cieľový čas; a náskok/strata, keď ste pred rovnomerným cieľovým tempom. Farby sa dajú v nastaveniach vypnúť.
+  - Každé cieľové pole sa posudzuje samostatne. Tempo a tempo +/- sú zelené, keď bežíte aspoň tak rýchlo, ako potrebujete; odhadovaný čas v cieli a čas v cieli +/-, keď smerujete pod cieľový čas; a náskok/strata, keď ste pred rovnomerným cieľovým tempom. Farby sa dajú vypnúť na stránke nastavenia.
 - **Môžem ho používať bez cieľového času?**
   - Áno. Len s pretekárskou vzdialenosťou stále dostanete odhadovaný čas v cieli a zostávajúcu vzdialenosť. Len s cieľovým tempom (pretekárska vzdialenosť nastavená na **Bez cieľovej vzdialenosti**) vidíte potrebné tempo a o koľko ste vpredu alebo vzadu. Polia, ktoré potrebujú nenastavený cieľ, ukazujú **BEZ CIEĽA**.
 - **Čo ukazuje tepová zóna?**

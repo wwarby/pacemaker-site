@@ -2,7 +2,7 @@
 - **Hur förutsägs sluttiden?**
   - Pacemaker lägger ihop tiden du redan har sprungit med tiden den återstående distansen tar i din nuvarande fart. Prognosen speglar alltså både hur loppet har gått och hur du springer just nu, och reagerar snabbt när du ökar eller tappar.
 - **Vad gör ett värde grönt eller rött?**
-  - Varje målfält bedöms för sig. Tempo och tempo +/- är gröna när du springer minst så fort som krävs; förväntad sluttid och sluttid +/- när du är på väg att slå din måltid; och försprång/efterslap när du ligger före ett jämnt måltempo. Du kan stänga av färgerna i inställningarna.
+  - Varje målfält bedöms för sig. Tempo och tempo +/- är gröna när du springer minst så fort som krävs; förväntad sluttid och sluttid +/- när du är på väg att slå din måltid; och försprång/efterslap när du ligger före ett jämnt måltempo. Du kan stänga av färgerna på inställningssidan.
 - **Kan jag använda det utan måltid?**
   - Ja. Med bara en loppdistans får du ändå förväntad sluttid och återstående distans. Med bara ett måltempo (loppdistans satt till **Inget distansmål**) ser du tempot som krävs och hur mycket du ligger före eller efter. Fält som behöver ett mål du inte har satt visar **INGET MÅL**.
 - **Vad visar pulszonen?**

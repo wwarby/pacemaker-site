@@ -2,7 +2,7 @@
 - **Thời gian về đích được dự đoán thế nào?**
   - Pacemaker cộng thời gian bạn đã chạy với thời gian cần cho quãng đường còn lại ở tốc độ hiện tại. Nhờ vậy dự đoán phản ánh cả diễn biến cuộc đua từ đầu đến giờ lẫn cách bạn đang chạy ngay lúc này, và phản ứng nhanh khi bạn tăng tốc hay đuối sức.
 - **Điều gì khiến một giá trị có màu xanh hoặc đỏ?**
-  - Mỗi trường liên quan đến mục tiêu được đánh giá riêng. Pace và pace +/- màu xanh khi bạn chạy ít nhất nhanh như cần thiết; thời gian về đích dự kiến và thời gian về đích +/- khi bạn đang trên đà về đích sớm hơn mục tiêu; còn dẫn trước/tụt lại khi bạn đang ở phía trước một pace mục tiêu đều đặn. Có thể tắt màu trong cài đặt.
+  - Mỗi trường liên quan đến mục tiêu được đánh giá riêng. Pace và pace +/- màu xanh khi bạn chạy ít nhất nhanh như cần thiết; thời gian về đích dự kiến và thời gian về đích +/- khi bạn đang trên đà về đích sớm hơn mục tiêu; còn dẫn trước/tụt lại khi bạn đang ở phía trước một pace mục tiêu đều đặn. Có thể tắt màu trên trang thiết lập.
 - **Tôi có thể dùng mà không cần thời gian mục tiêu không?**
   - Có. Chỉ với cự ly cuộc đua, bạn vẫn có thời gian về đích dự kiến và quãng đường còn lại. Chỉ với pace mục tiêu (cự ly cuộc đua đặt là **Không có mục tiêu cự ly**), bạn thấy pace cần thiết và mình đang dẫn trước hay tụt lại bao nhiêu. Các trường cần một mục tiêu bạn chưa đặt sẽ hiện **KHÔNG CÓ MỤC TIÊU**.
 - **Vùng nhịp tim hiển thị gì?**

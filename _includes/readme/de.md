@@ -2,7 +2,7 @@
 - **Wie wird die Zielzeit vorhergesagt?**
   - Pacemaker addiert die bisher gelaufene Zeit und die Zeit, die die verbleibende Distanz bei deiner aktuellen Geschwindigkeit dauert. So zeigt die Vorhersage sowohl, wie das Rennen bisher gelaufen ist, als auch, wie du gerade läufst, und reagiert schnell, wenn du beschleunigst oder nachlässt.
 - **Wann ist ein Wert grün oder rot?**
-  - Jedes Zielfeld wird für sich bewertet. Pace und Pace +/- sind grün, wenn du mindestens so schnell läufst wie nötig. Zielzeit und Zielzeit +/- sind grün, wenn du auf Kurs bist, deine Zielzeit zu unterbieten. Vorsprung/Rückstand ist grün, wenn du vor einer gleichmäßigen Ziel-Pace liegst. Die Färbung lässt sich in den Einstellungen abschalten.
+  - Jedes Zielfeld wird für sich bewertet. Pace und Pace +/- sind grün, wenn du mindestens so schnell läufst wie nötig. Zielzeit und Zielzeit +/- sind grün, wenn du auf Kurs bist, deine Zielzeit zu unterbieten. Vorsprung/Rückstand ist grün, wenn du vor einer gleichmäßigen Ziel-Pace liegst. Die Färbung lässt sich auf der Einrichtungsseite abschalten.
 - **Kann ich es ohne Zielzeit verwenden?**
   - Ja. Mit nur einer Wettkampfdistanz bekommst du trotzdem die voraussichtliche Zielzeit und die verbleibende Distanz. Mit nur einer Ziel-Pace (Wettkampfdistanz auf **Kein Distanzziel**) siehst du die benötigte Pace und wie weit du vor oder hinter deinem Ziel liegst. Felder, die ein nicht gesetztes Ziel brauchen, zeigen **KEIN ZIEL**.
 - **Was zeigt der Herzfrequenzbereich?**

@@ -2,7 +2,7 @@
 - **Como é previsto o tempo final?**
   - O Pacemaker soma o tempo que já correu ao tempo que a distância que falta vai demorar à sua velocidade atual. Assim reflete tanto como correu a prova até agora como o ritmo a que vai neste momento, e reage depressa quando acelera ou abranda.
 - **O que torna um valor verde ou vermelho?**
-  - Cada campo do objetivo é avaliado por si. O ritmo e o ritmo +/- ficam verdes quando corre pelo menos tão depressa quanto precisa; a chegada prevista e a chegada +/- quando está a caminho de bater o tempo objetivo; e o avanço/atraso quando vai à frente de um ritmo constante até ao objetivo. Pode desligar as cores nas definições.
+  - Cada campo do objetivo é avaliado por si. O ritmo e o ritmo +/- ficam verdes quando corre pelo menos tão depressa quanto precisa; a chegada prevista e a chegada +/- quando está a caminho de bater o tempo objetivo; e o avanço/atraso quando vai à frente de um ritmo constante até ao objetivo. Pode desligar as cores na página de configuração.
 - **Posso usá-lo sem tempo objetivo?**
   - Sim. Só com a distância da prova continua a ter o tempo final previsto e a distância que falta. Só com um ritmo objetivo (distância da prova em **Sem meta de distância**) vê o ritmo necessário e quanto vai à frente ou atrás. Os campos que precisam de um objetivo que não definiu mostram **SEM META**.
 - **O que mostra a zona cardíaca?**

@@ -2,7 +2,7 @@
 - **Bagaimana waktu finis diperkirakan?**
   - Pacemaker menjumlahkan waktu yang sudah Anda tempuh dengan waktu yang dibutuhkan sisa jarak pada kecepatan saat ini. Dengan begitu perkiraan mencerminkan jalannya lomba sejauh ini sekaligus cara Anda berlari saat ini, dan cepat bereaksi saat Anda mempercepat atau melambat.
 - **Apa yang membuat nilai berwarna hijau atau merah?**
-  - Setiap bidang target dinilai sendiri-sendiri. Pace dan pace +/- hijau saat Anda berlari setidaknya secepat yang dibutuhkan; perkiraan waktu finis dan waktu finis +/- saat Anda berada di jalur untuk mengalahkan waktu target; dan unggul/tertinggal saat Anda berada di depan pace target yang merata. Warna dapat dimatikan di pengaturan.
+  - Setiap bidang target dinilai sendiri-sendiri. Pace dan pace +/- hijau saat Anda berlari setidaknya secepat yang dibutuhkan; perkiraan waktu finis dan waktu finis +/- saat Anda berada di jalur untuk mengalahkan waktu target; dan unggul/tertinggal saat Anda berada di depan pace target yang merata. Warna dapat dimatikan di halaman pengaturan.
 - **Bisakah saya memakainya tanpa waktu target?**
   - Bisa. Dengan jarak lomba saja, Anda tetap mendapatkan perkiraan waktu finis dan sisa jarak. Dengan pace target saja (jarak lomba diatur ke **Tanpa target jarak**), Anda melihat pace yang dibutuhkan dan seberapa jauh Anda unggul atau tertinggal. Bidang yang memerlukan target yang belum Anda tetapkan menampilkan **TANPA TARGET**.
 - **Apa yang ditampilkan zona detak jantung?**

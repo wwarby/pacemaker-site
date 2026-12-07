@@ -2,7 +2,7 @@
 - **Kā tiek prognozēts finiša laiks?**
   - Pacemaker saskaita jau noskrieto laiku un laiku, ko aizņems atlikusī distance ar pašreizējo ātrumu. Tādējādi prognoze atspoguļo gan to, kā sacensības ir gājušas līdz šim, gan to, kā skrienat tieši tagad, un ātri reaģē, kad paātrināties vai noguraties.
 - **Kas padara vērtību zaļu vai sarkanu?**
-  - Katrs mērķa lauks tiek vērtēts atsevišķi. Temps un temps +/- ir zaļi, kad skrienat vismaz tik ātri, cik nepieciešams; prognozētais finiša laiks un finiša laiks +/-, kad esat ceļā uz labāku rezultātu par mērķa laiku; un pārsvars/atpalicība, kad esat priekšā vienmērīgam mērķa tempam. Krāsas var izslēgt iestatījumos.
+  - Katrs mērķa lauks tiek vērtēts atsevišķi. Temps un temps +/- ir zaļi, kad skrienat vismaz tik ātri, cik nepieciešams; prognozētais finiša laiks un finiša laiks +/-, kad esat ceļā uz labāku rezultātu par mērķa laiku; un pārsvars/atpalicība, kad esat priekšā vienmērīgam mērķa tempam. Krāsas var izslēgt iestatīšanas lapā.
 - **Vai varu to izmantot bez mērķa laika?**
   - Jā. Tikai ar sacensību distanci jūs joprojām iegūstat prognozēto finiša laiku un atlikušo distanci. Tikai ar mērķa tempu (sacensību distance iestatīta uz **Nav distances mērķa**) redzat nepieciešamo tempu un cik esat priekšā vai aiz tā. Lauki, kuriem vajadzīgs neiestatīts mērķis, rāda **NAV MĒRĶA**.
 - **Ko rāda pulsa zona?**

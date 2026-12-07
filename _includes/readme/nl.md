@@ -2,7 +2,7 @@
 - **Hoe wordt de eindtijd voorspeld?**
   - Pacemaker telt de tijd die je al gelopen hebt op bij de tijd die de resterende afstand kost in je huidige snelheid. Zo laat de voorspelling zien hoe de race tot nu toe ging én hoe je nu loopt, en reageert hij snel als je versnelt of inzakt.
 - **Wanneer is een waarde groen of rood?**
-  - Elk doelveld wordt apart beoordeeld. Tempo en tempo +/- zijn groen als je minstens zo snel loopt als nodig; voorspelde finish en finish +/- als je op koers ligt om je doeltijd te verbreken; en voorsprong/achterstand als je voor ligt op een gelijkmatig doeltempo. Je kunt de kleuren uitzetten in de instellingen.
+  - Elk doelveld wordt apart beoordeeld. Tempo en tempo +/- zijn groen als je minstens zo snel loopt als nodig; voorspelde finish en finish +/- als je op koers ligt om je doeltijd te verbreken; en voorsprong/achterstand als je voor ligt op een gelijkmatig doeltempo. Je kunt de kleuren uitzetten op de instelpagina.
 - **Kan ik het zonder doeltijd gebruiken?**
   - Ja. Met alleen een wedstrijdafstand krijg je nog steeds de voorspelde eindtijd en de resterende afstand. Met alleen een doeltempo (wedstrijdafstand op **Geen afstandsdoel**) zie je het benodigde tempo en hoeveel je voor of achter ligt. Velden die een niet ingesteld doel nodig hebben, tonen **GEEN DOEL**.
 - **Wat laat de hartslagzone zien?**

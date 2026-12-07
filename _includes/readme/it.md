@@ -2,7 +2,7 @@
 - **Come viene previsto il tempo di arrivo?**
   - Pacemaker somma il tempo già corso e il tempo che servirà per la distanza rimanente alla tua velocità attuale. Così riflette sia com'è andata la gara finora sia come stai correndo adesso, e reagisce in fretta quando acceleri o cali.
 - **Cosa rende un valore verde o rosso?**
-  - Ogni campo legato all'obiettivo è valutato per conto suo. Passo e passo +/- sono verdi quando corri almeno veloce quanto serve; arrivo previsto e arrivo +/- quando sei in rotta per battere il tempo obiettivo; vantaggio/ritardo quando sei davanti a un passo costante verso l'obiettivo. Puoi disattivare i colori nelle impostazioni.
+  - Ogni campo legato all'obiettivo è valutato per conto suo. Passo e passo +/- sono verdi quando corri almeno veloce quanto serve; arrivo previsto e arrivo +/- quando sei in rotta per battere il tempo obiettivo; vantaggio/ritardo quando sei davanti a un passo costante verso l'obiettivo. Puoi disattivare i colori nella pagina di configurazione.
 - **Posso usarlo senza un tempo obiettivo?**
   - Sì. Con la sola distanza di gara hai comunque il tempo di arrivo previsto e la distanza rimanente. Con il solo passo obiettivo (distanza di gara su **Nessun obiettivo di distanza**) vedi il passo necessario e quanto sei avanti o indietro. I campi che richiedono un obiettivo non impostato mostrano **NESSUN OBIETT.**
 - **Cosa mostra la zona cardiaca?**

@@ -2,7 +2,7 @@
 - **Kaip prognozuojamas finišo laikas?**
   - Pacemaker sudeda jau nubėgtą laiką ir laiką, kurio prireiks likusiam nuotoliui dabartiniu greičiu. Taip prognozė atspindi ir tai, kaip varžybos klostėsi iki šiol, ir tai, kaip bėgate būtent dabar, bei greitai reaguoja, kai pagreitinate ar pavargstate.
 - **Kas lemia, kad reikšmė žalia ar raudona?**
-  - Kiekvienas tikslo laukas vertinamas atskirai. Tempas ir tempas +/- žali, kai bėgate bent taip greitai, kaip reikia; prognozuojamas finišo laikas ir finišo laikas +/-, kai einate pagerinti tikslinio laiko; o persvara/atsilikimas, kai esate priekyje tolygaus tikslinio tempo. Spalvas galima išjungti nustatymuose.
+  - Kiekvienas tikslo laukas vertinamas atskirai. Tempas ir tempas +/- žali, kai bėgate bent taip greitai, kaip reikia; prognozuojamas finišo laikas ir finišo laikas +/-, kai einate pagerinti tikslinio laiko; o persvara/atsilikimas, kai esate priekyje tolygaus tikslinio tempo. Spalvas galima išjungti sąrankos puslapyje.
 - **Ar galiu naudoti be tikslinio laiko?**
   - Taip. Vien su varžybų nuotoliu vis tiek gausite prognozuojamą finišo laiką ir likusį nuotolį. Vien su tiksliniu tempu (varžybų nuotolis nustatytas į **Be nuotolio tikslo**) matote reikiamą tempą ir kiek esate priekyje ar atsilikę. Laukai, kuriems reikia nenustatyto tikslo, rodo **NĖRA TIKSLO**.
 - **Ką rodo pulso zona?**

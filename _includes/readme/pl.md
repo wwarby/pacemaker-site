@@ -2,7 +2,7 @@
 - **Jak przewidywany jest czas ukończenia?**
   - Pacemaker dodaje czas, który już przebiegłeś, do czasu, jaki zajmie pozostały dystans w obecnym tempie. Dzięki temu prognoza odzwierciedla zarówno dotychczasowy przebieg zawodów, jak i to, jak biegniesz w tej chwili, i szybko reaguje, gdy przyspieszasz lub słabniesz.
 - **Co sprawia, że wartość jest zielona lub czerwona?**
-  - Każde pole celu jest oceniane osobno. Tempo i tempo +/- są zielone, gdy biegniesz co najmniej tak szybko, jak trzeba; przewidywany czas ukończenia i czas ukończenia +/-, gdy zmierzasz do pobicia czasu docelowego; a zapas/strata, gdy jesteś przed równym tempem docelowym. Kolory można wyłączyć w ustawieniach.
+  - Każde pole celu jest oceniane osobno. Tempo i tempo +/- są zielone, gdy biegniesz co najmniej tak szybko, jak trzeba; przewidywany czas ukończenia i czas ukończenia +/-, gdy zmierzasz do pobicia czasu docelowego; a zapas/strata, gdy jesteś przed równym tempem docelowym. Kolory można wyłączyć na stronie konfiguracji.
 - **Czy mogę używać go bez czasu docelowego?**
   - Tak. Z samym dystansem biegu nadal dostajesz przewidywany czas ukończenia i pozostały dystans. Z samym tempem docelowym (dystans biegu ustawiony na **Bez celu dystansu**) widzisz potrzebne tempo i to, ile jesteś przed lub za. Pola wymagające celu, którego nie ustawiłeś, pokazują **BRAK CELU**.
 - **Co pokazuje strefa tętna?**

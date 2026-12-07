@@ -2,7 +2,7 @@
 - **Bitiş süresi nasıl tahmin ediliyor?**
   - Pacemaker, şimdiye kadar koştuğunuz süreyi kalan mesafenin mevcut hızınızla alacağı süreye ekler. Böylece tahmin hem yarışın şimdiye kadar nasıl geçtiğini hem de şu anda nasıl koştuğunuzu yansıtır ve hızlandığınızda ya da yavaşladığınızda çabucak tepki verir.
 - **Bir değeri yeşil ya da kırmızı yapan nedir?**
-  - Her hedef alanı ayrı değerlendirilir. Tempo ve tempo +/-, en az gerektiği kadar hızlı koşarken yeşildir; tahmini bitiş süresi ve bitiş süresi +/-, hedef sürenizin altında bitirmeye giderken; önde/geride ise eşit bir hedef temponun önündeyken. Renkleri ayarlardan kapatabilirsiniz.
+  - Her hedef alanı ayrı değerlendirilir. Tempo ve tempo +/-, en az gerektiği kadar hızlı koşarken yeşildir; tahmini bitiş süresi ve bitiş süresi +/-, hedef sürenizin altında bitirmeye giderken; önde/geride ise eşit bir hedef temponun önündeyken. Renkleri kurulum sayfasından kapatabilirsiniz.
 - **Hedef süre olmadan kullanabilir miyim?**
   - Evet. Yalnızca yarış mesafesiyle yine tahmini bitiş süresini ve kalan mesafeyi görürsünüz. Yalnızca hedef tempoyla (yarış mesafesi **Mesafe hedefi yok** olarak ayarlı) gereken tempoyu ve ne kadar önde ya da geride olduğunuzu görürsünüz. Ayarlamadığınız bir hedefe ihtiyaç duyan alanlar **HEDEF YOK** gösterir.
 - **Nabız bölgesi neyi gösterir?**

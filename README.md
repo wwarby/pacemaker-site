@@ -46,8 +46,8 @@ it to a **1-field** data screen inside your **Run** activity (or any other activ
 ### Step 2: Set Up Your Screen
 Make your screen on the [setup page](https://pacemaker.wwarby.com/setup/): choose your watch, your race and goal, the
 layout and every field. It gives you a short setup code. In the **Connect IQ Store** app, open **My Device** →
-**Pacemaker** → **Settings**, paste the code into **Setup code** and tap **Save**. Race distance, goal time and goal pace
-can also be changed right there, without a new code.
+**Pacemaker** → **Settings**, paste the code into the setup code setting (the only one) in place of the code already
+there, and tap **Save**.
 
 ### Step 3: Add Pacemaker to Your Run Activity
 Give your **Run** activity a **1-field** data screen and choose **Pacemaker** from the Connect IQ fields. The
@@ -59,7 +59,7 @@ Garmin's owner's manuals.
 - **How is the finish time predicted?**
   - Pacemaker adds the time you've run so far to the time the remaining distance will take at your current speed. So it reflects both how the race has gone and how you're running right now, and it reacts quickly when you speed up or fade.
 - **What makes a value green or red?**
-  - Each goal field is judged on its own. Pace and pace +/- are green when you're running at least as fast as you need to, predicted finish and finish +/- are green when you're on course to beat your goal time, and time ahead/behind is green when you're ahead of an even goal pace. You can switch colouring off in the settings.
+  - Each goal field is judged on its own. Pace and pace +/- are green when you're running at least as fast as you need to, predicted finish and finish +/- are green when you're on course to beat your goal time, and time ahead/behind is green when you're ahead of an even goal pace. You can switch colouring off on the setup page.
 - **Can I use it without a goal time?**
   - Yes. With just a race distance you still get the predicted finish time and the distance to go. With just a goal pace (race distance set to **No distance goal**) you get the pace you need and how far ahead or behind you are. Fields that need a goal you haven't set show **NO GOAL**.
 - **What does the heart rate zone show?**

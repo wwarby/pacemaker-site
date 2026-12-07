@@ -2,7 +2,7 @@
 - **Miten loppuaika ennustetaan?**
   - Pacemaker laskee yhteen tähän asti juoksemasi ajan ja ajan, jonka jäljellä oleva matka vie nykyisellä vauhdilla. Näin ennuste kertoo sekä sen, miten kisa on mennyt, että sen, miten juokset juuri nyt, ja reagoi nopeasti, kun kiihdytät tai hyydyt.
 - **Mikä tekee arvosta vihreän tai punaisen?**
-  - Jokainen tavoitekenttä arvioidaan erikseen. Vauhti ja vauhti +/- ovat vihreitä, kun juokset vähintään niin nopeasti kuin tarvitset; arvioitu loppuaika ja loppuaika +/-, kun olet alittamassa tavoiteaikasi; ja etumatka/jälkeenjäänti, kun olet tasaisen tavoitevauhdin edellä. Värit voi poistaa käytöstä asetuksista.
+  - Jokainen tavoitekenttä arvioidaan erikseen. Vauhti ja vauhti +/- ovat vihreitä, kun juokset vähintään niin nopeasti kuin tarvitset; arvioitu loppuaika ja loppuaika +/-, kun olet alittamassa tavoiteaikasi; ja etumatka/jälkeenjäänti, kun olet tasaisen tavoitevauhdin edellä. Värit voi poistaa käytöstä asetussivulla.
 - **Voinko käyttää sitä ilman tavoiteaikaa?**
   - Kyllä. Pelkällä kilpailumatkalla saat silti arvioidun loppuajan ja jäljellä olevan matkan. Pelkällä tavoitevauhdilla (kilpailumatkaksi **Ei matkatavoitetta**) näet tarvittavan vauhdin ja sen, kuinka paljon olet edellä tai jäljessä. Kentät, jotka tarvitsevat asettamatonta tavoitetta, näyttävät **EI TAVOITETTA**.
 - **Mitä sykealue näyttää?**

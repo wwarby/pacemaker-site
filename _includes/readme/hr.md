@@ -2,7 +2,7 @@
 - **Kako se predviđa vrijeme na cilju?**
   - Pacemaker zbraja vrijeme koje ste već istrčali i vrijeme koje će preostala udaljenost trajati trenutnom brzinom. Tako prognoza odražava i dosadašnji tijek utrke i to kako trčite upravo sada, te brzo reagira kad ubrzate ili posustanete.
 - **Zašto je vrijednost zelena ili crvena?**
-  - Svako polje cilja procjenjuje se zasebno. Tempo i tempo +/- zeleni su kad trčite barem onoliko brzo koliko treba; predviđeno vrijeme na cilju i vrijeme na cilju +/- kad ste na putu da nadmašite ciljno vrijeme; a prednost/zaostatak kad ste ispred ujednačenog ciljnog tempa. Boje možete isključiti u postavkama.
+  - Svako polje cilja procjenjuje se zasebno. Tempo i tempo +/- zeleni su kad trčite barem onoliko brzo koliko treba; predviđeno vrijeme na cilju i vrijeme na cilju +/- kad ste na putu da nadmašite ciljno vrijeme; a prednost/zaostatak kad ste ispred ujednačenog ciljnog tempa. Boje možete isključiti na stranici za postavljanje.
 - **Mogu li ga koristiti bez ciljnog vremena?**
   - Da. Samo s udaljenošću utrke i dalje dobivate predviđeno vrijeme na cilju i preostalu udaljenost. Samo s ciljnim tempom (udaljenost utrke postavljena na **Bez cilja udaljenosti**) vidite potrebni tempo i koliko ste ispred ili iza. Polja kojima treba cilj koji niste postavili prikazuju **NEMA CILJA**.
 - **Što prikazuje zona pulsa?**

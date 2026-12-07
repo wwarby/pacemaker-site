@@ -2,7 +2,7 @@
 - **Bagaimanakah masa tamat diramal?**
   - Pacemaker menjumlahkan masa yang telah anda lalui dengan masa yang diperlukan oleh baki jarak pada kelajuan semasa. Oleh itu ramalan mencerminkan perjalanan perlumbaan setakat ini dan cara anda berlari sekarang, serta bertindak balas dengan pantas apabila anda melajukan atau melambatkan larian.
 - **Apakah yang menjadikan nilai hijau atau merah?**
-  - Setiap medan sasaran dinilai secara berasingan. Pace dan pace +/- hijau apabila anda berlari sekurang-kurangnya selaju yang diperlukan; anggaran masa tamat dan masa tamat +/- apabila anda berada di landasan untuk mengatasi masa sasaran; dan pendahuluan/ketinggalan apabila anda berada di hadapan pace sasaran yang sekata. Warna boleh dimatikan dalam tetapan.
+  - Setiap medan sasaran dinilai secara berasingan. Pace dan pace +/- hijau apabila anda berlari sekurang-kurangnya selaju yang diperlukan; anggaran masa tamat dan masa tamat +/- apabila anda berada di landasan untuk mengatasi masa sasaran; dan pendahuluan/ketinggalan apabila anda berada di hadapan pace sasaran yang sekata. Warna boleh dimatikan di halaman persediaan.
 - **Bolehkah saya menggunakannya tanpa masa sasaran?**
   - Boleh. Dengan jarak perlumbaan sahaja, anda masih mendapat anggaran masa tamat dan baki jarak. Dengan pace sasaran sahaja (jarak perlumbaan ditetapkan kepada **Tiada sasaran jarak**), anda melihat pace diperlukan dan sejauh mana anda mendahului atau ketinggalan. Medan yang memerlukan sasaran yang belum anda tetapkan memaparkan **TIADA SASARAN**.
 - **Apakah yang dipaparkan oleh zon kadar denyut jantung?**
