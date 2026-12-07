@@ -992,7 +992,7 @@ button.btn--ghost, a.btn--ghost { background: transparent; border: 1.5px solid r
 .file-list .size { color: var(--muted-d); }
 .file-list .remove { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--text-d); cursor: pointer; }
 .file-list .remove svg { width: 14px; height: 14px; }
-.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.honeypot { position: absolute; inset-inline-start: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
 .form-error { padding: 12px 14px; border-radius: 12px; background: rgba(255,59,74,.12); border: 1px solid rgba(255,59,74,.5); color: #ffb3b9; }
 .form-error[hidden] { display: none; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
