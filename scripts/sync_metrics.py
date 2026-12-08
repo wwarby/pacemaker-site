@@ -44,21 +44,14 @@ def load(path: Path, name: str):
 
 def strings(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
-    return {k: unescape(v) for k, v in re.findall(r'<string id="(\w+)">([^<]*)</string>', text)}
+    # scope="settings" marks the strings the watch itself never loads; the site reads them all
+    return {k: unescape(v) for k, v in re.findall(r'<string id="(\w+)"[^>]*>([^<]*)</string>', text)}
 
 
-def labels(view: str) -> dict[str, str]:
-    """Metric enum name -> label string id, following case fall-through."""
-    result, pending = {}, []
-    body = view[view.index("function labelFor("):]
-    for line in body.splitlines():
-        pending += re.findall(r"case Metric\.(\w+):", line)
-        found = re.search(r"return Rez\.Strings\.(\w+);", line)
-        if found:
-            for name in pending:
-                result[name] = found.group(1)
-            pending = []
-    return result
+def labels(app: Path) -> dict[str, str]:
+    """Metric enum name -> label string id, from the app's scripts/pack_labels.py (the watch packs its labels into
+    one string in Metric.Id order, as Walker Pro does)"""
+    return dict(load(app / "scripts/pack_labels.py", "pack_labels").LABELS)
 
 
 def settings_spec(app: Path) -> dict:
@@ -96,7 +89,7 @@ def main() -> None:
     order_and_ids = [(v, s) for v, s in spec["topMetric1"]["entries"]]
     order = [v for v, _ in order_and_ids]
     name_ids = dict(order_and_ids)
-    label_ids = labels((app / "source/MetricValue.mc").read_text())
+    label_ids = labels(app)
     assert len(icons.METRICS) == len(names) == len(order), (len(icons.METRICS), len(names), len(order))
 
     languages = re.findall(r"- code: (\S+)\n  ciq: (\S+)", (SITE / "_data/languages.yml").read_text())

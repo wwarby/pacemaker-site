@@ -65,6 +65,8 @@
     watch.style.setProperty("--size", String(Math.round(device.width)));
     watch.style.setProperty("--ratio", String(device.width / device.height));
     paint();
+    renderMap();
+    renderMinis();
   }
   select.addEventListener("change", function () { setDevice(select.value); });
 
@@ -74,7 +76,8 @@
   function place(i) {
     var s = shown(), row = Math.floor(i / 2), pair = s[row * 2 + 1] >= 0 && state[SLOT_KEYS[row * 2 + 1]] >= 0;
     var names = [["top", "topLeft", "topRight"], ["middle", "middleLeft", "middleRight"], ["bottom", "bottomLeft", "bottomRight"]][row];
-    return X.places[pair ? names[1 + (i % 2)] : names[0]];
+    // A right-hand field left empty still has its own place, the right of its row
+    return X.places[pair || i % 2 === 1 ? names[1 + (i % 2)] : names[0]];
   }
   function icon(id) { return "/assets/site/img/metrics/" + id + "-dark.svg"; }
 
@@ -111,6 +114,104 @@
     var hit = e.target.closest("[data-slot]");
     if (hit) { openPicker(Number(hit.getAttribute("data-slot"))); }
   });
+
+  // ───────── Slot map (wide screens): each field's name beside the watch, joined by a line, as Walker Pro's ─────────
+  var mapBox = $("[data-map]"), mapLines = $("[data-map-lines]");
+  var mapSides = { left: $('[data-map-side="left"]'), right: $('[data-map-side="right"]') };
+  var mapWide = window.matchMedia("(min-width: 1240px)");
+  // A name may take two lines; longer (some translations) and the fields go back to the list in panel 3
+  var MAP_NAME_MAX = 44;
+  function mapOff() {
+    root.classList.remove("map-on");
+    mapSides.left.innerHTML = mapSides.right.innerHTML = mapLines.innerHTML = "";
+  }
+  function mapButton(i) {
+    var id = state[SLOT_KEYS[i]];
+    var pic = id >= 0 ? '<img src="' + icon(id) + '" alt="" width="22" height="22">' : '<span class="slot-none" aria-hidden="true"></span>';
+    return '<button type="button" class="map-button' + (picking === i ? " is-on" : "") + '" data-map-slot="' + i + '" aria-label="' +
+      esc(place(i) + ": " + (id >= 0 ? M.names[id] : M.none) + ". " + X.change) + '"><span class="place">' + esc(place(i)) +
+      '</span><span class="name">' + pic + "<span>" + esc(id >= 0 ? M.names[id] : M.none) + "</span></span></button>";
+  }
+  // Where a slot's line ends: the middle of its target on the screen. A right-hand slot left empty has no target
+  // of its own (its row's left field fills the row), so its line goes to the right of that row.
+  function anchor(i) {
+    var hit = screenHost.querySelector('[data-slot="' + i + '"]');
+    if (hit) {
+      var r = hit.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    var row = screenHost.querySelector('[data-slot="' + (i - 1) + '"]');
+    if (!row) { return null; }
+    var b = row.getBoundingClientRect();
+    return { x: b.left + b.width * 0.78, y: b.top + b.height / 2 };
+  }
+  function renderMap() {
+    if (!mapWide.matches || !device) { mapOff(); return; }
+    root.classList.add("map-on");
+    var watchBox = screenHost.getBoundingClientRect(), middle = watchBox.left + watchBox.width / 2;
+    var spots = visibleSlots().map(function (i) { return { slot: i, at: anchor(i) }; }).filter(function (p) { return p.at; });
+    var left = [], right = [], centre = [];
+    spots.forEach(function (p) {
+      (p.at.x < middle - watchBox.width * 0.08 ? left : p.at.x > middle + watchBox.width * 0.08 ? right : centre).push(p);
+    });
+    // Fields across the whole screen go to whichever side has room, top ones left first
+    centre.sort(function (a, b) { return a.at.y - b.at.y; }).forEach(function (p) { (left.length <= right.length ? left : right).push(p); });
+    var byY = function (a, b) { return a.at.y - b.at.y; };
+    left.sort(byY);
+    right.sort(byY);
+    mapSides.left.innerHTML = left.map(function (p) { return mapButton(p.slot); }).join("");
+    mapSides.right.innerHTML = right.map(function (p) { return mapButton(p.slot); }).join("");
+    var tooLong = all(".map-button .name", mapBox).some(function (n) { return n.offsetHeight > MAP_NAME_MAX; });
+    if (tooLong || mapBox.scrollWidth > mapBox.clientWidth + 1) { mapOff(); return; }
+    // The buttons can move the watch: measure again
+    var box = mapBox.getBoundingClientRect(), now = screenHost.getBoundingClientRect(), lines = [];
+    function draw(p, side) {
+      var at = anchor(p.slot), b = mapSides[side].querySelector('[data-map-slot="' + p.slot + '"]').getBoundingClientRect();
+      var startX = (side === "left" ? b.right : b.left) - box.left, startY = b.top + b.height / 2 - box.top;
+      var bendX = (side === "left" ? now.left - 16 : now.right + 16) - box.left;
+      var on = picking === p.slot ? " is-on" : "";
+      lines.push('<path class="map-line' + on + '" data-map-slot="' + p.slot + '" d="M' + startX.toFixed(1) + " " + startY.toFixed(1) +
+        " H" + bendX.toFixed(1) + " L" + (at.x - box.left).toFixed(1) + " " + (at.y - box.top).toFixed(1) + '"/>');
+      lines.push('<circle class="map-dot' + on + '" data-map-slot="' + p.slot + '" cx="' + (at.x - box.left).toFixed(1) + '" cy="' + (at.y - box.top).toFixed(1) + '" r="3.5"/>');
+    }
+    left.forEach(function (p) { draw(p, "left"); });
+    right.forEach(function (p) { draw(p, "right"); });
+    mapLines.setAttribute("viewBox", "0 0 " + box.width.toFixed(0) + " " + box.height.toFixed(0));
+    mapLines.innerHTML = lines.join("");
+  }
+  // Hovering a name or its place on the screen lights up the line between them
+  function hover(slot, on) { all('[data-map-slot="' + slot + '"]', mapBox).forEach(function (el) { el.classList.toggle("hover", on); }); }
+  ["mouseover", "mouseout"].forEach(function (type) {
+    mapBox.addEventListener(type, function (e) {
+      var t = e.target.closest("[data-map-slot], [data-slot]");
+      if (t) { hover(t.getAttribute("data-map-slot") || t.getAttribute("data-slot"), type === "mouseover"); }
+    });
+  });
+  [mapSides.left, mapSides.right].forEach(function (side) {
+    side.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-map-slot]");
+      if (b) { openPicker(Number(b.getAttribute("data-map-slot"))); }
+    });
+  });
+  var resizeTimer = null;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderMap, 80); });
+  // Web fonts and the watch case can move things once they arrive
+  window.addEventListener("load", function () { renderMap(); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { renderMap(); }); }
+
+  // ───────── Layout choices: a small copy of the screen in each ─────────
+  var minis = all("[data-layout-mini]", root);
+  function renderMinis() {
+    if (!device) { return; }
+    var slots = SLOT_KEYS.map(function (k) { return state[k]; });
+    minis.forEach(function (el) {
+      var fields = Number(el.getAttribute("data-layout-mini"));
+      var o = { light: preview.light, miles: preview.miles, fields: fields, shape: device.shape, width: device.width, height: device.height };
+      el.classList.toggle("is-rect", device.shape === "rectangle");
+      el.classList.toggle("is-light", preview.light);
+      el.innerHTML = P.screen("layout" + fields, o, P.values(preview.miles), slots);
+    });
+  }
   setInterval(function () { if (!P.isPaused() && !document.hidden) { paint(); } }, 1000);
 
   // ───────── Field picker ─────────
@@ -154,6 +255,7 @@
     headPicker();
     renderPicker();
     paint();
+    renderMap();
     if (!dialog.open) { dialog.showModal(); }
     var on = groupsHost.querySelector('[aria-pressed="true"]');
     if (on) { on.scrollIntoView({ block: "center" }); }
@@ -181,7 +283,9 @@
     var was = picking;
     picking = null;
     paint();
-    var b = slotList.querySelector('[data-slot-button="' + was + '"]');
+    renderMap();
+    // The map was drawn again, so its button for this field is a new one; without the map, the list's
+    var b = root.classList.contains("map-on") ? mapBox.querySelector('button[data-map-slot="' + was + '"]') : slotList.querySelector('[data-slot-button="' + was + '"]');
     if (b) { b.focus({ preventScroll: true }); }
   });
 
@@ -254,6 +358,8 @@
     ["goalTime", "goalPace"].forEach(function (p) { inputs[p].classList.toggle("is-invalid", SetupCode.seconds(state[p]) === null); });
     renderSlots();
     paint();
+    renderMap();
+    renderMinis();
     var c = code();
     all("[data-code]", root).forEach(function (el) { el.textContent = c; });
     $("[data-use]").href = link();
@@ -307,6 +413,7 @@
       v.textContent = on ? v.dataset.on : v.dataset.off;
       preview[b.dataset.preview] = on;
       paint();
+      renderMinis();
     });
   });
 
