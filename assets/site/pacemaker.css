@@ -853,6 +853,8 @@ button.btn--ghost, a.btn--ghost { background: transparent; border: 1.5px solid r
 .sp-panels { display: grid; gap: 16px; }
 .panel { background: var(--ink-2); border: 1px solid var(--line-d); border-radius: var(--radius); padding: clamp(18px, 2.4vw, 26px); }
 .panel h2 { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 14px; }
+.sp-panels { counter-reset: step; }
+.panel h2 .num::before { counter-increment: step; content: counter(step); }
 .panel h2 .num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--ink); font: 800 .95rem/1 var(--body); }
 .panel h2 .sub { display: block; font: 400 .85rem/1.3 var(--body); color: var(--muted-d); letter-spacing: 0; margin-top: 3px; }
 .panel .intro { color: var(--muted-d); margin-bottom: 14px; }
@@ -1024,3 +1026,40 @@ button.btn--ghost, a.btn--ghost { background: transparent; border: 1.5px solid r
 .panel .composer-actions .btn--ghost { font: 600 .92rem/1 var(--body); }
 .label-short { display: none; }
 @media (max-width: 640px) { .label-long { display: none; } .label-short { display: inline; } }
+
+/* Slot map (wide screens, setup.js renderMap), as on Walker Pro's setup page: the watch in the middle, each field's
+   name beside it, joined to its place on the screen by a line. The fields panel's list then isn't needed. */
+.sp-map { position: relative; width: 100%; display: grid; justify-items: center; }
+.map-side, .map-lines { display: none; }
+@media (min-width: 1240px) {
+  .setup-main .wrap { max-width: calc(1360px + var(--gutter) * 2); }
+  .sp.map-on { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: 44px; }
+  /* The gaps leave room for the case, which reaches 9% past the watch box on each side */
+  .sp.map-on .sp-map { grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr); align-items: center; column-gap: 56px; }
+  .sp.map-on .watch--setup { --watch: min(300px, calc(var(--size, 260) * 0.62px + 90px)); }
+  @media (min-width: 1360px) { .sp.map-on .watch--setup { --watch: min(340px, calc(var(--size, 260) * 0.62px + 90px)); } }
+  .sp.map-on .map-side { display: grid; gap: 10px; align-content: center; position: relative; z-index: 1; }
+  .sp.map-on .map-left { justify-items: end; }
+  .sp.map-on .map-right { justify-items: start; }
+  .sp.map-on .map-lines { display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .sp.map-on .panel--fields { display: none; }
+}
+.map-button { display: grid; gap: 2px; width: 100%; max-width: 250px; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--line-d); background: var(--ink-2); color: var(--text-d); font: inherit; text-align: start; cursor: pointer; }
+.map-left .map-button { text-align: end; }
+.map-button:hover, .map-button.hover { border-color: rgba(255,90,54,.7); }
+.map-button.is-on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,90,54,.25); }
+.map-button .place { font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-d); }
+.map-button .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; line-height: 1.25; }
+.map-left .map-button .name { justify-content: flex-end; }
+.map-button .name img, .map-button .name .slot-none { flex: none; width: 22px; height: 22px; }
+.map-line { fill: none; stroke: rgba(255,255,255,.34); stroke-width: 1.2; }
+.map-dot { fill: rgba(255,255,255,.7); }
+.map-line.is-on, .map-line.hover { stroke: var(--accent); stroke-width: 1.6; }
+.map-dot.is-on, .map-dot.hover { fill: var(--accent); }
+
+/* Layout choices show a small copy of your screen in each layout, as Walker Pro's do */
+.layout-mini { flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 3px; background: linear-gradient(150deg, #2a2f2c, #7e8682 30%, #2a2e2c 60%, #545b57); display: grid; place-items: center; }
+.layout-mini.is-rect { border-radius: 10px; }
+.layout-mini .screen { width: 100%; height: 100%; }
+.layout-mini.is-rect .screen { border-radius: 8px; }
+.layout-mini:has(.screen) .layout-pic { display: none; }

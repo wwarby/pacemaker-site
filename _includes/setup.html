@@ -16,17 +16,24 @@
 
       <div class="sp" data-setup hidden>
         <div class="sp-preview">
-          <div class="sp-watch-wrap">
-            <div class="watch watch--setup" data-setup-watch>
-              <span class="watch-strap" aria-hidden="true"></span>
-              <span class="watch-lugs" aria-hidden="true"></span>
-              <span class="watch-btn" style="--a: 212deg" aria-hidden="true"></span>
-              <span class="watch-btn" style="--a: 160deg" aria-hidden="true"></span>
-              <span class="watch-btn" style="--a: 132deg" aria-hidden="true"></span>
-              <span class="watch-btn watch-btn--start" style="--a: -32deg" aria-hidden="true"></span>
-              <span class="watch-btn" style="--a: 32deg" aria-hidden="true"></span>
-              <div class="watch-bezel" data-setup-screen></div>
+          {%- comment -%} Wide screens: each field's name beside the watch, joined to it by a line (setup.js renderMap),
+            as on Walker Pro's setup page. Narrower screens list the fields in panel 3 instead. {%- endcomment -%}
+          <div class="sp-map" data-map>
+            <div class="map-side map-left" data-map-side="left"></div>
+            <div class="sp-watch-wrap">
+              <div class="watch watch--setup" data-setup-watch>
+                <span class="watch-strap" aria-hidden="true"></span>
+                <span class="watch-lugs" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 212deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 160deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 132deg" aria-hidden="true"></span>
+                <span class="watch-btn watch-btn--start" style="--a: -32deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 32deg" aria-hidden="true"></span>
+                <div class="watch-bezel" data-setup-screen></div>
+              </div>
             </div>
+            <div class="map-side map-right" data-map-side="right"></div>
+            <svg class="map-lines" data-map-lines aria-hidden="true"></svg>
           </div>
           <p class="sp-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg><span>{{ t.setup_hint }}</span></p>
           <div class="sp-quick">
@@ -42,33 +49,33 @@
 
         <div class="sp-panels">
           <section class="panel" aria-labelledby="p-watch">
-            <h2 id="p-watch"><span class="num">1</span><span>{{ t.setup_watch }}</span></h2>
+            <h2 id="p-watch"><span class="num"></span><span>{{ t.setup_watch }}</span></h2>
             <select id="sp-device" data-device aria-labelledby="p-watch"></select>
             <p class="note" data-device-note></p>
           </section>
 
           <section class="panel" aria-labelledby="p-layout">
-            <h2 id="p-layout"><span class="num">2</span><span>{{ mt.settings.layout.title }}</span></h2>
+            <h2 id="p-layout"><span class="num"></span><span>{{ mt.settings.layout.title }}</span></h2>
             <div class="layouts" role="group" aria-labelledby="p-layout">
               {%- for name in mt.settings.layout.options %}
               {%- assign value = S.values.layout[forloop.index0] %}
-              <button type="button" class="layout-option" data-layout="{{ value }}" aria-pressed="false"><span class="layout-pic layout-pic--{{ value }}" aria-hidden="true"></span><span>{{ name }}</span></button>
+              <button type="button" class="layout-option" data-layout="{{ value }}" aria-pressed="false"><span class="layout-mini" data-layout-mini="{{ value }}" aria-hidden="true"><span class="layout-pic layout-pic--{{ value }}"></span></span><span>{{ name }}</span></button>
               {%- endfor %}
             </div>
           </section>
 
-          <section class="panel" aria-labelledby="p-fields">
-            <h2 id="p-fields"><span class="num">3</span><span>{{ t.setup_fields }}<span class="sub">{{ t.setup_fields_sub }}</span></span></h2>
+          <section class="panel panel--fields" aria-labelledby="p-fields">
+            <h2 id="p-fields"><span class="num"></span><span>{{ t.setup_fields }}<span class="sub">{{ t.setup_fields_sub }}</span></span></h2>
             <ul class="slot-list" data-slot-list></ul>
           </section>
 
           <section class="panel" aria-labelledby="p-goal">
-            <h2 id="p-goal"><span class="num">4</span><span>{{ t.setup_goal }}<span class="sub">{{ t.setup_goal_sub }}</span></span></h2>
+            <h2 id="p-goal"><span class="num"></span><span>{{ t.setup_goal }}<span class="sub">{{ t.setup_goal_sub }}</span></span></h2>
             <div class="settings" data-settings="goal"></div>
           </section>
 
           <details class="panel fold">
-            <summary><h2><span class="num">5</span><span>{{ t.setup_options }}<span class="sub">{{ t.setup_options_sub }}</span></span></h2></summary>
+            <summary><h2><span class="num"></span><span>{{ t.setup_options }}<span class="sub">{{ t.setup_options_sub }}</span></span></h2></summary>
             <div class="settings" data-settings="options"></div>
             <div class="preview-toggles">
               <p class="note">{{ t.setup_preview_note }}</p>
@@ -78,7 +85,7 @@
           </details>
 
           <section class="panel" id="code-panel" aria-labelledby="p-code">
-            <h2 id="p-code"><span class="num">6</span><span>{{ t.setup_code }}</span></h2>
+            <h2 id="p-code"><span class="num"></span><span>{{ t.setup_code }}</span></h2>
             <p class="intro">{{ t.setup_code_intro }}</p>
             <div class="code-box" data-code aria-live="polite"></div>
             <div class="composer-actions">

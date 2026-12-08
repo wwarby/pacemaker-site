@@ -332,10 +332,17 @@
       var binary = bytes.map(function (b) { return String.fromCharCode(b); }).join("");
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     },
+    // As the watch reads a code (source/SetupCode.mc): a pasted link to the code page (…/code/#c=CODE&w=…) is read
+    // for its code, anything that can't be part of a code (spaces, line breaks, zero-width spaces, quotes copied
+    // with it) is ignored, and a setting given twice (two codes run together) turns the code down, as Walker Pro's do.
     decode: function (code, keys) {
-      var data;
+      var data, text = String(code), at = text.indexOf("c=");
+      if (at >= 0) {
+        text = text.slice(at + 2);
+        if (text.indexOf("&") >= 0) { text = text.slice(0, text.indexOf("&")); }
+      }
       try {
-        var clean = String(code).replace(/\s+/g, "").replace(/=+$/, "").replace(/-/g, "+").replace(/_/g, "/");
+        var clean = text.replace(/[^A-Za-z0-9+\/_-]/g, "").replace(/-/g, "+").replace(/_/g, "/");
         var binary = atob(clean + "===".slice(0, (4 - clean.length % 4) % 4));
         data = Array.prototype.map.call(binary, function (c) { return c.charCodeAt(0); });
       } catch (e) { return null; }
@@ -350,7 +357,10 @@
           value += (byte & 0x7f) * Math.pow(2, shift);
           shift += 7;
         } while (byte & 0x80);
-        if (byKey[key]) { out[byKey[key].property] = SetupCode.fromNumber(byKey[key].type, value); }
+        if (byKey[key]) {
+          if (byKey[key].property in out) { return null; }
+          out[byKey[key].property] = SetupCode.fromNumber(byKey[key].type, value);
+        }
       }
       return out;
     }
