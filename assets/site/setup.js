@@ -208,6 +208,7 @@
       var fields = Number(el.getAttribute("data-layout-mini"));
       var o = { light: preview.light, miles: preview.miles, fields: fields, shape: device.shape, width: device.width, height: device.height };
       el.classList.toggle("is-rect", device.shape === "rectangle");
+      el.classList.toggle("is-light", preview.light);
       el.innerHTML = P.screen("layout" + fields, o, P.values(preview.miles), slots);
     });
   }
@@ -283,7 +284,8 @@
     picking = null;
     paint();
     renderMap();
-    var b = slotList.querySelector('[data-slot-button="' + was + '"]');
+    // The map was drawn again, so its button for this field is a new one; without the map, the list's
+    var b = root.classList.contains("map-on") ? mapBox.querySelector('button[data-map-slot="' + was + '"]') : slotList.querySelector('[data-slot-button="' + was + '"]');
     if (b) { b.focus({ preventScroll: true }); }
   });
 

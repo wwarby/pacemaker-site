@@ -336,9 +336,10 @@
     // for its code, anything that can't be part of a code (spaces, line breaks, zero-width spaces, quotes copied
     // with it) is ignored, and a setting given twice (two codes run together) turns the code down, as Walker Pro's do.
     decode: function (code, keys) {
-      var data, text = String(code), at = text.indexOf("c=");
+      // Only "#c=" marks a link: a padded code can end in "c=" (as the watch reads it)
+      var data, text = String(code), at = text.indexOf("#c=");
       if (at >= 0) {
-        text = text.slice(at + 2);
+        text = text.slice(at + 3);
         if (text.indexOf("&") >= 0) { text = text.slice(0, text.indexOf("&")); }
       }
       try {

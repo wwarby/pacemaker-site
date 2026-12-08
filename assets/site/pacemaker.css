@@ -1030,6 +1030,9 @@ button.btn--ghost, a.btn--ghost { background: transparent; border: 1.5px solid r
 /* Slot map (wide screens, setup.js renderMap), as on Walker Pro's setup page: the watch in the middle, each field's
    name beside it, joined to its place on the screen by a line. The fields panel's list then isn't needed. */
 .sp-map { position: relative; width: 100%; display: grid; justify-items: center; }
+/* setup.js puts each field on the side of the watch it's on, so the map stays left to right; the names don't */
+[dir="rtl"] .sp-map { direction: ltr; }
+[dir="rtl"] .map-button { direction: rtl; }
 .map-side, .map-lines { display: none; }
 @media (min-width: 1240px) {
   .setup-main .wrap { max-width: calc(1360px + var(--gutter) * 2); }
