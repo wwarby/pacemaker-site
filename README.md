@@ -43,83 +43,23 @@ it to a **1-field** data screen inside your **Run** activity (or any other activ
 1. Open the **Connect IQ Store** app on your phone, find **Pacemaker**, select your watch, and tap **Install**.
 2. Open the **Garmin Connect** app and sync your watch.
 
-### Step 2: Set Your Goal
-1. In the **Connect IQ Store** app, open **My Device** → **Pacemaker** → **Settings**.
-2. Choose your **Race distance**, from 1 mile to 50K. For anything else, choose **Custom distance** and type it in
-   kilometres or miles (for example 21.1 or 13.1).
-3. Under **Set my goal as**, choose **Finish time** and enter it (such as 25:00 or 1:45:00), or choose **Average
-   pace** and enter it per kilometre or mile (such as 5:00).
-4. Optionally choose what each of the six slots shows, then tap **Save** and sync your watch.
+### Step 2: Set Up Your Screen
+Make your screen on the [setup page](https://pacemaker.wwarby.com/setup/): choose your watch, your race and goal, the
+layout and every field. It gives you a short setup code. In the **Connect IQ Store** app, open **My Device** →
+**Pacemaker** → **Settings**, paste the code into the setup code setting (the only one) in place of the code already
+there, and tap **Save**.
 
 ### Step 3: Add Pacemaker to Your Run Activity
-Jump to the method for your watch model:
-- [Garmin Connect Phone App (Easiest — most modern watches)](#install-phone-app)
-- [fēnix 8 / 9, Enduro 3 / 4, Forerunner 570 / 970, MARQ (Gen 3), D2 Mach 2](#install-modern-5button)
-- [fēnix 5 Plus / 6 / 7, epix, Forerunner 165–965, Instinct AMOLED, MARQ, Descent, D2](#install-classic-5button)
-- [Venu 4, Venu X1, vívoactive 6](#install-venu4-va6)
-- [Venu 2 / 3, vívoactive 5, Approach S50 / S70 / S72](#install-venu2-3-va5)
-- [Venu Sq 2](#install-venusq)
-
-<a name="install-phone-app"></a>
-#### Option A: Using the Garmin Connect Phone App (Recommended)
-*Works on watches that support Real-Time Settings, including fēnix 7/8/9, epix (Gen 2), Enduro 3/4, Forerunner
-165/170/255/265/570/955/965/970, Venu 3/4/X1, vívoactive 5/6, Instinct 3 AMOLED, Approach S50/S70/S72, MARQ (Gen 2 &
-3), D2 Mach 1/2, and Descent G2/Mk3.*
-
-1. Open the **Garmin Connect** app on your phone.
-2. Tap your watch icon at the top (or **More** → **Garmin Devices** → select your watch).
-3. Select **Activities & Apps** → **Run** → **Data Screens**.
-4. Tap **Add Data Screen** (or select an existing screen) and choose a **1-Field** layout.
-5. Tap the data field, choose **Connect IQ Fields**, and select **Pacemaker**.
-6. Optionally reorder the screen to the top so Pacemaker appears first when you start a run. Changes sync automatically.
-
-<a name="install-modern-5button"></a>
-#### fēnix 8 / 9, Enduro 3 / 4, Forerunner 570 / 970, MARQ (Gen 3), D2 Mach 2
-1. From the watch face, press **START/STOP** (top-right button).
-2. Select **Activities** → **Run**.
-3. Scroll down and select **Run Settings** → **Data Screens**.
-4. Scroll to **Add New** → **Custom Data** (or select an existing screen → **Edit**).
-5. Choose the **1-Field** layout, select **Connect IQ Fields**, and choose **Pacemaker**.
-6. Optional: select **Reorder** and move Pacemaker to the top of the list so it displays first.
-
-<a name="install-classic-5button"></a>
-#### fēnix 5 Plus / 6 / 7, epix, Forerunner 165 / 170 / 245 Music / 255 / 265 / 745 / 945 / 955 / 965, Instinct AMOLED, MARQ 1–2, Descent, D2
-1. From the watch face, press and hold **UP / MENU** (middle-left button).
-2. Select **Activities & Apps** → **Run** → **Run Settings** → **Data Screens**.
-   *(On some models you can also press **START/STOP**, highlight **Run**, and hold **UP / MENU** → **Run Settings**.)*
-3. Scroll to **Add New** → **Custom Data** (or edit an existing screen).
-4. Choose the **1-Field** layout, then select **Connect IQ Fields** → **Pacemaker**.
-5. Optional: select the Pacemaker screen → **Reorder**, move it to the top, and press **START/STOP** to confirm.
-
-<a name="install-venu4-va6"></a>
-#### Venu 4, Venu X1, vívoactive 6
-1. From the watch face, swipe left (or press the top-right button) and select **Activities**.
-2. Select **Run**, then scroll down to **Run Settings** → **Data Screens**.
-3. Select an existing screen (or **Add New**), set **Layout** to **1 Field**, and tap the data field.
-4. Scroll to **Connect IQ** and select **Pacemaker**.
-
-<a name="install-venu2-3-va5"></a>
-#### Venu 2 / 3, vívoactive 5, Approach S50 / S70 / S72
-1. Press the top-right action button and select **Run**.
-2. Swipe up (or tap the settings/menu icon) to open **Run Settings** → **Data Screens**.
-3. Select a screen (or **Add New**), set **Layout** to **1 Field**, and choose **Edit Data Fields**.
-4. Tap the data field, scroll to **Connect IQ**, and select **Pacemaker**.
-
-<a name="install-venusq"></a>
-#### Venu Sq 2
-1. Press and hold the bottom button.
-2. Select **Settings** (gear icon) → **Activities & Apps** → **Run** → **Run Settings** → **Data Screens**.
-3. Select a screen, set **Layout** to **1 Field**, then open **Data Fields** → **Connect IQ** → **Pacemaker**.
-
-> **Tip:** Exact menu wording can vary slightly with Garmin firmware updates. If you get stuck, check your watch's
-> official Garmin manual under *"Customizing the Data Screens"*, or [get in touch](#contact).
+Give your **Run** activity a **1-field** data screen and choose **Pacemaker** from the Connect IQ fields. The
+[help page](https://pacemaker.wwarby.com/help/#add) has the exact steps for every supported watch, checked against
+Garmin's owner's manuals.
 
 <a name="faq"></a>
 ## FAQ
 - **How is the finish time predicted?**
   - Pacemaker adds the time you've run so far to the time the remaining distance will take at your current speed. So it reflects both how the race has gone and how you're running right now, and it reacts quickly when you speed up or fade.
 - **What makes a value green or red?**
-  - Each goal field is judged on its own. Pace and pace +/- are green when you're running at least as fast as you need to, predicted finish and finish +/- are green when you're on course to beat your goal time, and time ahead/behind is green when you're ahead of an even goal pace. You can switch colouring off in the settings.
+  - Each goal field is judged on its own. Pace and pace +/- are green when you're running at least as fast as you need to, predicted finish and finish +/- are green when you're on course to beat your goal time, and time ahead/behind is green when you're ahead of an even goal pace. You can switch colouring off on the setup page.
 - **Can I use it without a goal time?**
   - Yes. With just a race distance you still get the predicted finish time and the distance to go. With just a goal pace (race distance set to **No distance goal**) you get the pace you need and how far ahead or behind you are. Fields that need a goal you haven't set show **NO GOAL**.
 - **What does the heart rate zone show?**
@@ -140,7 +80,8 @@ Jump to the method for your watch model:
 
 <a name="contact"></a>
 ## Contact
-- **Support & feedback:** Open Pacemaker's page in the Connect IQ Store and choose **Contact Developer**.
+- **Support & feedback:** use the [contact form](https://pacemaker.wwarby.com/help/#contact) on the help page. Messages go
+  straight to the developer, attachments welcome.
 
 <a name="devices"></a>
 ## Supported Devices
@@ -187,15 +128,45 @@ If you notice an awkward translation in your language, please [get in touch](#co
 The site is GitHub Pages building this repository's `main` branch with Jekyll, the same as Walker's. There is no build
 step or workflow: push to `main` and the site updates within a minute or two.
 
-- `index.html` pulls the sections above out of this README, so edit the README to change the setup guide, FAQ, devices,
-  languages or changelog. The latest changelog entry shows as the version in the hero.
+- `index.html` pulls the sections above out of this README, so edit the README to change the FAQ, devices, languages
+  or changelog. The latest changelog entry shows as the version in the hero.
+- Three more pages, each in every language, copy Walker Pro's website setup:
+  - `/setup/` (`_includes/setup.html`, `assets/site/setup.js`): pick a watch (drawn at its own size and shape), a
+    layout, every field (tap the watch or the list, then search the picker), the goal and options, and get the setup
+    code, with Copy, Share, Copy link, a QR code for the phone, and **Edit an existing code**. Codes use the encoder in
+    `assets/site/pacemaker.js`, which must match the app's `scripts/setup_code.py` byte for byte.
+  - `/code/#c=CODE&w=WATCH` (`_includes/code.html`, `assets/site/code.js`): what the QR code or link opens on a phone:
+    the screen, the code with a big Copy button and the steps to apply it. The code stays after `#`, so it never
+    reaches a server.
+  - `/help/` (`_includes/help.html`, `assets/site/help.js`): install, the menu steps for every watch ("choose your
+    watch" shows only yours, phone steps first where Garmin Connect can edit data screens), applying a code, and the
+    contact form. `_data/watch_help.yml` maps each watch to a family of steps (`help_f_*` strings) and lists the
+    watches whose data screens the phone app can edit.
+- `assets/site/vendor/qrcode.js` is the QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm
+  `qrcode-generator` 2.0.4.
 - `_data/store.yml` holds the Connect IQ Store link and figures. Leave `url` empty until the app is published and the
   page shows "coming soon"; fill it in and the store badges, buy buttons and rating appear.
 - Refresh the field gallery, the "Build your screen" demo and their icons after adding or changing a metric in the app:
   `python3 scripts/sync_metrics.py ../pacemaker`. It writes `_data/metrics.json` (names and labels in every language,
   straight from the app's strings) and `assets/site/img/metrics/`.
-- Refresh the device list after adding watches to the app: `python3 scripts/sync_devices.py ../pacemaker` (path to the
-  app repository checkout).
+- Refresh the watch list after adding watches to the app: `python3 scripts/sync_devices.py ../pacemaker` (path to the
+  app repository checkout). It rewrites the Supported Devices list below and `_data/devices.json` (name, screen size,
+  shape and AMOLED, for the setup and help pages), and fails if a watch has no install steps in `_data/watch_help.yml`.
+  The app's new-watch skill (`.claude/skills/new-watch`) walks through the whole job.
+
+### Contact form
+The help page's **Get in touch** form (`assets/site/contact.js`) posts to a Cloudflare Worker in `contact-worker/`,
+served at `https://pacemaker-api.wwarby.com/contact`, a copy of Walker Pro's. The Worker checks the form's invisible
+Cloudflare Turnstile token (run when Send is pressed), then emails the message and up to 5 attachments (10 MB in all)
+to pacemaker@wwarby.com through Resend, with the sender's address as Reply-To. It also has a honeypot field and allows
+5 messages a minute per IP address. The Turnstile site key is `SITE_KEY` in `assets/site/contact.js` (widget
+"Pacemaker contact form" in Cloudflare); on `localhost` the page uses Turnstile's always-pass test key. The Worker
+`pacemaker-contact` was deployed on 6 December 2026 with a Resend key named "pacemaker.wwarby.com contact form
+(Cloudflare Worker)", restricted to sending from wwarby.com.
+
+Deploy or change it with `npx wrangler deploy` in `contact-worker/`. Its two secrets stay set between deploys; replace
+them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY`
+(a Resend key with sending access for wwarby.com). Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`.
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
 
 ### Languages
@@ -206,13 +177,13 @@ The site is in the same 36 languages as the app. English lives at `/`, every oth
   `hreflang`, and `dir: rtl` for Arabic and Hebrew.
 - `_data/i18n/<code>.yml` holds every interface string for a language, with the same keys as `en.yml`.
   `watch_pace` and `watch_finish` must match the app's `LabelPace` and `LabelFinish` so the mock-ups match the watch.
-- `_includes/readme/<code>.md` is the translated setup guide, FAQ and changelog, with the same `<a name="...">`
-  markers as this README. The device list on every page comes from this README.
+- `_includes/readme/<code>.md` is the translated FAQ and changelog, with the same `<a name="...">` markers as this
+  README. The device list on every page comes from this README. Install steps live in the strings (`help_f_*`).
 - `_includes/home.html` is the page itself; `index.html` and the generated `index-<code>.html` files only choose a
   language and a README.
 - After adding a language or a string, run `python3 scripts/language_pages.py` to create any missing
-  `index-<code>.html` pages, then `python3 scripts/language_pages.py --check` to find missing files, keys or markers.
-- When this README's setup guide, FAQ or changelog changes, make the same change in each `_includes/readme/<code>.md`.
+  `index-<code>.html` and `l10n/<code>/*.html` pages, then `python3 scripts/language_pages.py --check` to find missing files, keys or markers.
+- When this README's FAQ or changelog changes, make the same change in each `_includes/readme/<code>.md`.
   Garmin's own menu names differ by language; the translated guides use the names we expect, and corrections from
   native speakers are welcome.
 

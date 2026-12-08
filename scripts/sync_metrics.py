@@ -63,7 +63,12 @@ def labels(view: str) -> dict[str, str]:
 
 def settings_spec(app: Path) -> dict:
     """Each app setting: string ids for its title and prompt, its type and its list entries"""
+    # The settings page shows only the setup code and the goal; the other settings (fields, layout, options)
+    # are kept, with their lists and strings, in supporting-files/hidden-settings.xml.
     xml = (app / "resources/settings/settings.xml").read_text()
+    hidden = app / "supporting-files/hidden-settings.xml"
+    if hidden.exists():
+        xml += hidden.read_text()
     out = {}
     for block in re.findall(r"<setting .*?</setting>", xml, re.S):
         prop = re.search(r"@Properties\.(\w+)", block).group(1)

@@ -1,0 +1,62 @@
+{%- comment -%}
+  The code page (/code/#c=CODE&w=WATCH): opened on a phone from the setup page's QR code or link. Shows the screen,
+  the code with a big Copy button and the steps to apply it. The code is in the address after "#", so it never
+  reaches a server. Logic in assets/site/code.js.
+{%- endcomment -%}
+{%- include sub-top.html -%}
+{%- assign mt = site.data.metrics.text[page.lang] -%}
+  <main id="main" class="sub-main code-main">
+    <div class="wrap narrow">
+      <div class="code-hero">
+        <div class="watch watch--code" data-code-watch aria-hidden="true">
+          <span class="watch-strap"></span><span class="watch-lugs"></span>
+          <div class="watch-bezel" data-code-screen></div>
+        </div>
+        <div>
+          <p class="eyebrow">{{ t.setup_code }}</p>
+          <h1>{{ t.code_h1 }}</h1>
+          <p class="lede">{{ t.code_lede }}</p>
+        </div>
+      </div>
+
+      <div class="code-card" data-code-card hidden>
+        <div class="code-box" data-code></div>
+        <button type="button" class="btn btn--accent copy-big" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>{{ t.setup_copy }}</span></button>
+        <p class="copied" data-copied aria-live="polite"></p>
+      </div>
+      <p class="callout" data-code-missing hidden>{{ t.code_missing | replace: '%setup%', setup_url }}</p>
+
+      <h2 class="code-next">{{ t.code_next }}</h2>
+      <ol class="apply-steps apply-steps--big">
+        <li><strong>{{ t.code_s1 }}</strong><span>{{ t.code_s1b }} <a href="https://apps.apple.com/app/id1317652970">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.garmin.connectiq">Google Play</a></span></li>
+        <li><strong>{{ t.code_s2 }}</strong><span>{{ t.code_s2b }}</span></li>
+        <li><strong>{{ t.code_s3 }}</strong><span>{{ t.code_s3b }}</span></li>
+        <li><strong>{{ t.code_s4 }}</strong><span>{{ t.code_s4b }}</span></li>
+        <li><strong>{{ t.code_s5 }}</strong><span>{{ t.code_s5b | replace: '%help%', help_url }}</span></li>
+      </ol>
+
+      <div class="faq faq--light code-other">
+        <details>
+          <summary>{{ t.code_gc }}</summary>
+          <p>{{ t.code_gc1 }}</p>
+        </details>
+        <details>
+          <summary>{{ t.code_ge }}</summary>
+          <p>{{ t.code_ge1 }}</p>
+        </details>
+      </div>
+      <p class="muted small">{{ t.code_private }}</p>
+      <p class="code-edit"><a class="btn btn--ghost" data-edit href="{{ base }}setup/">{{ t.code_edit }}</a></p>
+    </div>
+  </main>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+{% include sub-bottom.html %}
+  <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, settings: {{ site.data.metrics.settings | jsonify }} };</script>
+  <script>window.PACEMAKER_SETUP = { devices: {{ site.data.devices | jsonify }}, setupPage: {{ base | append: 'setup/' | jsonify }}, text: { copied: {{ t.code_copied | jsonify }}, selected: {{ t.code_selected | jsonify }} } };</script>
+  <script src="/assets/site/watch-case.js" defer></script>
+  <script src="/assets/site/pacemaker.js" defer></script>
+  <script src="/assets/site/code.js" defer></script>
+</body>
+</html>

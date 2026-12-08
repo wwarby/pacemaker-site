@@ -9,3 +9,4 @@ exclude:
   - scripts
   - Gemfile
   - Gemfile.lock
+  - contact-worker

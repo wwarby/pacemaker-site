@@ -1,0 +1,146 @@
+{%- comment -%}
+  The setup page (/setup/, /<code>/setup/): pick your watch, a layout, every field and your goal, and get the setup
+  code for Pacemaker's settings. Logic in assets/site/setup.js; the watch is drawn by assets/site/pacemaker.js.
+{%- endcomment -%}
+{%- include sub-top.html -%}
+{%- assign mt = site.data.metrics.text[page.lang] -%}
+{%- assign S = site.data.metrics.settings -%}
+  <main id="main" class="sub-main setup-main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">{{ t.setup_eyebrow2 }}</p>
+        <h1>{{ t.setup_h1 }}</h1>
+        <p class="lede">{{ t.setup_lede2 }}</p>
+      </div>
+      <noscript><p class="callout">{{ t.setup_noscript }}</p></noscript>
+
+      <div class="sp" data-setup hidden>
+        <div class="sp-preview">
+          <div class="sp-watch-wrap">
+            <div class="watch watch--setup" data-setup-watch>
+              <span class="watch-strap" aria-hidden="true"></span>
+              <span class="watch-lugs" aria-hidden="true"></span>
+              <span class="watch-btn" style="--a: 212deg" aria-hidden="true"></span>
+              <span class="watch-btn" style="--a: 160deg" aria-hidden="true"></span>
+              <span class="watch-btn" style="--a: 132deg" aria-hidden="true"></span>
+              <span class="watch-btn watch-btn--start" style="--a: -32deg" aria-hidden="true"></span>
+              <span class="watch-btn" style="--a: 32deg" aria-hidden="true"></span>
+              <div class="watch-bezel" data-setup-screen></div>
+            </div>
+          </div>
+          <p class="sp-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg><span>{{ t.setup_hint }}</span></p>
+          <div class="sp-quick">
+            <div class="sp-quick-text"><span class="sp-quick-label">{{ t.setup_code }}</span><code data-code></code></div>
+            <div class="sp-quick-actions">
+              <button type="button" class="btn btn--sm btn--accent" data-copy>{{ t.setup_copy }}</button>
+              <button type="button" class="btn btn--sm btn--ghost sp-send" data-send>{{ t.setup_send }}</button>
+              <a class="btn btn--sm btn--accent sp-use" href="{{ base }}code/" data-use>{{ t.setup_use }}</a>
+            </div>
+          </div>
+          <p class="sp-how"><a href="#code-panel">{{ t.setup_how }}</a></p>
+        </div>
+
+        <div class="sp-panels">
+          <section class="panel" aria-labelledby="p-watch">
+            <h2 id="p-watch"><span class="num">1</span><span>{{ t.setup_watch }}</span></h2>
+            <select id="sp-device" data-device aria-labelledby="p-watch"></select>
+            <p class="note" data-device-note></p>
+          </section>
+
+          <section class="panel" aria-labelledby="p-layout">
+            <h2 id="p-layout"><span class="num">2</span><span>{{ mt.settings.layout.title }}</span></h2>
+            <div class="layouts" role="group" aria-labelledby="p-layout">
+              {%- for name in mt.settings.layout.options %}
+              {%- assign value = S.values.layout[forloop.index0] %}
+              <button type="button" class="layout-option" data-layout="{{ value }}" aria-pressed="false"><span class="layout-pic layout-pic--{{ value }}" aria-hidden="true"></span><span>{{ name }}</span></button>
+              {%- endfor %}
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="p-fields">
+            <h2 id="p-fields"><span class="num">3</span><span>{{ t.setup_fields }}<span class="sub">{{ t.setup_fields_sub }}</span></span></h2>
+            <ul class="slot-list" data-slot-list></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="p-goal">
+            <h2 id="p-goal"><span class="num">4</span><span>{{ t.setup_goal }}<span class="sub">{{ t.setup_goal_sub }}</span></span></h2>
+            <div class="settings" data-settings="goal"></div>
+          </section>
+
+          <details class="panel fold">
+            <summary><h2><span class="num">5</span><span>{{ t.setup_options }}<span class="sub">{{ t.setup_options_sub }}</span></span></h2></summary>
+            <div class="settings" data-settings="options"></div>
+            <div class="preview-toggles">
+              <p class="note">{{ t.setup_preview_note }}</p>
+              <button type="button" class="toggle" data-preview="light" aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+              <button type="button" class="toggle" data-preview="miles" aria-pressed="false"><span class="toggle-k">{{ t.toggle_units }}</span><span class="toggle-v" data-on="{{ t.toggle_miles }}" data-off="{{ t.toggle_km }}">{{ t.toggle_km }}</span></button>
+            </div>
+          </details>
+
+          <section class="panel" id="code-panel" aria-labelledby="p-code">
+            <h2 id="p-code"><span class="num">6</span><span>{{ t.setup_code }}</span></h2>
+            <p class="intro">{{ t.setup_code_intro }}</p>
+            <div class="code-box" data-code aria-live="polite"></div>
+            <div class="composer-actions">
+              <button type="button" class="btn btn--sm btn--accent" data-copy>{{ t.setup_copy }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-share hidden>{{ t.setup_share }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-copy-link>{{ t.setup_copy_link }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-reset>{{ t.setup_reset }}</button>
+            </div>
+            <div class="send-phone" id="send-phone">
+              <div class="qr" data-qr></div>
+              <div>
+                <h3>{{ t.setup_phone_title }}</h3>
+                <p>{{ t.setup_phone_text }}</p>
+                <p class="muted">{{ t.setup_phone_link }}</p>
+              </div>
+            </div>
+            <ol class="apply-steps">
+              <li><strong>{{ t.setup_apply1 }}</strong><span>{{ t.setup_apply1b }}</span></li>
+              <li><strong>{{ t.setup_apply2 }}</strong><span>{{ t.setup_apply2b }}</span></li>
+              <li><strong>{{ t.setup_apply3 }}</strong><span>{{ t.setup_apply3b }}</span></li>
+              <li><strong>{{ t.setup_apply4 }}</strong><span>{{ t.setup_apply4b }}</span></li>
+            </ol>
+            <p class="muted small">{{ t.setup_more | replace: '%help%', help_url }}</p>
+          </section>
+
+          <section class="panel" aria-labelledby="p-import">
+            <h2 id="p-import">{{ t.setup_load }}</h2>
+            <div class="code-load">
+              <input type="text" data-load-input placeholder="{{ t.setup_load_placeholder }}" aria-labelledby="p-import" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button type="button" class="btn btn--sm btn--ghost" data-load>{{ t.setup_load_button }}</button>
+            </div>
+            <p class="code-result" data-load-result aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="picker" data-picker aria-labelledby="picker-title">
+    <header>
+      <div class="picker-top">
+        <div class="picker-where"><span class="picker-count" data-picker-count></span><span class="picker-title" id="picker-title" data-picker-title>{{ t.setup_pick }}</span></div>
+        <div class="picker-nav">
+          <button class="icon-button" type="button" data-picker-prev aria-label="{{ t.setup_prev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="icon-button" type="button" data-picker-next aria-label="{{ t.setup_next }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="icon-button" type="button" data-picker-close aria-label="{{ t.setup_close }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <input type="search" data-picker-search placeholder="{{ t.setup_search }}" aria-label="{{ t.setup_search }}" autocomplete="off" enterkeyhint="search">
+    </header>
+    <div class="picker-groups" data-picker-groups></div>
+    <p class="picker-empty" data-picker-empty hidden>{{ t.setup_nomatch }}</p>
+  </dialog>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+{% include sub-bottom.html %}
+  <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }}, settings: {{ site.data.metrics.settings | jsonify }}, settingText: {{ mt.settings | jsonify }} };</script>
+  <script>window.PACEMAKER_SETUP = { devices: {{ site.data.devices | jsonify }}, codePage: {{ base | append: 'code/' | jsonify }}, text: { copied: {{ t.setup_copied | jsonify }}, linkCopied: {{ t.setup_link_copied | jsonify }}, loadBad: {{ t.setup_load_bad | jsonify }}, loadOk: {{ t.setup_load_ok | jsonify }}, count: {{ t.setup_count | jsonify }}, qr: {{ t.setup_qr_label | jsonify }}, round: {{ t.setup_round | jsonify }}, rectangle: {{ t.setup_rectangle | jsonify }}, amoled: {{ t.setup_amoled | jsonify }}, pixels: {{ t.setup_pixels | jsonify }}, change: {{ t.setup_change | jsonify }}, places: { top: {{ t.place_top | jsonify }}, topLeft: {{ t.place_top_left | jsonify }}, topRight: {{ t.place_top_right | jsonify }}, middle: {{ t.place_middle | jsonify }}, middleLeft: {{ t.place_middle_left | jsonify }}, middleRight: {{ t.place_middle_right | jsonify }}, bottom: {{ t.place_bottom | jsonify }}, bottomLeft: {{ t.place_bottom_left | jsonify }}, bottomRight: {{ t.place_bottom_right | jsonify }} } } };</script>
+  <script src="/assets/site/vendor/qrcode.js" defer></script>
+  <script src="/assets/site/watch-case.js" defer></script>
+  <script src="/assets/site/pacemaker.js" defer></script>
+  <script src="/assets/site/setup.js" defer></script>
+</body>
+</html>
