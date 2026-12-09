@@ -57,8 +57,6 @@ def database(app: Path) -> dict[str, dict]:
                     "shape": d["shape"], "amoled": "amoled" in (d.get("display") or "").lower()}
                 for i, d in devices.items()}
     database_file = app / "data/devices.json"
-    if not database_file.exists():
-        database_file = app / ".claude/skills/garmin-devices/resources/devices.json"
     out = {}
     for d in json.loads(database_file.read_text())["devices"]:
         width, height = (int(n) for n in d["screen_resolution"].split(" x "))
