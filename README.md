@@ -183,6 +183,10 @@ The site is in the same 36 languages as the app. English lives at `/`, every oth
   language and a README.
 - After adding a language or a string, run `python3 scripts/language_pages.py` to create any missing
   `index-<code>.html` and `l10n/<code>/*.html` pages, then `python3 scripts/language_pages.py --check` to find missing files, keys or markers.
+- `_includes/lang-detect.js` (inlined in every page's `<head>`) sends a first visit to an English page to the
+  visitor's browser language, and remembers a language picked in the header or the language list
+  (`localStorage.lang`, which always wins). Crawlers and Lighthouse are never redirected. Tests:
+  `node --test scripts/lang_detect.test.mjs`.
 - When this README's FAQ or changelog changes, make the same change in each `_includes/readme/<code>.md`.
   Garmin's own menu names differ by language; the translated guides use the names we expect, and corrections from
   native speakers are welcome.
