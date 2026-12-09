@@ -152,7 +152,7 @@ step or workflow: push to `main` and the site updates within a minute or two.
 - Refresh the watch list after adding watches to the app: `python3 scripts/sync_devices.py ../pacemaker` (path to the
   app repository checkout). It rewrites the Supported Devices list below and `_data/devices.json` (name, screen size,
   shape and AMOLED, for the setup and help pages), and fails if a watch has no install steps in `_data/watch_help.yml`.
-  The app's new-watch skill (`.claude/skills/new-watch`) walks through the whole job.
+  The app repository's notes on adding a watch walk through the whole job.
 
 ### Contact form
 The help page's **Get in touch** form (`assets/site/contact.js`) posts to a Cloudflare Worker in `contact-worker/`,
