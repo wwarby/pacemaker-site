@@ -55,7 +55,11 @@
   <meta property="og:title" content="{{ t.og_title }}">
   <meta property="og:description" content="{{ t.og_description }}">
   <meta property="og:url" content="{{ site.url }}{{ base }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ site.url }}/assets/site/img/og/{{ page.lang }}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.og_title }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/site/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site/fonts/fonts.css">

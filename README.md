@@ -170,6 +170,9 @@ them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) o
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
 - Favicons (`favicon.ico`, `favicon.png`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`) are rendered
   from the app's launcher icon master: `python3 scripts/make_favicons.py ../pacemaker` (needs Pillow).
+- Social preview images (`assets/site/img/og/<code>.jpg`, 1200×630, one per language) are the home page's hero
+  with the rest hidden. After changing the hero, its text or the watch, build the site and run
+  `node scripts/og_images.mjs <built-site-folder>`.
 - Fonts are self-hosted in `assets/site/fonts/` (Bricolage Grotesque, Inter, Roboto Condensed; SIL Open Font License),
   so no page calls Google. `python3 scripts/fetch_fonts.py` refreshes them and `fonts.css`; the latin Inter and
   Bricolage files are preloaded in `_includes/home.html` and `_includes/sub-top.html`.
