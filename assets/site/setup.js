@@ -87,8 +87,9 @@
       var id = state[SLOT_KEYS[i]];
       var name = id >= 0 ? M.names[id] : M.none;
       var pic = id >= 0 ? '<img src="' + icon(id) + '" alt="" width="32" height="32">' : '<span class="slot-none" aria-hidden="true"></span>';
-      return '<li><button type="button" class="slot-button" data-slot-button="' + i + '" aria-label="' + esc(place(i) + ": " + name + ". " + X.change) + '">' +
-        pic + '<span class="slot-text"><span class="slot-place">' + esc(place(i)) + '</span><span class="slot-name">' + esc(name) + "</span></span>" +
+      // The visible text plus hidden punctuation and the action, so the accessible name starts with what is shown
+      return '<li><button type="button" class="slot-button" data-slot-button="' + i + '">' +
+        pic + '<span class="slot-text"><span class="slot-place">' + esc(place(i)) + '</span><span class="visually-hidden">: </span><span class="slot-name">' + esc(name) + '</span><span class="visually-hidden">. ' + esc(X.change) + "</span></span>" +
         '<svg class="slot-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>';
     }).join("");
   }
