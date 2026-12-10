@@ -168,6 +168,9 @@ Deploy or change it with `npx wrangler deploy` in `contact-worker/`. Its two sec
 them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY`
 (a Resend key with sending access for wwarby.com). Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`.
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
+- Fonts are self-hosted in `assets/site/fonts/` (Bricolage Grotesque, Inter, Roboto Condensed; SIL Open Font License),
+  so no page calls Google. `python3 scripts/fetch_fonts.py` refreshes them and `fonts.css`; the latin Inter and
+  Bricolage files are preloaded in `_includes/home.html` and `_includes/sub-top.html`.
 
 ### Languages
 The site is in the same 36 languages as the app. English lives at `/`, every other language at `/<code>/`
