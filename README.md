@@ -109,7 +109,7 @@ If you notice an awkward translation in your language, please [get in touch](#co
 
 <a name="credits"></a>
 ## Credits
-- Numbers in [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) by Jeremy Tribby, under the SIL Open Font License
+- Numbers in [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed) by Christian Robertson, under the SIL Open Font License
 - Icons from [Material Symbols](https://fonts.google.com/icons) by Google, under the Apache License 2.0
 
 <a name="changelog"></a>
