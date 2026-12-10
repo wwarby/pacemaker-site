@@ -168,6 +168,8 @@ Deploy or change it with `npx wrangler deploy` in `contact-worker/`. Its two sec
 them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY`
 (a Resend key with sending access for wwarby.com). Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`.
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
+- Favicons (`favicon.ico`, `favicon.png`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`) are rendered
+  from the app's launcher icon master: `python3 scripts/make_favicons.py ../pacemaker` (needs Pillow).
 - Fonts are self-hosted in `assets/site/fonts/` (Bricolage Grotesque, Inter, Roboto Condensed; SIL Open Font License),
   so no page calls Google. `python3 scripts/fetch_fonts.py` refreshes them and `fonts.css`; the latin Inter and
   Bricolage files are preloaded in `_includes/home.html` and `_includes/sub-top.html`.
