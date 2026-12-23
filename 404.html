@@ -1,0 +1,63 @@
+---
+layout: null
+permalink: /404.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Pacemaker</title>
+  <meta name="robots" content="noindex">
+  <meta name="analytics-page" content="not_found">
+  <meta name="theme-color" content="#0a0b12">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    html { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+           background: #0a0b12; color: #eef0f6; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+    h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1; margin: 0 0 16px; letter-spacing: -0.03em; }
+    p { margin: 0 0 28px; color: #a3a8ba; }
+    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #ff5a36; color: #fff; font-weight: 700; text-decoration: none; }
+    img { display: block; margin: 0 auto 24px; border-radius: 12px; }
+  </style>
+  {%- include usage.html %}
+</head>
+<body>
+  <main>
+    <img src="/assets/site/img/icon.png" alt="" width="56" height="56">
+    <h1>{{ site.data.i18n.en.not_found_title }}</h1>
+    <p>{{ site.data.i18n.en.not_found_text }}</p>
+    <a href="/">{{ site.data.i18n.en.not_found_back }}</a>
+  </main>
+  <script>
+    // GitHub Pages has one 404 page, so it takes its language from the address, the visitor's choice, then the browser.
+    (function () {
+      var text = { {%- for l in site.data.languages %}{% assign t = site.data.i18n[l.code] %}
+        {{ l.code | jsonify }}: [{{ t.not_found_title | jsonify }}, {{ t.not_found_text | jsonify }}, {{ t.not_found_back | jsonify }}, {{ l.hreflang | jsonify }}, {{ l.dir | default: "ltr" | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %}
+      };
+      var wanted = [location.pathname.split("/")[1]];
+      try { wanted.push(localStorage.getItem("lang")); } catch (e) { /* storage blocked */ }
+      (navigator.languages || []).forEach(function (tag) {
+        tag = tag.toLowerCase();
+        if (tag === "zh-tw" || tag === "zh-hk" || tag === "zh-mo") { tag = "zh-hant"; }
+        if (tag === "no" || tag === "nn") { tag = "nb"; }
+        wanted.push(tag, tag === "zh" ? "zh-hans" : tag.split("-")[0] === "zh" ? "zh-hans" : tag.split("-")[0]);
+      });
+      var code = wanted.filter(function (c) { return c && Object.prototype.hasOwnProperty.call(text, c); })[0];
+      if (!code || code === "en") { return; }
+      var t = text[code], main = document.querySelector("main"), link = main.querySelector("a");
+      document.documentElement.lang = t[3];
+      document.documentElement.dir = t[4];
+      main.querySelector("h1").textContent = t[0];
+      main.querySelector("p").textContent = t[1];
+      link.textContent = t[2];
+      link.href = "/" + code + "/";
+      document.title = t[0] + " · Pacemaker";
+    })();
+  </script>
+</body>
+</html>

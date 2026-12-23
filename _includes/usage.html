@@ -1,0 +1,8 @@
+{%- comment -%}
+  Anonymous, cookie-free usage analytics (wwarby/usage-analytics): page views, time on page, store and outbound
+  clicks, the 404 page and the contact form. Production builds only; the script itself also sends nothing on
+  localhost, to automation or with Global Privacy Control on. Events: docs/analytics.md.
+{%- endcomment -%}
+{%- if jekyll.environment == "production" %}
+  <script defer src="https://i.wwarby.com/s.js" data-site="pacemaker-site"></script>
+{%- endif -%}

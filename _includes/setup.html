@@ -1,0 +1,302 @@
+{%- comment -%}
+  The race designer (/setup/, /<code>/setup/), laid out as Walker Pro's setup page: the watch (beside the settings,
+  or pinned above them on a phone) and numbered panels for the watch, race, screens, stops, gels, notes, alerts,
+  looks and the setup code. Logic in assets/site/designer.js; the watch is drawn by screen.js and alerts.js, the race by race.js, codes by setupcode.js.
+{%- endcomment -%}
+{%- include sub-top.html -%}
+{%- assign mt = site.data.metrics.text[page.lang] -%}
+{%- assign S = site.data.metrics.settings -%}
+  <main id="main" class="sub-main setup-main">
+    <div class="wrap">
+      <noscript><p class="callout">{{ t.setup_noscript }}</p></noscript>
+
+      <div class="designer" data-setup hidden>
+        <div class="page-head d-head">
+          <h1>{{ t.setup_h1 }}</h1>
+          <p class="lede">{{ t.setup_lede2 }}</p>
+        </div>
+
+        {%- comment -%} The watch: beside the settings on wide screens, pinned above them on phones {%- endcomment -%}
+        <div class="d-preview" data-preview-box>
+          <div class="d-map" data-map>
+            <div class="map-side" data-map-side="left"></div>
+            <div class="sp-watch-wrap">
+              <div class="watch watch--setup" data-setup-watch>
+                <span class="watch-strap" aria-hidden="true"></span>
+                <span class="watch-lugs" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 212deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 160deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 132deg" aria-hidden="true"></span>
+                <span class="watch-btn watch-btn--start" style="--a: -32deg" aria-hidden="true"></span>
+                <span class="watch-btn" style="--a: 32deg" aria-hidden="true"></span>
+                <div class="watch-bezel" data-face></div>
+              </div>
+            </div>
+            <div class="map-side" data-map-side="right"></div>
+            <svg class="map-lines" data-map-lines aria-hidden="true"></svg>
+          </div>
+          <p class="sp-hint d-now"><svg data-hand viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg><span data-now aria-live="polite"></span></p>
+
+          <div class="d-bar" data-bar>
+            <div class="d-screens" data-screens role="group"></div>
+            <button type="button" class="d-chip d-run" data-run aria-label="{{ t.d_play }}"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>{{ t.d_play }}</span></button>
+          </div>
+          <div class="d-player" data-player hidden>
+            <button type="button" class="d-round d-round--go" data-play></button>
+            <div class="d-track" dir="ltr">
+              <input type="range" data-seek min="0" max="1000" step="1" value="0" aria-label="{{ t.d_position }}">
+              <div class="d-marks" data-marks aria-hidden="true"></div>
+              <p class="d-where"><strong data-dist></strong><span data-time></span></p>
+            </div>
+            <button type="button" class="d-round" data-next aria-label="{{ t.d_next_alert }}" title="{{ t.d_next_alert }}"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button type="button" class="d-round" data-close aria-label="{{ t.setup_close }}" title="{{ t.setup_close }}"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="sp-quick">
+            <div class="sp-quick-text"><span class="sp-quick-label">{{ t.setup_code }}</span><code data-code></code></div>
+            <div class="sp-quick-actions">
+              <button type="button" class="btn btn--sm btn--accent" data-copy>{{ t.setup_copy }}</button>
+              <button type="button" class="btn btn--sm btn--ghost sp-send" data-send>{{ t.setup_send }}</button>
+              <a class="btn btn--sm btn--accent sp-use" href="{{ base }}code/" data-use>{{ t.setup_use }}</a>
+            </div>
+            <p class="d-warning" data-too-long hidden>{{ t.d_too_long }}</p>
+          </div>
+          <p class="sp-how"><a href="#code-panel">{{ t.setup_how }}</a></p>
+        </div>
+
+        <div class="d-panels">
+          <section class="panel inspector" data-inspector aria-labelledby="picker-title" hidden>
+            <button type="button" class="inspector-back" data-picker-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>{{ t.d_back_all }}</span></button>
+            <header>
+              <div class="picker-where"><span class="picker-count" data-picker-count></span><h2 class="picker-title" id="picker-title" data-picker-title>{{ t.setup_pick }}</h2></div>
+              <div class="picker-nav">
+                <button class="icon-button" type="button" data-picker-prev aria-label="{{ t.setup_prev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button class="icon-button" type="button" data-picker-next aria-label="{{ t.setup_next }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </header>
+            <div class="picker-tools" data-picker-tools hidden>
+              <button class="icon-button" type="button" data-picker-back aria-label="{{ t.d_back }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button>
+              <input type="search" data-picker-search placeholder="{{ t.setup_search }}" aria-label="{{ t.setup_search }}" autocomplete="off" enterkeyhint="search">
+            </div>
+            <div class="editor" data-editor>
+              <button type="button" class="editor-field" data-change></button>
+              <div data-rows class="editor-rows">
+                <div class="editor-row">
+                  <h3>{{ t.d_show }}</h3>
+                  <div class="seg seg--wide" role="group" aria-label="{{ t.d_show }}" data-show-seg></div>
+                  <p class="note" data-no-fit hidden>{{ t.d_no_fit }}</p>
+                </div>
+                <div class="editor-row" data-row-average>
+                  <h3>{{ t.d_average }}</h3>
+                  <div class="chips" role="group" aria-label="{{ t.d_average }}" data-average></div>
+                </div>
+                <div class="editor-row">
+                  <h3>{{ t.d_colour }} <span data-colour-name></span></h3>
+                  <div class="swatches" role="group" aria-label="{{ t.d_colour }}" data-field-swatches></div>
+                  <div class="seg seg--wide" role="group" aria-label="{{ t.d_colour_goal }}" data-fill-seg hidden></div>
+                </div>
+              </div>
+            </div>
+            <div class="picker-groups" data-picker-groups></div>
+            <p class="picker-empty" data-picker-empty hidden>{{ t.setup_nomatch }}</p>
+            <button type="button" class="btn btn--accent inspector-done" data-picker-done>{{ t.d_done }}</button>
+          </section>
+
+          <section class="panel" aria-labelledby="p-watch">
+            <h2 id="p-watch"><span class="num"></span><span>{{ t.setup_watch }}</span></h2>
+            <select data-device aria-labelledby="p-watch" data-search="{{ t.search_placeholder }}" data-search-label="{{ t.search_label }}" data-none="{{ t.watch_nomatch }}"></select>
+            <p class="d-intro" data-device-note></p>
+          </section>
+
+          <section class="panel" aria-labelledby="p-race">
+            <h2 id="p-race"><span class="num"></span><span>{{ t.d_your_race }}</span></h2>
+            <label class="d-field"><span>{{ mt.settings.goalRace.title }}</span>
+              <select class="d-select" data-goal-race>
+                {%- for name in mt.settings.goalRace.options %}
+                <option value="{{ S.values.goalRace[forloop.index0] }}">{{ name }}</option>
+                {%- endfor %}
+              </select>
+            </label>
+            <div class="d-field" data-custom>
+              <span>{{ mt.settings.customDistance.title }}</span>
+              <div class="d-inline">
+                <input type="number" data-goal-custom min="0.1" max="200" step="0.1" aria-label="{{ mt.settings.customDistance.title }}">
+                <div class="seg" role="group" aria-label="{{ mt.settings.goalUnits.title }}"><button type="button" data-gu="0">km</button><button type="button" data-gu="1">mi</button></div>
+              </div>
+            </div>
+            <div class="d-field">
+              <span>{{ mt.settings.goalType.title }}</span>
+              <div class="seg seg--wide" data-goal-type role="group" aria-label="{{ mt.settings.goalType.title }}">
+                {%- for name in mt.settings.goalType.options %}
+                <button type="button" data-type-goal="{{ forloop.index0 }}">{{ name }}</button>
+                {%- endfor %}
+              </div>
+              <div class="d-inline d-goal">
+                <input data-goal-value inputmode="numeric" autocomplete="off" spellcheck="false">
+                <div class="seg" data-pace-units role="group" aria-label="{{ mt.settings.goalUnits.title }}"><button type="button" data-gu="0">/km</button><button type="button" data-gu="1">/mi</button></div>
+              </div>
+              <p class="d-pace" data-pace aria-live="polite"></p>
+            </div>
+            <div class="d-field">
+              <span>{{ mt.settings.units.title }}</span>
+              <div class="seg seg--wide" data-units role="group" aria-label="{{ mt.settings.units.title }}">
+                {%- for name in mt.settings.units.options %}
+                <button type="button" data-unit="{{ S.values.units[forloop.index0] }}">{{ name }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="p-layout">
+            <h2 id="p-layout"><span class="num"></span><span>{{ mt.settings.layout.title }}<span class="sub" data-screen-name></span></span></h2>
+            <div class="d-layouts" data-layouts role="group" aria-labelledby="p-layout"></div>
+            <div class="d-cycle" data-cycle hidden>
+              <h3>{{ t.d_cycle_title }}</h3>
+              <div class="seg seg--wide" data-seconds role="group" aria-label="{{ t.d_cycle_title }}"></div>
+              <p class="d-intro">{{ t.d_cycle_text }}</p>
+              <button type="button" class="d-link" data-screen-remove>{{ t.d_remove_screen }}</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="p-fields">
+            <h2 id="p-fields"><span class="num"></span><span>{{ t.setup_fields }}<span class="sub">{{ t.setup_fields_sub }}</span></span></h2>
+            <ul class="d-fields" data-fields></ul>
+            <p data-field-note hidden><button type="button" class="d-note" data-open-fuel></button></p>
+          </section>
+
+          <details class="panel fold" data-fold="fuel">
+            <summary><h2><span class="num"></span><span>{{ t.d_tab_fuel }}<span class="sub" data-fuel-sub></span></span></h2></summary>
+            <div class="body">
+              <h3 class="group-title">{{ t.d_a_stop }}</h3>
+              <p class="d-intro">{{ t.d_stops_text }}</p>
+              <div class="d-fill"><label>{{ t.d_one_every }} <input type="number" data-every min="0.5" max="30" step="0.5" value="5"></label><span data-u></span><button type="button" class="btn btn--sm btn--ghost" data-fill>{{ t.d_place }}</button></div>
+              <ul class="d-list" data-stops></ul>
+              <div class="d-adds">
+                <button type="button" class="btn btn--sm btn--ghost" data-add-stop="1">+ <svg class="i water" aria-hidden="true"><use href="#i-water"/></svg>{{ t.d_water }}</button>
+                <button type="button" class="btn btn--sm btn--ghost" data-add-stop="2">+ <svg class="i food" aria-hidden="true"><use href="#i-food"/></svg>{{ t.d_food }}</button>
+                <button type="button" class="btn btn--sm btn--ghost" data-add-stop="3">+ <svg class="i water" aria-hidden="true"><use href="#i-water"/></svg><svg class="i food" aria-hidden="true"><use href="#i-food"/></svg>{{ t.d_both }}</button>
+              </div>
+              <div class="d-field"><span>{{ t.d_warn }}</span><div data-warning></div></div>
+              <h3 class="group-title">{{ t.d_gels_drinks }}</h3>
+              <div class="d-card" data-gel-card></div>
+              <div class="d-card" data-drink-card></div>
+              <h3 class="group-title">{{ t.d_notes_title }}</h3>
+              <p class="d-intro">{{ t.d_notes_text }}</p>
+              <ul class="d-list" data-notes></ul>
+              <div class="d-adds"><button type="button" class="btn btn--sm btn--ghost" data-add-note><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>{{ t.d_add_note }}</button></div>
+            </div>
+          </details>
+
+          <details class="panel fold" data-fold="alerts">
+            <summary><h2><span class="num"></span><span>{{ t.d_tab_alerts }}<span class="sub" data-tally></span></span></h2></summary>
+            <div class="body">
+              <p class="d-intro">{{ t.d_alerts_text }}</p>
+              <div class="seg seg--wide" role="group" aria-label="{{ t.d_presets }}">
+                <button type="button" data-preset="few">{{ t.d_preset_few }}</button>
+                <button type="button" data-preset="some">{{ t.d_preset_some }}</button>
+                <button type="button" data-preset="lots">{{ t.d_preset_lots }}</button>
+              </div>
+              <div data-groups></div>
+              <h3 class="group-title">{{ t.d_g_reach }}</h3>
+              <div class="d-field"><span>{{ t.d_show_for }}</span><div class="seg seg--wide" data-show-for></div></div>
+              <div class="d-card"><div><h3>{{ t.d_buzz }}</h3><p>{{ t.d_buzz_text }}</p></div><label class="switch"><input type="checkbox" data-buzz><span aria-hidden="true"></span><span class="visually-hidden">{{ t.d_buzz }}</span></label></div>
+            </div>
+          </details>
+
+          <details class="panel fold" data-fold="look">
+            <summary><h2><span class="num"></span><span>{{ t.d_look_title }}</span></h2></summary>
+            <div class="body">
+              <div class="d-card">
+                <div><h3>{{ mt.settings.colourByTarget.title }}</h3></div>
+                <label class="switch"><input type="checkbox" data-setting="colourByTarget"><span aria-hidden="true"></span><span class="visually-hidden">{{ mt.settings.colourByTarget.title }}</span></label>
+              </div>
+              <div data-colours>
+                <div class="d-field"><span>{{ mt.settings.aheadColour.title }}</span><div class="swatches" data-swatches="aheadColour" role="group" aria-label="{{ mt.settings.aheadColour.title }}"></div></div>
+                <div class="d-field"><span>{{ mt.settings.behindColour.title }}</span><div class="swatches" data-swatches="behindColour" role="group" aria-label="{{ mt.settings.behindColour.title }}"></div></div>
+              </div>
+              <div class="d-card">
+                <div><h3>{{ mt.settings.whiteLines.title }}</h3></div>
+                <label class="switch"><input type="checkbox" data-setting="whiteLines"><span aria-hidden="true"></span><span class="visually-hidden">{{ mt.settings.whiteLines.title }}</span></label>
+              </div>
+              <div class="d-card">
+                <div><h3>{{ mt.settings.lapCorrection.title }}</h3></div>
+                <label class="switch"><input type="checkbox" data-setting="lapCorrection"><span aria-hidden="true"></span><span class="visually-hidden">{{ mt.settings.lapCorrection.title }}</span></label>
+              </div>
+              <div class="preview-toggles">
+                <p class="note">{{ t.setup_preview_note }}</p>
+                <button type="button" class="toggle" data-preview="light" aria-pressed="false"><span class="toggle-k">{{ t.toggle_background }}</span><span class="toggle-v" data-on="{{ t.toggle_white }}" data-off="{{ t.toggle_black }}">{{ t.toggle_black }}</span></button>
+                <button type="button" class="toggle" data-preview="miles" data-preview-miles aria-pressed="false"><span class="toggle-k">{{ t.toggle_units }}</span><span class="toggle-v" data-on="{{ t.toggle_miles }}" data-off="{{ t.toggle_km }}">{{ t.toggle_km }}</span></button>
+              </div>
+            </div>
+          </details>
+
+          <section class="panel" id="code-panel" aria-labelledby="p-code">
+            <h2 id="p-code"><span class="num"></span><span>{{ t.setup_code }}</span></h2>
+            <p class="intro">{{ t.setup_code_intro }}</p>
+            <div class="code-box" data-code aria-live="polite"></div>
+            <div class="composer-actions">
+              <button type="button" class="btn btn--sm btn--accent" data-copy>{{ t.setup_copy }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-share hidden>{{ t.setup_share }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-copy-link>{{ t.setup_copy_link }}</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-reset>{{ t.setup_reset }}</button>
+            </div>
+            <div class="send-phone" id="send-phone">
+              <div class="qr" data-qr></div>
+              <div>
+                <h3>{{ t.setup_phone_title }}</h3>
+                <p>{{ t.setup_phone_text }}</p>
+                <p class="muted">{{ t.setup_phone_link }}</p>
+              </div>
+            </div>
+            <ol class="apply-steps">
+              <li><strong>{{ t.setup_apply1 }}</strong><span>{{ t.setup_apply1b }}</span></li>
+              <li><strong>{{ t.setup_apply2 }}</strong><span>{{ t.setup_apply2b }}</span></li>
+              <li><strong>{{ t.setup_apply3 }}</strong><span>{{ t.setup_apply3b }}</span></li>
+              <li><strong>{{ t.setup_apply4 }}</strong><span>{{ t.setup_apply4b }}</span></li>
+            </ol>
+            <p class="muted small">{{ t.setup_more | replace: '%help%', help_url }}</p>
+          </section>
+
+          <section class="panel" aria-labelledby="p-import">
+            <h2 id="p-import">{{ t.setup_load }}</h2>
+            <div class="code-load">
+              <input type="text" data-load-input placeholder="{{ t.setup_load_placeholder }}" aria-labelledby="p-import" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button type="button" class="btn btn--sm btn--ghost" data-load>{{ t.setup_load_button }}</button>
+            </div>
+            <p class="code-result" data-load-result aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-water" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5S4.4 9.9 4.4 15a7.6 7.6 0 0 0 15.2 0C19.6 9.9 12 1.5 12 1.5Z"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 2h1.6v6h1.3V2H9v6h1.3V2h1.6v7.2a3.7 3.7 0 0 1-2.5 3.5V22H7v-9.3a3.7 3.7 0 0 1-2.5-3.5ZM15 22V2c3.2.8 5 4 5 7.5 0 2.6-1 4.3-2.6 5V22Z"/></symbol>
+    <symbol id="i-gel" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9.2 1.8h5.6a.9.9 0 0 1 .9.9v2.5L18 8.4v12.2a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 20.6V8.4l2.3-3.2V2.7a.9.9 0 0 1 .9-.9Zm4 7.8-4.3 5.7h2.7l-.8 4.3 4.3-5.8h-2.7Z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4.5V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.5 4.5v2h11v-2Zm0 4v2h7v-2Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5v14l10-7Zm11.5 0H19v14h-3.5Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5h4.2v15H6Zm7.8 0H18v15h-4.2Z"/></symbol>
+  </svg>
+
+{% include sub-bottom.html %}
+  {%- comment -%} The designer's words: its own d_ strings, and the setup page's shared ones {%- endcomment -%}
+  <script>window.PACEMAKER_TEXT = { watch_pace: {{ t.watch_pace | jsonify }}, watch_finish: {{ t.watch_finish | jsonify }}, screen_label: {{ t.screen_label | jsonify }} };</script>
+  <script>window.PACEMAKER_METRICS = { names: {{ mt.names | jsonify }}, labels: {{ mt.labels | jsonify }}, none: {{ mt.none | jsonify }}, alerts: {{ mt.alerts | jsonify }}, typical: {{ site.data.metrics.metrics | map: "typical" | jsonify }}, groups: {{ site.data.metrics.metrics | map: "group" | jsonify }}, order: {{ site.data.metrics.order | jsonify }}, groupNames: {{ t.field_groups | jsonify }}, settings: {{ S | jsonify }}, settingText: {{ mt.settings | jsonify }} };</script>
+  <script>window.PACEMAKER_SETUP = { devices: {{ site.data.devices | jsonify }}, codePage: {{ base | append: 'code/' | jsonify }}, text: { {% for pair in t %}{% assign prefix = pair[0] | slice: 0, 2 %}{% assign setup = pair[0] | slice: 0, 6 %}{% if prefix == 'd_' or setup == 'setup_' %}{{ pair[0] | jsonify }}: {{ pair[1] | jsonify }}, {% endif %}{% endfor %}places: { top: {{ t.place_top | jsonify }}, topLeft: {{ t.place_top_left | jsonify }}, topRight: {{ t.place_top_right | jsonify }}, middle: {{ t.place_middle | jsonify }}, middleLeft: {{ t.place_middle_left | jsonify }}, middleCentre: {{ t.d_place_middle_centre | jsonify }}, middleRight: {{ t.place_middle_right | jsonify }}, bottom: {{ t.place_bottom | jsonify }}, bottomLeft: {{ t.place_bottom_left | jsonify }}, bottomRight: {{ t.place_bottom_right | jsonify }} } } };</script>
+  <script src="/assets/site/vendor/qrcode.js" defer></script>
+  <script src="/assets/site/watch-case.js" defer></script>
+  <script src="/assets/site/setupcode.js" defer></script>
+  <script src="/assets/site/screen.js" defer></script>
+  <script src="/assets/site/alerts.js" defer></script>
+  <script src="/assets/site/race.js" defer></script>
+  <script src="/assets/site/pacemaker.js" defer></script>
+  <script src="/assets/site/watch-picker.js" defer></script>
+  <script src="/assets/site/designer.js" defer></script>
+</body>
+</html>

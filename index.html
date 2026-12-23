@@ -1,0 +1,12 @@
+---
+layout: null
+lang: en
+---
+{%- comment -%}
+  English home page. Text comes from _data/i18n/en.yml and README.md; the
+  page itself is _includes/home.html, shared by every language.
+  Other languages: <code>/index.html with _includes/readme/<code>.md.
+{%- endcomment -%}
+{%- capture readme -%}{% include_relative README.md %}{%- endcapture -%}
+{%- assign english_readme = readme -%}
+{% include home.html %}

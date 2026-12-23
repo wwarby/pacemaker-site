@@ -1,0 +1,5 @@
+{%- comment -%}
+  The site's privacy note, in every footer. The button appears (pacemaker.js) only once the analytics script has
+  loaded, and toggles the visitor's opt-out flag.
+{%- endcomment %}
+        <p class="privacy-note" id="privacy">{{ t.privacy_note }} <button type="button" class="link-button" data-privacy-toggle data-opt-out="{{ t.privacy_opt_out }}" data-opt-in="{{ t.privacy_opt_in }}" aria-live="polite" hidden>{{ t.privacy_opt_out }}</button></p>
