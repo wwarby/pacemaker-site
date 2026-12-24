@@ -205,10 +205,11 @@ test.describe("when the contact service fails", () => {
   });
 });
 
-test("the home page draws its watches and leads to the setup page @live", async ({ page, isMobile }) => {
+test("the home page draws its watches and leads to the setup page @live", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("svg.screen").first()).toBeVisible();
-  if (isMobile) await page.locator("[data-nav-menu]").click();
+  // Phones and narrower windows fold the links into a menu
+  if (await page.locator("[data-nav-menu]").isVisible()) await page.locator("[data-nav-menu]").click();
   await page.locator('nav a[href="/setup/"]:visible').first().click();
   await expect(page.locator(".code-box")).toHaveText(STANDARD);
 });
