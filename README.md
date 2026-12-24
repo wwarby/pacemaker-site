@@ -180,8 +180,7 @@ step or workflow: push to `main` and the site updates within a minute or two.
     `assets/site/designer.js` is the page; `screen.js` draws the fields as
     the app's `Layout.mc` does, `alerts.js` draws alerts as `AlertScreen.mc` does, `race.js` plays the race with
     `AlertEngine.mc`'s rules, and `setupcode.js` must match the app's `scripts/setup_code.py` byte for byte
-    (`node --test scripts/setup_code.test.mjs`, with the app repository beside this one). Change the app's drawing or
-    alert rules and change these with them.
+    (see Tests below). Change the app's drawing or alert rules and change these with them.
   - Every list of watches (setup, help and contact) is `assets/site/watch-picker.js`, a searchable list over a hidden
     `<select>`: the browser's own menu grows to the longest model name and filled half the screen.
   - `/code/#c=CODE&w=WATCH` (`_includes/code.html`, `assets/site/code.js`): what the QR code or link opens on a phone:
@@ -203,6 +202,46 @@ step or workflow: push to `main` and the site updates within a minute or two.
   shape and AMOLED, for the setup and help pages), and fails if a watch has no install steps in `_data/watch_help.yml`.
   The app repository's notes on adding a watch walk through the whole job.
 
+### Tests
+The watch app can only be set up here, so a fault on this site breaks an app people paid for.
+`.github/workflows/site.yml` runs on every push and pull request: it builds the site, runs everything below against
+that very build, and on `main` deploys that build only if all of it passed. Then it goes through the live site as a new
+visitor would, which it also does every morning. GitHub emails the repository's owner when either fails. GitHub Pages
+must stay on **Source: GitHub Actions**: "deploy from a branch" puts untested changes live.
+
+On this computer (`npm ci` and the browsers are fetched the first time):
+
+```
+scripts/test.sh                 # everything
+scripts/test.sh unit            # seconds: no browsers
+scripts/test.sh browser --project=iphone -g "stops"     # any Playwright options
+scripts/test.sh live            # the live site
+```
+
+| Tests in `tests/` | What they hold down |
+| --- | --- |
+| `setupcode`, `corpus` | Every code a release of the app has ever given out still means what it did, from the frozen files in `fixtures/`; damaged, cut, mistyped and made-up codes |
+| `watch-agreement` | The watch runs what the site drew. `watch.mjs` reads codes the way the watch does, written from the watch's source; it must never import the site's code |
+| `state` | Whatever the browser remembers (an older or newer version's, half written, edited by hand) becomes a whole setup, and every shape of link to the code page |
+| `race`, `drawing` | Any goal and plan plays to the end; every watch shape, layout, field and alert draws |
+| `translations`, `help` | Every language has every phrase; every watch has its install steps, and none is ever dropped |
+| `built-site` | The built files: every link and picture, every page in every language, and nothing that should not be public |
+| `lang-detect`, `../contact-worker/test.mjs` | The language redirect and the contact form's Worker |
+| `browser/setup.spec` | The setup page as people use it: every control changes the code, the drawing, the link and the QR code alike; storage, clipboard, keyboard, accessibility |
+| `browser/pages.spec`, `languages.spec`, `fit.spec` | The code, help and home pages and the contact form; the setup journey in every language; every number and alert word inside the watch's screen |
+
+The browser tests run in Chrome, Safari's engine as an iPhone, Chrome as an Android phone, and Firefox. The built files
+are served at the real address and every outside service is replaced, so a test never counts as a visit or sends an
+email. Any script error or request to an unknown address fails the test. `@exhaustive` tests run on the desktop only;
+`@live` ones also run on the live site.
+
+A failing test means the change would break something for someone: fix the change, not the test.
+
+**At each release of the app**, freeze its codes (in the app repository:
+`python3 scripts/freeze_corpus.py <version> --site ../pacemaker-site`) and commit the two files it adds to
+`tests/fixtures/`. Never edit or delete a frozen file: people hold those codes. The one checksum byte means about one
+half-copied code in 256 still reads; a longer one would strand the watches already sold.
+
 ### Contact form
 The help page's **Get in touch** form (`assets/site/contact.js`) posts to a Cloudflare Worker in `contact-worker/`,
 served at `https://pacemaker-api.wwarby.com/contact`, a copy of Walker Pro's. The Worker checks the form's invisible
@@ -215,7 +254,7 @@ to pacemaker@wwarby.com through Resend, with the sender's address as Reply-To. I
 
 Deploy or change it with `npx wrangler deploy` in `contact-worker/`. Its two secrets stay set between deploys; replace
 them with `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY`
-(a Resend key with sending access for wwarby.com). Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`.
+(a Resend key with sending access for wwarby.com). Its tests, with Turnstile and Resend faked, run with the site's.
 - `assets/site/`: styles, the simulated 5K race on the watch mock-ups, images and metric icons.
 - Favicons (`favicon.ico`, `favicon.png`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`) are rendered
   from the app's launcher icon master: `python3 scripts/make_favicons.py ../pacemaker` (needs Pillow).
@@ -242,8 +281,7 @@ The site is in the same 36 languages as the app. English lives at `/`, every oth
   `index-<code>.html` and `l10n/<code>/*.html` pages, then `python3 scripts/language_pages.py --check` to find missing files, keys or markers.
 - `_includes/lang-detect.js` (inlined in every page's `<head>`) sends a first visit to an English page to the
   visitor's browser language, and remembers a language picked in the header or the language list
-  (`localStorage.lang`, which always wins). Crawlers and Lighthouse are never redirected. Tests:
-  `node --test scripts/lang_detect.test.mjs`.
+  (`localStorage.lang`, which always wins). Crawlers and Lighthouse are never redirected.
 - When this README's FAQ or changelog changes, make the same change in each `_includes/readme/<code>.md`.
   Garmin's own menu names differ by language; the translated guides use the names we expect, and corrections from
   native speakers are welcome.

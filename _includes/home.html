@@ -88,7 +88,7 @@
         <a class="nav-extra" href="#changelog">{{ t.nav_changelog }}</a>
       </nav>
       <details class="lang-menu" data-lang-menu>
-        <summary aria-label="{{ t.language }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
+        <summary aria-label="{{ t.language }}: {{ lang.name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
         <ul>{% for l in site.data.languages %}<li><a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}"{% if l.code == lang.code %} aria-current="page"{% endif %}>{{ l.name }}</a></li>{% endfor %}</ul>
       </details>
       {%- if store_url != '' %}

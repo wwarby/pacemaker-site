@@ -1,6 +1,6 @@
 /* Language choice. A language picked in the picker is saved in localStorage.lang and always wins. On a first visit
    to an English page, the best match from navigator.languages is used instead. Crawlers and Lighthouse are never
-   redirected, so every language is indexed at its own URL. Tested by scripts/lang_detect.test.mjs. */
+   redirected, so every language is indexed at its own URL. Tested by tests/lang-detect.test.mjs. */
 (function (root) {
   var ALIASES = { "zh-tw": "zh-hant", "zh-hk": "zh-hant", "zh-mo": "zh-hant", "zh": "zh-hans", "zh-cn": "zh-hans",
     "zh-sg": "zh-hans", "no": "nb", "nn": "nb", "iw": "he", "in": "id" };

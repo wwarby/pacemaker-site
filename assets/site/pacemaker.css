@@ -1169,7 +1169,7 @@ details.panel > .body { padding: 0 clamp(18px, 2.4vw, 22px) 20px; }
 .d-panels .d-intro { margin: 8px 0 0; }
 .d-panels .body > .d-intro, .designer .group-title + .d-intro { margin: 0 0 12px; }
 
-.d-field { display: grid; gap: 7px; margin-top: 16px; }
+.d-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; margin-top: 16px; }
 .d-field:first-of-type { margin-top: 0; }
 .d-fields + p + .d-field, .d-fields + .d-field, .body > .d-field, [data-colours] .d-field { margin-top: 16px; }
 .d-field > span { font-size: .86rem; font-weight: 600; color: var(--muted-d); }

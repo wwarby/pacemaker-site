@@ -1,5 +1,6 @@
 // The site's setup codes must be the app's, byte for byte: compare with scripts/setup_code.py in an app checkout.
-// Usage: node --test scripts/setup_code.test.mjs   (app checkout at ../pacemaker, or set PACEMAKER_APP)
+// With an app checkout at ../pacemaker (or PACEMAKER_APP) these compare the two encoders; without one they skip,
+// and tests/corpus.test.mjs holds the site to the codes the app's script froze.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

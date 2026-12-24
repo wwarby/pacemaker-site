@@ -69,7 +69,7 @@
         <a href="{{ base }}help/"{% if page.section == 'help' %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
       </nav>
       <details class="lang-menu" data-lang-menu>
-        <summary aria-label="{{ t.language }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
+        <summary aria-label="{{ t.language }}: {{ lang.name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{ lang.name }}</span></summary>
         <ul>{% for l in site.data.languages %}<li><a href="/{% if l.code != 'en' %}{{ l.code }}/{% endif %}{{ page.section }}/" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}" data-keep-hash{% if l.code == lang.code %} aria-current="page"{% endif %}>{{ l.name }}</a></li>{% endfor %}</ul>
       </details>
       <a class="btn btn--sm btn--accent" href="{{ setup_url }}"{% if page.section == 'setup' %} aria-current="page"{% endif %}><span class="label-long">{{ t.nav_setup_screen }}</span><span class="label-short">{{ t.nav_setup }}</span></a>

@@ -9,28 +9,16 @@
   var SLOT_KEYS = ["topMetric1", "topMetric2", "middleMetric1", "middleMetric2", "bottomMetric1", "bottomMetric2", "middleMetric3"];
   var $ = function (sel) { return document.querySelector(sel); };
 
-  function read() {
-    var raw = location.hash.replace(/^#/, "");
-    if (!raw) { return { code: "", watch: "" }; }
-    if (raw.indexOf("=") === -1) { return { code: decodeURIComponent(raw), watch: "" }; }
-    var params = new URLSearchParams(raw);
-    return { code: params.get("c") || "", watch: params.get("w") || "" };
-  }
-
   var current = null;
   function show() {
-    var link = read();
+    var link = SetupCode.readLink(location.hash);
     var settings = link.code ? SetupCode.decode(link.code, M.settings.keys) : null;
     $("[data-code-missing]").hidden = !!settings;
     $("[data-code-card]").hidden = !settings;
     $("[data-code-watch]").hidden = !settings;
     current = settings ? link : null;
     if (!settings) { return; }
-    var state = JSON.parse(JSON.stringify(M.settings.defaults));
-    state.plan = SetupCode.defaultPlan();
-    state.moreScreens = [];
-    state.screenSeconds = 10;
-    Object.keys(settings).forEach(function (k) { state[k] = settings[k]; });
+    var state = SetupCode.tidy(Object.assign({}, M.settings.defaults, settings), M.settings.defaults);
     var stored = null;
     try { stored = localStorage.getItem("pacemaker.device"); } catch (e) { /* private mode */ }
     var find = function (id) { return SETUP.devices.filter(function (d) { return d.id === id; })[0]; };
@@ -42,9 +30,15 @@
     var watch = $("[data-code-watch]");
     watch.classList.toggle("watch--rect", device.shape === "rectangle");
     watch.style.setProperty("--ratio", String(device.width / device.height));
-    $("[data-code]").textContent = link.code.replace(/\s+/g, "");
+    // What the watch reads of it: no quotes or spaces picked up on the way
+    $("[data-code]").textContent = link.code.replace(/[^A-Za-z0-9+\/_-]/g, "");
     $("[data-edit]").href = SETUP.setupPage + "?code=" + encodeURIComponent(link.code) + "&w=" + device.id;
     paint();
+  }
+  function screenStyles(state, i) {
+    var out = {};
+    for (var slot = 0; slot < 7; slot++) { out[slot] = state.styles[i * 7 + slot]; }
+    return out;
   }
   function paint() {
     if (!current) { return; }
@@ -53,7 +47,7 @@
     var screen = screens[Math.floor(current.ticks / state.screenSeconds) % screens.length];
     var values = Race.values(race.END * 0.62 + current.ticks, state, race, Race.plan(state, race, unit), unit);
     $("[data-code-screen]").innerHTML = Screen.draw({ id: "code", device: current.device, layout: screen.layout, slots: screen.slots,
-      values: values, labels: M.labels, typical: M.typical, words: state.titles === 1, ahead: state.aheadColour,
+      values: values, labels: M.labels, typical: M.typical, styles: screenStyles(state, screens.indexOf(screen)), words: state.titles === 1, ahead: state.aheadColour,
       behind: state.behindColour, whiteLines: state.whiteLines, plain: !state.colourByTarget });
   }
   setInterval(function () {

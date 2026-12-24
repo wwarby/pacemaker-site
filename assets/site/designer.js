@@ -53,14 +53,11 @@
     d.styles = {};
     return d;
   }
-  function load(values) {
-    state = defaults();
-    Object.keys(values || {}).forEach(function (k) { if (k in state) { state[k] = values[k]; } });
-    state.plan = Object.assign(Codes.defaultPlan(), state.plan);
-    state.styles = Object.assign({}, state.styles);
-  }
+  // Whatever a code, a link or an earlier visit (perhaps to an older site) holds comes through as a valid setup
+  function load(values) { state = Codes.tidy(Object.assign(defaults(), values), S.defaults); }
   var params = new URLSearchParams(location.search);
   var fromLink = params.get("code") ? Codes.decode(params.get("code"), S.keys) : null;
+  var badLink = !!params.get("code") && !fromLink;
   if (fromLink) { load(fromLink); } else {
     try { load(JSON.parse(stored(STATE_KEY) || "null")); } catch (e) { load(null); }
   }
@@ -612,7 +609,9 @@
     all("[data-u]", root).forEach(function (x) { x.textContent = u; });
     var everyInput = $("[data-every]");
     if (document.activeElement !== everyInput) { everyInput.value = every; }
-    if (!fuel.contains(document.activeElement) || document.activeElement.tagName === "BUTTON") {
+    // Not while something is being typed, which redrawing would lose. A switch just flipped is redrawn around.
+    var active = document.activeElement, inside = fuel.contains(active);
+    if (!inside || !(active.tagName === "INPUT" && (active.type === "number" || active.type === "text"))) {
       $("[data-stops]").innerHTML = p.stops.length ? p.stops.map(function (s, i) {
         return '<li data-i="' + i + '">' + typeButtons(s[1]) + '<input type="number" data-stop-at value="' + inUnit(s[0]) + '" min="0.1" step="0.1" aria-label="' + esc(t("d_stop_n", { n: i + 1 })) + '"><span>' + u + '</span><button type="button" class="x" data-del="stops" aria-label="' + esc(t("d_remove")) + '">' + svg("x") + "</button></li>";
       }).join("") : '<li class="list-empty">' + esc(t("d_no_stops")) + "</li>";
@@ -678,7 +677,10 @@
     p.notes.sort(byDistance);
     update();
   });
-  fuel.addEventListener("focusout", function () { setTimeout(renderFuel, 0); });
+  // Once something has been typed, tidy the lists around it
+  fuel.addEventListener("focusout", function (ev) {
+    if (ev.target.type === "number" || ev.target.type === "text") { setTimeout(function () { keepingFocus(renderFuel); }, 0); }
+  });
 
   // ───────── Alerts ─────────
   function alertRows() {
@@ -840,8 +842,9 @@
     function button(p) {
       var id = scr.slots[p.slot], name = id >= 0 ? M.names[id] : M.none;
       var pic = id >= 0 ? '<img src="' + icon(id) + '" alt="" width="22" height="22">' : '<span class="slot-none" aria-hidden="true"></span>';
-      return '<button type="button" class="map-button' + (picking === p.slot ? " is-on" : "") + '" data-map-slot="' + p.slot + '" aria-label="' +
-        esc(names[p.slot] + ": " + name) + '"><span class="place">' + esc(names[p.slot]) + '</span><span class="name">' + pic + "<span>" + esc(name) + "</span></span></button>";
+      // Named by what it shows, so that saying what is on the button to a voice control finds it
+      return '<button type="button" class="map-button' + (picking === p.slot ? " is-on" : "") + '" data-map-slot="' + p.slot +
+        '"><span class="place">' + esc(names[p.slot]) + '</span> <span class="name">' + pic + "<span>" + esc(name) + "</span></span></button>";
     }
     mapSides.left.innerHTML = left.map(button).join("");
     mapSides.right.innerHTML = right.map(button).join("");
@@ -894,7 +897,23 @@
     var size = n + quiet * 2;
     qrHost.innerHTML = '<svg viewBox="0 0 ' + size + " " + size + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t("setup_qr_label")) + '" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + path + '" fill="#000"/></svg>';
   }
-  function update() {
+  // Redrawing replaces buttons and switches, the one just used among them: put the keyboard on its successor
+  function keepingFocus(redraw) {
+    var used = findAgain(document.activeElement);
+    redraw();
+    var again = used && document.activeElement === document.body && root.querySelector(used);
+    if (again) { again.focus({ preventScroll: true }); }
+  }
+  function findAgain(el) {
+    if (!el || el === document.body || !root.contains(el)) { return null; }
+    var name = function (node) {
+      return Array.prototype.map.call(node.attributes, function (a) { return /^data-/.test(a.name) ? "[" + a.name + '="' + a.value + '"]' : ""; }).join("");
+    };
+    var own = name(el), row = el.closest("li[data-i]");
+    return own ? (row ? "[" + (el.closest("[data-stops]") ? "data-stops" : "data-notes") + '] li[data-i="' + row.dataset.i + '"] ' : "") + el.tagName + own : null;
+  }
+  function update() { keepingFocus(redraw); }
+  function redraw() {
     race = Race.run(state);
     raced = Race.plan(state, race, unit());
     when = Math.min(when, race.END);
@@ -965,5 +984,6 @@
 
   setDevice(params.get("w") || stored(DEVICE_KEY) || DEFAULT_DEVICE);
   update();
-  if (fromLink) { history.replaceState(null, "", location.pathname); }
+  if (badLink) { $("[data-load-result]").textContent = t("setup_load_bad"); }
+  if (fromLink || badLink) { history.replaceState(null, "", location.pathname); }
 })();
