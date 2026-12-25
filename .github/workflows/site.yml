@@ -1,0 +1,112 @@
+# Releases the site: builds it, runs every test against that build, and publishes it only if they all pass. Started by
+# hand (see README, Releasing), never by a push or a merge. Repository Settings > Pages > Source must stay "GitHub
+# Actions", or every push to main would put pacemaker.wwarby.com live untested.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time, and a newer one never cuts a publish short
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # The same Jekyll and plugins GitHub Pages itself uses
+      - uses: actions/jekyll-build-pages@v1
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  unit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+        working-directory: tests
+      # The very files that go live
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+      - run: mkdir _site && tar -xf artifact.tar -C _site
+      - run: npm run unit
+        working-directory: tests
+
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: desktop, browser: chromium }
+          - { project: iphone, browser: webkit }
+          - { project: android, browser: chromium }
+          - { project: firefox, browser: firefox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+        working-directory: tests
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+      - run: mkdir _site && tar -xf artifact.tar -C _site
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: tests
+      - run: npm run browser -- --project=${{ matrix.project }}
+        working-directory: tests
+
+  deploy:
+    needs: [build, unit, browser]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+  # The live site itself, after publishing: a new visitor on a computer and on an iPhone
+  live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+        working-directory: tests
+      - run: npx playwright install --with-deps chromium webkit
+        working-directory: tests
+      - run: npm run live -- --project=desktop --project=iphone
+        working-directory: tests

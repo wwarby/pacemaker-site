@@ -1,5 +1,5 @@
 #!/bin/bash
-# Every test of the site, on this computer. Run it before every push to main, which goes straight to the live site:
+# Every test of the site, on this computer. Run it before every push to main; a release runs the same on GitHub:
 #   scripts/test.sh                        # builds the site, then all of it (a few minutes)
 #   scripts/test.sh unit                   # no browsers: setup codes, saved setups, drawings, translations, links (seconds)
 #   scripts/test.sh browser [options]      # the browser tests; options go to Playwright, e.g. --project=iphone -g "stops"

@@ -5,7 +5,7 @@ import { defineConfig, devices } from "@playwright/test";
 const ci = !!process.env.CI;
 // Tests that go through every field, watch or code run once, in one browser
 const exhaustive = /@exhaustive/;
-// Where only one Chromium is installed (PW_CHROMIUM=/path/to/it), the phones are emulated in it and Firefox is left out
+// Where only one Chromium is installed (PW_CHROMIUM=/path/to/it), the phones are emulated in it and Firefox is left to the release
 const own = process.env.PW_CHROMIUM;
 const phone = (name) => (own ? { ...devices[name], defaultBrowserType: "chromium" } : devices[name]);
 

@@ -158,8 +158,8 @@ If you notice an awkward translation in your language, please [get in touch](#co
 
 <a name="website"></a>
 ## Maintaining the website
-The site is GitHub Pages building this repository's `main` branch with Jekyll, the same as Walker's. There is no build
-step or workflow: push to `main` and the site updates within a minute or two.
+The site is GitHub Pages building this repository with Jekyll, the same as Walker's. Pushing or merging to `main`
+publishes nothing: the site changes only when it is released (see Releasing).
 
 - `index.html` pulls the sections above out of this README, so edit the README to change the FAQ, devices, languages
   or changelog. The latest changelog entry shows as the version in the hero.
@@ -202,11 +202,22 @@ step or workflow: push to `main` and the site updates within a minute or two.
   shape and AMOLED, for the setup and help pages), and fails if a watch has no install steps in `_data/watch_help.yml`.
   The app repository's notes on adding a watch walk through the whole job.
 
+### Releasing
+Once what should go live is on `main`, start the release, by hand:
+
+```
+gh api -X POST repos/wwarby/pacemaker-site/actions/workflows/site.yml/dispatches -f ref=main
+```
+
+or on GitHub, Actions > Release > Run workflow. `.github/workflows/site.yml` builds the site, runs every test below
+against that very build, publishes it only if all of them pass, then goes through the live site as a new visitor would.
+It takes about 20 minutes; GitHub emails the repository's owner if it fails. GitHub Pages must stay on
+**Source: GitHub Actions**: "deploy from a branch" would put every push live untested.
+
 ### Tests
 The watch app can only be set up here, so a fault on this site breaks an app people paid for.
-A push to `main` is live within a minute or two and nothing else checks it, so run `scripts/test.sh` before every push,
-and push only when it all passes. After the site has updated, `scripts/test.sh live` goes through the live one as a new
-visitor would. Tests are run on your own computer, not on GitHub: there is deliberately no workflow.
+Run `scripts/test.sh` before every push, and push only when it all passes. Nothing on GitHub runs on a push, a merge or
+a timer; the tests run there only as part of a release.
 
 On this computer (`npm ci` and the browsers are fetched the first time):
 
@@ -218,7 +229,7 @@ scripts/test.sh live            # the live site
 ```
 
 The full run covers Chromium, WebKit (Safari) and Firefox. Where only a Chromium is installed,
-`PW_CHROMIUM=/path/to/it` runs that alone, so run Safari and Firefox somewhere that has them, such as the Mac.
+`PW_CHROMIUM=/path/to/it` runs that alone; a release runs Safari and Firefox too.
 
 | Tests in `tests/` | What they hold down |
 | --- | --- |
