@@ -204,10 +204,9 @@ step or workflow: push to `main` and the site updates within a minute or two.
 
 ### Tests
 The watch app can only be set up here, so a fault on this site breaks an app people paid for.
-`.github/workflows/site.yml` runs on every push and pull request: it builds the site, runs everything below against
-that very build, and on `main` deploys that build only if all of it passed. Then it goes through the live site as a new
-visitor would, which it also does every morning. GitHub emails the repository's owner when either fails. GitHub Pages
-must stay on **Source: GitHub Actions**: "deploy from a branch" puts untested changes live.
+A push to `main` is live within a minute or two and nothing else checks it, so run `scripts/test.sh` before every push,
+and push only when it all passes. After the site has updated, `scripts/test.sh live` goes through the live one as a new
+visitor would. Tests are run on your own computer, not on GitHub: there is deliberately no workflow.
 
 On this computer (`npm ci` and the browsers are fetched the first time):
 
@@ -217,6 +216,9 @@ scripts/test.sh unit            # seconds: no browsers
 scripts/test.sh browser --project=iphone -g "stops"     # any Playwright options
 scripts/test.sh live            # the live site
 ```
+
+The full run covers Chromium, WebKit (Safari) and Firefox. Where only a Chromium is installed,
+`PW_CHROMIUM=/path/to/it` runs that alone, so run Safari and Firefox somewhere that has them, such as the Mac.
 
 | Tests in `tests/` | What they hold down |
 | --- | --- |
