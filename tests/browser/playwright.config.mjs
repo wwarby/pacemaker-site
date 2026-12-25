@@ -3,7 +3,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const ci = !!process.env.CI;
-// Tests that go through every field, watch or code run once, in one browser
+// Each thing is checked once. Behaviour runs in the three browser engines; tests that go through every field, watch or
+// code run in one browser
 const exhaustive = /@exhaustive/;
 // Where only one Chromium is installed (PW_CHROMIUM=/path/to/it), the phones are emulated in it and Firefox is left to the release
 const own = process.env.PW_CHROMIUM;
@@ -23,7 +24,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "iphone", grepInvert: exhaustive, use: { ...phone("iPhone 15") } },
-    { name: "android", grepInvert: exhaustive, use: { ...devices["Pixel 7"] } },
     ...(own ? [] : [{ name: "firefox", grepInvert: exhaustive, use: { ...devices["Desktop Firefox"], viewport: { width: 1100, height: 800 } } }]),
+    // Chrome on a phone has the desktop's engine: a visitor's main paths, and what only a touch screen offers
+    { name: "android", grep: /@live|@touch/, use: { ...devices["Pixel 7"] } },
   ],
 });

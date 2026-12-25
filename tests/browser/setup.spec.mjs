@@ -381,7 +381,7 @@ test("every way of taking the code away gives the same code @live", async ({ set
   }
 });
 
-test("the phone's share sheet gets the link to the code", async ({ setup, page, hasTouch }) => {
+test("the phone's share sheet gets the link to the code @touch", async ({ setup, page, hasTouch }) => {
   test.skip(!hasTouch, "Share is offered on touch screens");
   await page.addInitScript(() => { navigator.share = (what) => { window.__shared = what; return Promise.resolve(); }; });
   await setup.open();

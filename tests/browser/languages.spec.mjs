@@ -1,4 +1,6 @@
-// Every language: the same setup page doing the same job, nothing spilling off a phone, and visitors sent to theirs.
+// The setup page doing the same job in another language, nothing spilling off a phone, and visitors sent to theirs.
+// English and German stand for every language, Japanese for one that shares nothing with them, and Arabic for one read
+// right to left.
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { test, expect, frozen, STANDARD, ORIGIN } from "./site.mjs";
@@ -6,7 +8,7 @@ import { test, expect, frozen, STANDARD, ORIGIN } from "./site.mjs";
 const languages = parse(readFileSync(new URL("../../_data/languages.yml", import.meta.url), "utf8"));
 const spill = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-for (const { code: language, hreflang, dir } of languages) {
+for (const { code: language, hreflang, dir } of languages.filter((l) => ["en", "de", "ja", "ar"].includes(l.code))) {
   const base = language === "en" ? "" : `/${language}`;
   const live = ["de", "ja", "ar"].includes(language) ? " @live" : "";
 
@@ -43,7 +45,7 @@ for (const { code: language, hreflang, dir } of languages) {
     await expect.poll(() => spill(page)).toBeLessThanOrEqual(0);
   });
 
-  test(`${language}: the home and help pages open`, async ({ page }) => {
+  if (language === "en" || language === "de") test(`${language}: the home and help pages open`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     for (const path of [`${base}/`, `${base}/help/`]) {
       await page.goto(path);

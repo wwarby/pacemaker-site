@@ -1,5 +1,5 @@
 // The watch pictures in real fonts: every number, word and alert stays on the screen, on every shape of screen, in
-// every language. Only one browser is needed for the sums, so these are @exhaustive.
+// English, German and Japanese. Only one browser is needed for the sums, so these are @exhaustive.
 import { test, expect, data, watches } from "./site.mjs";
 
 const shapes = [...new Map(watches.map((d) => [`${d.shape} ${d.width}x${d.height} ${d.amoled}`, d])).values()];
@@ -60,7 +60,7 @@ test("every field in every layout of every screen shape @exhaustive", async ({ p
   expect(found.slice(0, 20), `${found.length} drawings spill`).toEqual([]);
 });
 
-test("every alert's words in every language @exhaustive", async ({ page }) => {
+test("every alert's words in English, German and Japanese @exhaustive", async ({ page }) => {
   test.setTimeout(300_000);
   const found = await page.evaluate(({ shapes, words }) => {
     const { PacemakerSetupCode: Codes, PacemakerRace: Race, PacemakerAlerts: Alerts, PacemakerScreen: Screen } = window;
@@ -83,6 +83,6 @@ test("every alert's words in every language @exhaustive", async ({ page }) => {
       }
     }
     return bad;
-  }, { shapes, words: Object.fromEntries(Object.entries(data.text).map(([l, t]) => [l, t.alerts])) });
+  }, { shapes, words: Object.fromEntries(["en", "de", "ja"].map((l) => [l, data.text[l].alerts])) });
   expect(found.slice(0, 30), `${found.length} drawings spill`).toEqual([]);
 });

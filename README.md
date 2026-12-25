@@ -229,7 +229,12 @@ scripts/test.sh live            # the live site
 ```
 
 The full run covers Chromium, WebKit (Safari) and Firefox. Where only a Chromium is installed,
-`PW_CHROMIUM=/path/to/it` runs that alone; a release runs Safari and Firefox too.
+`PW_CHROMIUM=/path/to/it` runs that alone; a release runs Safari and Firefox too. An Android phone runs only the main
+paths (`@live`) and what needs a touch screen (`@touch`).
+
+**Check each thing once.** Text is checked in English and German, which stand for the rest, with Japanese and Arabic
+(right to left) on the setup journey; that every language has every phrase and page is checked without a browser. Don't
+add a loop over every language, or a browser or device that would see nothing the others miss.
 
 | Tests in `tests/` | What they hold down |
 | --- | --- |
@@ -241,7 +246,7 @@ The full run covers Chromium, WebKit (Safari) and Firefox. Where only a Chromium
 | `built-site` | The built files: every link and picture, every page in every language, and nothing that should not be public |
 | `lang-detect`, `../contact-worker/test.mjs` | The language redirect and the contact form's Worker |
 | `browser/setup.spec` | The setup page as people use it: every control changes the code, the drawing, the link and the QR code alike; storage, clipboard, keyboard, accessibility |
-| `browser/pages.spec`, `languages.spec`, `fit.spec` | The code, help and home pages and the contact form; the setup journey in every language; every number and alert word inside the watch's screen |
+| `browser/pages.spec`, `languages.spec`, `fit.spec` | The code, help and home pages and the contact form; the setup journey in English, German, Japanese and Arabic; every number and alert word inside the watch's screen |
 
 The browser tests run in Chrome, Safari's engine as an iPhone, Chrome as an Android phone, and Firefox. The built files
 are served at the real address and every outside service is replaced, so a test never counts as a visit or sends an
